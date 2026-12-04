@@ -1,0 +1,545 @@
+[
+  {
+    "slug": "brass-kadhai-with-kalai",
+    "sku": "TM-CW-01",
+    "name": "Brass Kadhai with Kalai",
+    "category": "cookware",
+    "metal": "Brass (tin-lined)",
+    "sizes": "1 L, 2 L, 3 L, 5 L, 8 L",
+    "finish": "Hand-hammered / Plain",
+    "image": "/images/products/kadhai.svg",
+    "featured": true,
+    "description": "Heavy-gauge brass kadhai lined with food-safe kalai (tin) for everyday frying, sabzi and halwa. Even heat spread and a traditional look for retail shelves and hotel kitchens.",
+    "uses": [
+      "Home kitchens",
+      "Restaurants & caterers",
+      "Wedding & festive gifting"
+    ]
+  },
+  {
+    "slug": "brass-handi-with-lid",
+    "sku": "TM-CW-02",
+    "name": "Brass Handi with Lid",
+    "category": "cookware",
+    "metal": "Brass (tin-lined)",
+    "sizes": "1 L to 6 L",
+    "finish": "Hammered / Mirror",
+    "image": "/images/products/handi.svg",
+    "featured": true,
+    "description": "Round-bottom brass handi with matching lid for dal, biryani and slow-cooked gravies. Also used as serveware on buffet counters.",
+    "uses": [
+      "Biryani & dal",
+      "Buffet serving",
+      "Hotel tableside service"
+    ]
+  },
+  {
+    "slug": "brass-patila-tope",
+    "sku": "TM-CW-03",
+    "name": "Brass Patila / Tope",
+    "category": "cookware",
+    "metal": "Brass (tin-lined)",
+    "sizes": "1 L to 15 L",
+    "finish": "Plain",
+    "image": "/images/products/patila.svg",
+    "description": "Straight-sided brass patila for boiling milk, making rice and bulk cooking. Available in large sizes for caterers and temple kitchens.",
+    "uses": [
+      "Milk & tea",
+      "Rice cooking",
+      "Temple & community kitchens"
+    ]
+  },
+  {
+    "slug": "brass-lagan-biryani-pot",
+    "sku": "TM-CW-04",
+    "name": "Brass Lagan (Wide Biryani Pot)",
+    "category": "cookware",
+    "metal": "Brass (tin-lined)",
+    "sizes": "2 L, 3 L, 4 L, 6 L",
+    "finish": "Hammered",
+    "image": "/images/products/lagan.svg",
+    "description": "Wide, shallow lagan with lid for dum biryani and layered dishes. A statement piece for restaurants that serve in the pot.",
+    "uses": [
+      "Dum biryani",
+      "Restaurant serveware",
+      "Gift hampers"
+    ]
+  },
+  {
+    "slug": "brass-tea-saucepan",
+    "sku": "TM-CW-05",
+    "name": "Brass Tea Pan / Saucepan",
+    "category": "cookware",
+    "metal": "Brass (tin-lined)",
+    "sizes": "0.75 L, 1 L, 1.5 L",
+    "finish": "Plain with brass handle",
+    "image": "/images/products/saucepan.svg",
+    "description": "Long-handled brass saucepan for chai, milk and tempering. A fast-moving retail item and a popular add-on in gift sets.",
+    "uses": [
+      "Chai & milk",
+      "Tadka",
+      "Retail counters"
+    ]
+  },
+  {
+    "slug": "brass-tawa",
+    "sku": "TM-CW-06",
+    "name": "Brass Tawa",
+    "category": "cookware",
+    "metal": "Brass",
+    "sizes": "10 in, 12 in, 14 in",
+    "finish": "Plain",
+    "image": "/images/products/tawa.svg",
+    "description": "Flat brass tawa for rotis, parathas and dosas, with a riveted handle. Thick base for steady heat.",
+    "uses": [
+      "Roti & paratha",
+      "Dosa",
+      "Hotel kitchens"
+    ]
+  },
+  {
+    "slug": "copper-handi-with-lid",
+    "sku": "TM-CW-07",
+    "name": "Copper Handi with Lid",
+    "category": "cookware",
+    "metal": "Copper (tin-lined)",
+    "sizes": "1 L to 5 L",
+    "finish": "Hammered",
+    "image": "/images/products/copper-handi.svg",
+    "featured": true,
+    "description": "Hand-hammered copper handi with tin lining and brass knob. Excellent heat conduction for curries and gravies; a showpiece on serving tables.",
+    "uses": [
+      "Curries & gravies",
+      "Restaurant presentation",
+      "Premium gifting"
+    ],
+    "photo": "https://images.pexels.com/photos/39521/pexels-photo-39521.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "kansa-kadhai",
+    "sku": "TM-CW-08",
+    "name": "Kansa (Bronze) Kadhai",
+    "category": "cookware",
+    "metal": "Kansa / Bronze",
+    "sizes": "1 L, 2 L, 3 L",
+    "finish": "Matte golden",
+    "image": "/images/products/kansa-kadhai.svg",
+    "description": "Kansa kadhai that needs no tin coating, suited for cooking and serving. Matte golden finish preferred by premium retail buyers.",
+    "uses": [
+      "Cooking & serving",
+      "Premium retail",
+      "Ayurvedic kitchens"
+    ]
+  },
+  {
+    "slug": "kansa-thali-set",
+    "sku": "TM-KW-01",
+    "name": "Kansa Thali Set (5 pcs)",
+    "category": "kitchenware",
+    "metal": "Kansa / Bronze",
+    "sizes": "Thali 10, 11, 12 in",
+    "finish": "Matte / Mirror",
+    "image": "/images/products/thali.svg",
+    "featured": true,
+    "description": "Thali, two katoris, glass and spoon in pure kansa. A classic wedding and housewarming gift, also supplied to hotels for traditional meals.",
+    "uses": [
+      "Wedding gifting",
+      "Traditional dining",
+      "Hotel thali service"
+    ]
+  },
+  {
+    "slug": "brass-thali",
+    "sku": "TM-KW-02",
+    "name": "Brass Thali",
+    "category": "kitchenware",
+    "metal": "Brass",
+    "sizes": "10 in to 16 in",
+    "finish": "Plain / Engraved",
+    "image": "/images/products/brass-thali.svg",
+    "description": "Brass dinner thali in plain and engraved designs. Custom engraving of names or logos available on bulk orders.",
+    "uses": [
+      "Dining",
+      "Corporate gifting",
+      "Return gifts"
+    ]
+  },
+  {
+    "slug": "kansa-katori-bowl",
+    "sku": "TM-KW-03",
+    "name": "Kansa Katori / Bowl",
+    "category": "kitchenware",
+    "metal": "Kansa / Bronze",
+    "sizes": "100 ml to 400 ml",
+    "finish": "Matte / Mirror",
+    "image": "/images/products/katori.svg",
+    "description": "Kansa katoris in multiple sizes for dal, sabzi and desserts. Sold loose or in sets of 2, 4 and 6.",
+    "uses": [
+      "Dining sets",
+      "Restaurants",
+      "Gift sets"
+    ]
+  },
+  {
+    "slug": "copper-glass-tumbler",
+    "sku": "TM-KW-04",
+    "name": "Copper Glass / Tumbler",
+    "category": "kitchenware",
+    "metal": "Copper",
+    "sizes": "250 ml, 300 ml, 350 ml",
+    "finish": "Plain / Hammered / Printed",
+    "image": "/images/products/glass.svg",
+    "featured": true,
+    "description": "Pure copper drinking glasses in plain, hammered and printed finishes. One of the most requested items for corporate and festive gifting.",
+    "uses": [
+      "Drinking water",
+      "Corporate gifting",
+      "Hotel rooms"
+    ]
+  },
+  {
+    "slug": "copper-water-bottle",
+    "sku": "TM-KW-05",
+    "name": "Copper Water Bottle",
+    "category": "kitchenware",
+    "metal": "Copper",
+    "sizes": "750 ml, 1 L",
+    "finish": "Plain / Hammered / Printed",
+    "image": "/images/products/bottle.svg",
+    "description": "Leak-proof copper bottles with copper cap. Logo printing and laser engraving available for corporate orders.",
+    "uses": [
+      "Corporate gifting",
+      "Daily use",
+      "Events & conferences"
+    ]
+  },
+  {
+    "slug": "copper-jug",
+    "sku": "TM-KW-06",
+    "name": "Copper Jug with Lid",
+    "category": "kitchenware",
+    "metal": "Copper",
+    "sizes": "1.5 L, 2 L",
+    "finish": "Hammered",
+    "image": "/images/products/jug.svg",
+    "description": "Hammered copper jug with lid, often paired with glasses as a gift set. Used on hotel dining tables and in conference rooms.",
+    "uses": [
+      "Dining tables",
+      "Gift sets",
+      "Conference rooms"
+    ],
+    "photo": "https://images.pexels.com/photos/37061312/pexels-photo-37061312.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "copper-lota",
+    "sku": "TM-KW-07",
+    "name": "Copper Lota",
+    "category": "kitchenware",
+    "metal": "Copper",
+    "sizes": "250 ml to 1 L",
+    "finish": "Plain",
+    "image": "/images/products/lota.svg",
+    "description": "Traditional copper lota for drinking water and pooja use. Steady seller for retail and temple supply.",
+    "uses": [
+      "Drinking water",
+      "Pooja",
+      "Retail"
+    ]
+  },
+  {
+    "slug": "brass-masala-dabba",
+    "sku": "TM-KW-08",
+    "name": "Brass Masala Dabba",
+    "category": "kitchenware",
+    "metal": "Brass",
+    "sizes": "7 bowl — 8 in, 9 in",
+    "finish": "Plain / Engraved",
+    "image": "/images/products/masala-dabba.svg",
+    "description": "Round brass spice box with seven katoris, lid and spoon. A favourite in housewarming and wedding gift hampers.",
+    "uses": [
+      "Kitchen storage",
+      "Housewarming gifts",
+      "Hampers"
+    ]
+  },
+  {
+    "slug": "brass-serving-ladle-set",
+    "sku": "TM-KW-09",
+    "name": "Brass Serving Ladle Set",
+    "category": "kitchenware",
+    "metal": "Brass",
+    "sizes": "Set of 3 / 5",
+    "finish": "Plain",
+    "image": "/images/products/ladle.svg",
+    "description": "Karchi, jhara and serving spoons in solid brass. Supplied individually or as boxed sets.",
+    "uses": [
+      "Serving",
+      "Buffet counters",
+      "Gift sets"
+    ]
+  },
+  {
+    "slug": "brass-ghee-pot",
+    "sku": "TM-KW-10",
+    "name": "Brass Ghee Pot",
+    "category": "kitchenware",
+    "metal": "Brass",
+    "sizes": "200 ml, 400 ml",
+    "finish": "Engraved",
+    "image": "/images/products/ghee-pot.svg",
+    "description": "Lidded brass ghee pot with spoon, in plain and engraved designs. Popular on dining tables and in festive hampers.",
+    "uses": [
+      "Ghee & honey",
+      "Dining",
+      "Festive hampers"
+    ]
+  },
+  {
+    "slug": "glass-storage-jar",
+    "sku": "TM-KW-11",
+    "name": "Glass Storage Jars",
+    "category": "kitchenware",
+    "metal": "Glass with metal lid",
+    "sizes": "500 ml to 3 L",
+    "finish": "Clear",
+    "image": "/images/products/jar.svg",
+    "description": "Airtight glass jars for pantry storage of grains, millets and spices. Available in assorted sizes for retailers.",
+    "uses": [
+      "Pantry storage",
+      "Retail",
+      "Kitchen organisers"
+    ]
+  },
+  {
+    "slug": "brass-ganesha-idol",
+    "sku": "TM-ID-01",
+    "name": "Brass Ganesha Idol",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "2 in to 24 in",
+    "finish": "Antique / Golden / Superfine",
+    "image": "/images/products/idol-ganesha.svg",
+    "featured": true,
+    "description": "Seated and standing Ganesha idols in solid brass, from pocket sizes for gifting to large pieces for temples and showrooms.",
+    "uses": [
+      "Home mandir",
+      "Temples",
+      "Diwali & housewarming gifts"
+    ],
+    "photo": "https://images.pexels.com/photos/2280845/pexels-photo-2280845.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "brass-lakshmi-idol",
+    "sku": "TM-ID-02",
+    "name": "Brass Lakshmi Idol",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "3 in to 12 in",
+    "finish": "Golden / Antique",
+    "image": "/images/products/idol-lakshmi.svg",
+    "description": "Goddess Lakshmi seated on lotus, in golden and antique finishes. High demand ahead of Diwali — book bulk orders early.",
+    "uses": [
+      "Diwali pooja",
+      "Showrooms",
+      "Gifting"
+    ]
+  },
+  {
+    "slug": "brass-ganesh-lakshmi-set",
+    "sku": "TM-ID-03",
+    "name": "Ganesh-Lakshmi Idol Set",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "3 in to 8 in",
+    "finish": "Golden",
+    "image": "/images/products/idol-pair.svg",
+    "featured": true,
+    "description": "Matching Ganesha and Lakshmi pair, the standard Diwali pooja set. Supplied in gift boxes for corporate orders.",
+    "uses": [
+      "Diwali pooja",
+      "Corporate gifting",
+      "Retail"
+    ]
+  },
+  {
+    "slug": "brass-krishna-idol",
+    "sku": "TM-ID-04",
+    "name": "Brass Krishna / Bal Gopal",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "2 in to 12 in",
+    "finish": "Golden / Antique",
+    "image": "/images/products/idol-krishna.svg",
+    "description": "Bal Gopal (Laddu Gopal) and flute-playing Krishna idols in brass, for home mandirs and Janmashtami.",
+    "uses": [
+      "Home mandir",
+      "Janmashtami",
+      "Gifting"
+    ]
+  },
+  {
+    "slug": "brass-balaji-idol",
+    "sku": "TM-ID-05",
+    "name": "Brass Balaji / Vitthal Idol",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "4 in to 12 in",
+    "finish": "Antique / Golden",
+    "image": "/images/products/idol-vitthal.svg",
+    "description": "Tirupati Balaji and Vitthal-Rukmini idols — strong sellers in Maharashtra and South Indian markets.",
+    "uses": [
+      "Home mandir",
+      "Temples",
+      "Retail"
+    ],
+    "photo": "https://images.pexels.com/photos/12556091/pexels-photo-12556091.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "brass-hanuman-idol",
+    "sku": "TM-ID-06",
+    "name": "Brass Hanuman Idol",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "3 in to 18 in",
+    "finish": "Antique",
+    "image": "/images/products/idol-hanuman.svg",
+    "description": "Hanuman idols in blessing and standing poses, in solid brass with antique finish.",
+    "uses": [
+      "Temples",
+      "Home mandir",
+      "Showrooms"
+    ],
+    "photo": "https://images.pexels.com/photos/33799080/pexels-photo-33799080.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "brass-nandi-idol",
+    "sku": "TM-ID-07",
+    "name": "Brass Nandi Idol",
+    "category": "idols",
+    "metal": "Brass",
+    "sizes": "2 in to 10 in",
+    "finish": "Antique / Golden",
+    "image": "/images/products/idol-nandi.svg",
+    "description": "Seated Nandi in brass for Shiva temples and home altars. Also supplied with diya base.",
+    "uses": [
+      "Shiva temples",
+      "Home mandir",
+      "Vastu décor"
+    ]
+  },
+  {
+    "slug": "bronze-statue-decor",
+    "sku": "TM-ID-08",
+    "name": "Bronze Statues & Décor",
+    "category": "idols",
+    "metal": "Bronze",
+    "sizes": "On request",
+    "finish": "Antique patina",
+    "image": "/images/products/idol-bronze.svg",
+    "description": "Bronze statues for temples, hotels and interior projects. Share a reference image on WhatsApp for size and price.",
+    "uses": [
+      "Hotel lobbies",
+      "Temples",
+      "Interior projects"
+    ]
+  },
+  {
+    "slug": "brass-samai-oil-lamp",
+    "sku": "TM-PJ-01",
+    "name": "Brass Samai (Oil Lamp)",
+    "category": "pooja",
+    "metal": "Brass",
+    "sizes": "8 in to 36 in",
+    "finish": "Golden / Antique",
+    "image": "/images/products/samai.svg",
+    "featured": true,
+    "description": "Traditional Maharashtrian samai with peacock or plain top, from table sizes to tall temple lamps.",
+    "uses": [
+      "Pooja",
+      "Temples",
+      "Event & stage décor"
+    ],
+    "photo": "https://images.pexels.com/photos/9743110/pexels-photo-9743110.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "brass-diya",
+    "sku": "TM-PJ-02",
+    "name": "Brass Diya",
+    "category": "pooja",
+    "metal": "Brass",
+    "sizes": "1 in to 6 in",
+    "finish": "Plain / Designer",
+    "image": "/images/products/diya.svg",
+    "description": "Single and multi-wick brass diyas in plain and designer patterns. Bulk packs for Diwali retail.",
+    "uses": [
+      "Daily pooja",
+      "Diwali",
+      "Return gifts"
+    ],
+    "photo": "https://images.pexels.com/photos/6213685/pexels-photo-6213685.jpeg?auto=compress&cs=tinysrgb&w=900"
+  },
+  {
+    "slug": "copper-brass-kalash",
+    "sku": "TM-PJ-03",
+    "name": "Kalash (Copper / Brass)",
+    "category": "pooja",
+    "metal": "Copper / Brass",
+    "sizes": "250 ml to 2 L",
+    "finish": "Plain / Engraved",
+    "image": "/images/products/kalash.svg",
+    "description": "Kalash for pooja, griha pravesh and weddings in copper and brass, plain and engraved.",
+    "uses": [
+      "Griha pravesh",
+      "Weddings",
+      "Temples"
+    ]
+  },
+  {
+    "slug": "brass-pooja-thali-set",
+    "sku": "TM-PJ-04",
+    "name": "Brass Pooja Thali Set",
+    "category": "pooja",
+    "metal": "Brass",
+    "sizes": "8 in to 12 in",
+    "finish": "Engraved",
+    "image": "/images/products/pooja-thali.svg",
+    "description": "Complete pooja thali with diya, kumkum holder, agarbatti stand, bell and small kalash. Boxed for gifting.",
+    "uses": [
+      "Daily pooja",
+      "Festive gifting",
+      "Weddings"
+    ]
+  },
+  {
+    "slug": "brass-pooja-bell",
+    "sku": "TM-PJ-05",
+    "name": "Brass Pooja Ghanti (Bell)",
+    "category": "pooja",
+    "metal": "Brass",
+    "sizes": "4 in to 10 in",
+    "finish": "Golden",
+    "image": "/images/products/bell.svg",
+    "description": "Hand bells with Garuda or Nandi handle, plus hanging temple bells on request.",
+    "uses": [
+      "Pooja",
+      "Temples",
+      "Retail"
+    ]
+  },
+  {
+    "slug": "copper-panchpatra-set",
+    "sku": "TM-PJ-06",
+    "name": "Copper Panchpatra & Achamani",
+    "category": "pooja",
+    "metal": "Copper",
+    "sizes": "Small, Medium, Large",
+    "finish": "Plain",
+    "image": "/images/products/panchpatra.svg",
+    "description": "Panchpatra with achamani spoon and tray for sandhya and daily pooja rituals.",
+    "uses": [
+      "Daily rituals",
+      "Priests & temples",
+      "Gifting"
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "src": "/images/gallery/showroom.svg",
+    "alt": "Tara Metals showroom, Guruwar Peth, Pune",
+    "caption": "Our showroom — Guruwar Peth, Pune",
+    "tag": "Showroom"
+  },
+  {
+    "src": "/images/products/kadhai.svg",
+    "alt": "Brass kadhai with kalai",
+    "caption": "Brass kadhai with kalai",
+    "tag": "Cookware"
+  },
+  {
+    "src": "/images/products/diya.svg",
+    "photo": "https://images.pexels.com/photos/6213685/pexels-photo-6213685.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Brass diyas with flowers",
+    "caption": "Brass diyas for Diwali",
+    "tag": "Pooja"
+  },
+  {
+    "src": "/images/products/idol-ganesha.svg",
+    "alt": "Brass Ganesha idol",
+    "caption": "Brass Ganesha idols",
+    "tag": "Idols",
+    "photo": "https://images.pexels.com/photos/2430288/pexels-photo-2430288.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  {
+    "src": "/images/products/thali.svg",
+    "alt": "Kansa thali set",
+    "caption": "Kansa thali sets",
+    "tag": "Kitchenware"
+  },
+  {
+    "src": "/images/products/samai.svg",
+    "alt": "Brass samai oil lamp",
+    "caption": "Brass samai",
+    "tag": "Pooja",
+    "photo": "https://images.pexels.com/photos/34899896/pexels-photo-34899896.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  {
+    "src": "/images/gallery/bulk-stock.svg",
+    "alt": "Bulk stock of brass and copper utensils",
+    "caption": "Bulk stock ready for dispatch",
+    "tag": "Wholesale"
+  },
+  {
+    "src": "/images/products/copper-handi.svg",
+    "alt": "Hammered copper handi",
+    "caption": "Hammered copper handi",
+    "tag": "Cookware",
+    "photo": "https://images.pexels.com/photos/39521/pexels-photo-39521.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  {
+    "src": "/images/products/glass.svg",
+    "alt": "Handcrafted copper jugs",
+    "caption": "Handcrafted copper jugs & drinkware",
+    "tag": "Kitchenware",
+    "photo": "https://images.pexels.com/photos/37061312/pexels-photo-37061312.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  },
+  {
+    "src": "/images/products/idol-pair.svg",
+    "alt": "Ganesh Lakshmi idol set",
+    "caption": "Diwali Ganesh-Lakshmi sets",
+    "tag": "Idols"
+  },
+  {
+    "src": "/images/gallery/gift-hamper.svg",
+    "alt": "Corporate gift hamper with brass and copper items",
+    "caption": "Corporate & festive gift hampers",
+    "tag": "Gifting"
+  },
+  {
+    "src": "/images/products/kalash.svg",
+    "alt": "Copper kalash",
+    "caption": "Copper & brass kalash",
+    "tag": "Pooja"
+  },
+  {
+    "src": "/images/gallery/packing.svg",
+    "alt": "Packing an order for dispatch",
+    "caption": "Careful packing for safe transit",
+    "tag": "Wholesale"
+  },
+  {
+    "src": "/images/products/idol-hanuman.svg",
+    "photo": "https://images.pexels.com/photos/33799080/pexels-photo-33799080.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Brass Hanuman statue",
+    "caption": "Brass Hanuman statue",
+    "tag": "Idols"
+  },
+  {
+    "src": "/images/products/idol-vitthal.svg",
+    "photo": "https://images.pexels.com/photos/12556091/pexels-photo-12556091.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Brass idol of Lord Vishnu",
+    "caption": "Brass Vishnu / Balaji idols",
+    "tag": "Idols"
+  },
+  {
+    "src": "/images/gallery/bulk-stock.svg",
+    "photo": "https://images.pexels.com/photos/10397050/pexels-photo-10397050.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Copper pans hanging on a wall",
+    "caption": "Copper cookware",
+    "tag": "Cookware"
+  },
+  {
+    "src": "/images/gallery/packing.svg",
+    "photo": "https://images.pexels.com/photos/16041153/pexels-photo-16041153.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "alt": "Metal artisan at work",
+    "caption": "The craft behind every piece",
+    "tag": "Craft"
+  }
+]

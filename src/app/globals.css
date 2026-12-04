@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply relative bg-ink font-sans text-white/75 antialiased;
+  }
+  body::before {
+    content: "";
+    @apply pointer-events-none fixed inset-0 z-[1] bg-grain opacity-[0.035] mix-blend-overlay;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-normal text-white;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    @apply bg-gold text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ink;
+  }
+}
+
+@layer components {
+  .text-gold-sheen {
+    background-image: linear-gradient(135deg, #F1E3C2 0%, #C6A058 35%, #876530 70%, #D4B06C 100%);
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Buttons — ink/gold inversion is the primary CTA; kumkum is a rare, precision accent only */
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] transition duration-300;
+  }
+  .btn-primary {
+    @apply btn border border-gold/70 bg-gold text-ink hover:bg-transparent hover:text-gold;
+  }
+  .btn-outline {
+    @apply btn border border-white/25 text-white hover:border-white/50 hover:bg-white/[0.06];
+  }
+  .btn-dark {
+    @apply btn border border-white/15 bg-transparent text-white hover:border-white/40;
+  }
+  .btn-link {
+    @apply inline-flex items-center gap-2 text-sm text-gold/90 underline-offset-[6px] transition hover:text-gold hover:underline;
+  }
+  /* Legacy aliases kept so existing markup keeps working during rollout */
+  .btn-red {
+    @apply btn border border-kumkum/70 bg-kumkum text-white hover:bg-kumkum-600;
+  }
+  .btn-gold {
+    @apply btn-primary;
+  }
+
+  .card {
+    @apply relative rounded-[1.75rem] border border-white/[0.06] bg-ink-700/70 transition duration-500 before:absolute before:inset-x-6 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-gradient-to-r before:from-transparent before:via-gold before:to-transparent before:transition before:duration-500 hover:-translate-y-1 hover:border-white/[0.1] hover:shadow-lift hover:before:scale-x-100;
+  }
+  .hairline {
+    @apply border-white/[0.08];
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/45;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-gold/60;
+  }
+  .section {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+  .panel-paper {
+    @apply bg-paper text-paper-ink;
+  }
+  .divider-gold {
+    @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+  .num {
+    @apply font-display text-2xl text-gold/80;
+  }
+
+  .prose-legal h2 {
+    @apply mb-3 mt-10 text-2xl text-gold;
+  }
+  .prose-legal h3 {
+    @apply mb-2 mt-6 text-lg text-white;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply leading-relaxed text-white/75;
+  }
+  .prose-legal ul {
+    @apply my-3 list-disc space-y-1 pl-6 marker:text-gold;
+  }
+  .prose-legal a {
+    @apply text-gold underline-offset-4 hover:underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "cookware",
+    "name": "Cookware",
+    "metals": "Brass · Copper · Kansa",
+    "blurb": "Kadhai, handi, patila, lagan, tawa and saucepans in heavy-gauge brass, copper and kansa — with or without kalai (tin coating).",
+    "image": "/images/products/kadhai.svg"
+  },
+  {
+    "slug": "kitchenware",
+    "name": "Kitchenware & Tableware",
+    "metals": "Kansa · Brass · Copper",
+    "blurb": "Thalis, katoris, glasses, copper bottles and jugs, lotas, masala dabbas, ladles and serving sets for homes, hotels and caterers.",
+    "image": "/images/products/thali.svg"
+  },
+  {
+    "slug": "idols",
+    "name": "Idols & Statues",
+    "metals": "Brass · Bronze",
+    "blurb": "Ganesha, Lakshmi, Krishna, Balaji, Hanuman, Nandi and more in brass and bronze — sizes for home mandirs, temples, showrooms and gifting.",
+    "image": "/images/products/idol-ganesha.svg"
+  },
+  {
+    "slug": "pooja",
+    "name": "Pooja Essentials & Lamps",
+    "metals": "Brass · Copper",
+    "blurb": "Samai, diyas, kalash, pooja thali sets, ghanti, panchpatra and aarti items — traditional Maharashtrian and South Indian designs.",
+    "image": "/images/products/samai.svg"
+  }
+]

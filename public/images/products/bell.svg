@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Brass Pooja Ghanti (Bell)">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2a2312"/><stop offset=".55" stop-color="#110f09"/><stop offset="1" stop-color="#050505"/></radialGradient>
+  <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF0C4"/><stop offset=".35" stop-color="#E3C45E"/><stop offset=".7" stop-color="#B8922A"/><stop offset="1" stop-color="#6F5618"/></linearGradient>
+  <linearGradient id="mv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F5618"/><stop offset=".25" stop-color="#B8922A"/><stop offset=".5" stop-color="#FBF0C4"/><stop offset=".75" stop-color="#E3C45E"/><stop offset="1" stop-color="#6F5618"/></linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F5618"/><stop offset="1" stop-color="#1a1406"/></linearGradient>
+  <radialGradient id="flame" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".5" stop-color="#FFB23F"/><stop offset="1" stop-color="#C1121F" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g fill="none" stroke="#D4AF37" stroke-opacity=".09">
+  <circle cx="400" cy="360" r="300"/><circle cx="400" cy="360" r="250" stroke-dasharray="4 10"/><circle cx="400" cy="360" r="200"/>
+</g>
+<ellipse cx="400" cy="610" rx="230" ry="26" fill="#000" opacity=".55"/>
+<path d="M300 520 Q300 330 400 320 Q500 330 500 520 Z" fill="url(#m)"/><rect x="280" y="515" width="240" height="26" rx="10" fill="url(#mv)"/><circle cx="400" cy="560" r="18" fill="url(#m)"/><rect x="388" y="220" width="24" height="100" fill="url(#mv)"/><path d="M370 220 Q400 160 430 220 Z" fill="url(#m)"/>
+<rect x="24" y="24" width="752" height="752" fill="none" stroke="#D4AF37" stroke-opacity=".35" rx="6"/>
+<text x="400" y="700" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#F5E9BF">Brass Pooja Ghanti (Bell)</text>
+<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#C1121F">TARA METALS · PUNE</text>
+</svg>
