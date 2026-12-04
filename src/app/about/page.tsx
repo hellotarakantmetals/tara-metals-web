@@ -26,7 +26,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Tara Metals"
         title="A Pune metal shop that grew into a wholesale supplier"
         intro="From the old trading lanes of Guruwar Peth, Tara Metals supplies brass, copper and kansa products to businesses across Pune, Maharashtra and India."
         crumbs={[{ name: "About Us", path: "/about" }]}
@@ -35,8 +34,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow">Our story</p>
-            <h2 className="mt-3 text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
+            <h2 className="text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-white/70">
               <p>
                 Tara Metals is run by {site.owner} from {site.address.street}, in the heart of Pune&apos;s traditional
@@ -71,7 +69,7 @@ export default function AboutPage() {
 
       <section className="section bg-ink-900">
         <div className="container">
-          <SectionHeading eyebrow="What we stand for" title="How we do business" />
+          <SectionHeading title="How we do business" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {values.map((v) => (
               <div key={v.title} className="card p-7">
@@ -86,8 +84,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="eyebrow">What we supply</p>
-            <h2 className="mt-3 text-3xl md:text-4xl">One supplier for the whole metal range</h2>
+            <h2 className="text-3xl md:text-4xl">One supplier for the whole metal range</h2>
             <ul className="mt-8 space-y-3">
               {[
                 "Brass, copper & kansa cookware — kadhai, handi, patila, lagan, tawa",

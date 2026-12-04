@@ -66,13 +66,6 @@
   .hairline {
     @apply border-white/[0.08];
   }
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/45;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-6 bg-gold/60;
-  }
   .section {
     @apply py-20 md:py-28 lg:py-32;
   }

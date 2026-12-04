@@ -19,7 +19,6 @@ export default function FaqsPage() {
   return (
     <>
       <PageHero
-        eyebrow="FAQs"
         title="Frequently asked questions"
         intro="Everything buyers usually ask about metals, care, shipping, and orders. Need more help? Reach out via our contact page."
         crumbs={[{ name: "FAQs", path: "/faqs" }]}

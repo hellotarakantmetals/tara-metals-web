@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
-import { ArrowRightIcon, ClockIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
+import EnquireButton from "@/components/EnquireButton";
+import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Tara Metals Pune",
-  description: `Contact Tara Metals for product questions, bulk gifting or order support: call ${site.phoneDisplay}, email ${site.email}, or visit our shop at ${site.address.street}, Pune ${site.address.postalCode}.`,
+  description: `Get a wholesale quote from Tara Metals on WhatsApp ${site.whatsappDisplay}, call ${site.phoneDisplay}, email ${site.email}, or visit our shop at ${site.address.street}, Pune ${site.address.postalCode}.`,
   path: "/contact",
 });
 
 export default function ContactPage() {
   const rows = [
+    { Icon: WhatsAppIcon, label: "WhatsApp (quotes)", value: site.whatsappDisplay, href: whatsappLink() },
     { Icon: PhoneIcon, label: "Phone", value: site.phoneDisplay, href: `tel:${site.phoneE164}` },
     { Icon: MailIcon, label: "Email", value: site.email, href: `mailto:${site.email}` },
     { Icon: PinIcon, label: "Shop address", value: fullAddress, href: site.mapsUrl },
@@ -23,9 +25,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Talk to Tara Metals"
-        intro="Questions about an online order, product sizing, or custom bulk gifting? Call, email, or visit our shop in Guruwar Peth, Pune."
+        intro="Need a wholesale quote, product sizing or custom bulk gifting? Message us on WhatsApp, call, email, or visit our shop in Guruwar Peth, Pune."
         crumbs={[{ name: "Contact", path: "/contact" }]}
       />
       <section className="section !pt-12">
@@ -47,7 +48,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/products" className="btn-gold">Browse Store <ArrowRightIcon className="h-4 w-4" /></Link>
+              <EnquireButton label="Get a Quote on WhatsApp" />
               <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">Get Directions</a>
             </div>
           </div>

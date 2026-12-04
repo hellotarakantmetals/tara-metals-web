@@ -1,16 +1,12 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getCategorySync } from "@/lib/catalog";
-import { formatPrice } from "@/lib/format";
-import AddToCartButton from "./AddToCartButton";
+import { productEnquiry } from "@/lib/whatsapp";
+import EnquireButton from "./EnquireButton";
 import SmartImage from "./SmartImage";
 
 export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const cat = getCategorySync(product.category);
-  const firstVariant = product.variants[0];
-  const minPrice = product.priceRange.minVariantPrice;
-  const maxPrice = product.priceRange.maxVariantPrice;
-  const hasPriceRange = minPrice.amount !== maxPrice.amount;
 
   return (
     <article className="card group flex h-full flex-col overflow-hidden" data-category={product.category}>
@@ -36,22 +32,12 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         <h3 className="text-lg leading-snug">
           <Link href={`/products/${product.slug}`} className="hover:text-white">{product.name}</Link>
         </h3>
-        <div className="mt-2 flex items-baseline gap-2">
-          <p className="font-display text-lg text-gold">
-            {hasPriceRange ? `From ${formatPrice(minPrice)}` : formatPrice(minPrice)}
-          </p>
-          {firstVariant?.compareAtPrice && Number.parseFloat(firstVariant.compareAtPrice.amount) > Number.parseFloat(firstVariant.price.amount) && (
-            <span className="text-xs text-white/40 line-through">
-              {formatPrice(firstVariant.compareAtPrice)}
-            </span>
-          )}
-        </div>
         <dl className="mt-3 space-y-1 text-sm text-white/55">
           <div className="flex gap-2"><dt className="text-white/35">Metal:</dt><dd>{product.metal}</dd></div>
           <div className="flex gap-2"><dt className="text-white/35">Sizes:</dt><dd className="truncate">{product.sizes}</dd></div>
         </dl>
         <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
-          <AddToCartButton product={product} className="!px-5 !py-2.5" />
+          <EnquireButton message={productEnquiry(product)} context={product.name} className="!px-5 !py-2.5" />
           <Link href={`/products/${product.slug}`} className="btn-link">
             Details
           </Link>

@@ -14,7 +14,8 @@
       "Home kitchens",
       "Restaurants & caterers",
       "Wedding & festive gifting"
-    ]
+    ],
+    "photo": "/images/products/photos/brass-kadhai-with-kalai.jpg"
   },
   {
     "slug": "brass-handi-with-lid",
@@ -95,7 +96,8 @@
       "Roti & paratha",
       "Dosa",
       "Hotel kitchens"
-    ]
+    ],
+    "photo": "/images/products/photos/brass-tawa.jpg"
   },
   {
     "slug": "copper-handi-with-lid",
@@ -113,7 +115,7 @@
       "Restaurant presentation",
       "Premium gifting"
     ],
-    "photo": "https://images.pexels.com/photos/39521/pexels-photo-39521.jpeg?auto=compress&cs=tinysrgb&w=900"
+    "photo": "/images/products/photos/copper-handi-with-lid.jpg"
   },
   {
     "slug": "kansa-kadhai",
@@ -129,7 +131,8 @@
       "Cooking & serving",
       "Premium retail",
       "Ayurvedic kitchens"
-    ]
+    ],
+    "photo": "/images/products/photos/kansa-kadhai.jpg"
   },
   {
     "slug": "kansa-thali-set",
@@ -178,7 +181,8 @@
       "Dining sets",
       "Restaurants",
       "Gift sets"
-    ]
+    ],
+    "photo": "/images/products/photos/kansa-katori-bowl.jpg"
   },
   {
     "slug": "copper-glass-tumbler",
@@ -195,7 +199,8 @@
       "Drinking water",
       "Corporate gifting",
       "Hotel rooms"
-    ]
+    ],
+    "photo": "/images/real/copper-glasses-pair.jpg"
   },
   {
     "slug": "copper-water-bottle",
@@ -211,7 +216,8 @@
       "Corporate gifting",
       "Daily use",
       "Events & conferences"
-    ]
+    ],
+    "photo": "/images/real/copper-bottle-elephant-engraving.jpg"
   },
   {
     "slug": "copper-jug",
@@ -228,7 +234,7 @@
       "Gift sets",
       "Conference rooms"
     ],
-    "photo": "https://images.pexels.com/photos/37061312/pexels-photo-37061312.jpeg?auto=compress&cs=tinysrgb&w=900"
+    "photo": "/images/real/copper-jug-lid-side.jpg"
   },
   {
     "slug": "copper-lota",
@@ -244,7 +250,8 @@
       "Drinking water",
       "Pooja",
       "Retail"
-    ]
+    ],
+    "photo": "/images/products/photos/copper-lota.jpg"
   },
   {
     "slug": "brass-masala-dabba",
@@ -308,7 +315,8 @@
       "Pantry storage",
       "Retail",
       "Kitchen organisers"
-    ]
+    ],
+    "photo": "/images/products/photos/glass-storage-jar.jpg"
   },
   {
     "slug": "brass-ganesha-idol",
@@ -342,7 +350,8 @@
       "Diwali pooja",
       "Showrooms",
       "Gifting"
-    ]
+    ],
+    "photo": "/images/products/photos/brass-lakshmi-idol.jpg"
   },
   {
     "slug": "brass-ganesh-lakshmi-set",
@@ -359,7 +368,8 @@
       "Diwali pooja",
       "Corporate gifting",
       "Retail"
-    ]
+    ],
+    "photo": "/images/products/photos/brass-ganesh-lakshmi-set.jpg"
   },
   {
     "slug": "brass-krishna-idol",
@@ -441,7 +451,8 @@
       "Hotel lobbies",
       "Temples",
       "Interior projects"
-    ]
+    ],
+    "photo": "/images/products/photos/bronze-statue-decor.jpg"
   },
   {
     "slug": "brass-samai-oil-lamp",
@@ -492,7 +503,8 @@
       "Griha pravesh",
       "Weddings",
       "Temples"
-    ]
+    ],
+    "photo": "/images/products/photos/copper-brass-kalash.jpg"
   },
   {
     "slug": "brass-pooja-thali-set",
@@ -524,7 +536,8 @@
       "Pooja",
       "Temples",
       "Retail"
-    ]
+    ],
+    "photo": "/images/products/photos/brass-pooja-bell.jpg"
   },
   {
     "slug": "copper-panchpatra-set",

@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct(params.slug);
   if (!p) return {};
   return pageMetadata({
-    title: `${p.name} — Buy Online | Tara Metals Pune`,
+    title: `${p.name} — Wholesale | Tara Metals Pune`,
     description: clamp(
-      `${p.name} in ${p.metal} (${p.sizes}). Shop online from Tara Metals, Guruwar Peth, Pune with secure checkout & pan-India delivery.`
+      `${p.name} in ${p.metal} (${p.sizes}). Wholesale supply from Tara Metals, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
     ),
     path: `/products/${p.slug}`,
     image: p.photo,
@@ -46,7 +46,6 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <PageHero
-        eyebrow={p.categoryName ?? cat?.name}
         title={p.name}
         crumbs={[
           { name: "Our Products", path: "/products" },
@@ -86,9 +85,6 @@ export default async function ProductPage({ params }: Props) {
           metal: p.metal,
           path: `/products/${p.slug}`,
           category: p.categoryName ?? cat?.name ?? p.category,
-          price: firstVariant?.price.amount ?? p.priceRange.minVariantPrice.amount,
-          currency: firstVariant?.price.currencyCode ?? p.priceRange.minVariantPrice.currencyCode,
-          available: p.availableForSale,
         })}
       />
     </>

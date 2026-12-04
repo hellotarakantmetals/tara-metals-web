@@ -30,9 +30,8 @@ export default async function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Online Store"
         title="Our Products"
-        intro="Cookware, kitchenware, idols and pooja essentials in brass, copper and kansa. Choose your size, add to cart, and complete your order securely through Shopify Checkout."
+        intro="Cookware, kitchenware, idols and pooja essentials in brass, copper and kansa. Pick a product and size, then get a quote on WhatsApp."
         crumbs={[{ name: "Our Products", path: "/products" }]}
       />
 

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/catalog";
 import ProductCard from "./ProductCard";
 
-type SortKey = "featured" | "price-asc" | "price-desc" | "name-asc";
+type SortKey = "featured" | "name-asc";
 
 export default function ProductsBrowser({ products, categories }: { products: Product[]; categories: Category[] }) {
   const params = useSearchParams();
@@ -30,16 +30,6 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
         (!q || `${p.name} ${p.metal} ${p.description} ${p.sku}`.toLowerCase().includes(q))
     );
 
-    if (sort === "price-asc") {
-      return [...filtered].sort(
-        (a, b) => Number.parseFloat(a.priceRange.minVariantPrice.amount) - Number.parseFloat(b.priceRange.minVariantPrice.amount)
-      );
-    }
-    if (sort === "price-desc") {
-      return [...filtered].sort(
-        (a, b) => Number.parseFloat(b.priceRange.minVariantPrice.amount) - Number.parseFloat(a.priceRange.minVariantPrice.amount)
-      );
-    }
     if (sort === "name-asc") {
       return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -92,8 +82,6 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
                 className="h-11 rounded-full border border-ink-500 bg-ink-800 px-4 text-sm text-white focus:border-gold focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
                 <option value="name-asc">Name: A to Z</option>
               </select>
             </label>

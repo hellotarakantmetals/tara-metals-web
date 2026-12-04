@@ -26,9 +26,8 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Gallery"
         title="A look at the range"
-        intro="Idols, lamps, cookware, gift hampers and brassware from our Pune store. Browse the online catalogue to check live pricing and order directly."
+        intro="Idols, lamps, cookware, gift hampers and brassware from our Pune store. Browse the catalogue and get a quote on WhatsApp."
         crumbs={[{ name: "Gallery", path: "/gallery" }]}
       />
       <section className="section !pt-10">
@@ -37,9 +36,9 @@ export default function GalleryPage() {
           <div className="card mt-14 flex flex-col items-start justify-between gap-5 p-8 md:flex-row md:items-center">
             <div>
               <h2 className="text-2xl">Ready to order from the collection?</h2>
-              <p className="mt-2 text-white/65">Explore sizes, pricing, and add items directly to your cart for Shopify Checkout.</p>
+              <p className="mt-2 text-white/65">Pick the pieces and sizes you need, then send us a quote request on WhatsApp.</p>
             </div>
-            <Link href="/products" className="btn-red shrink-0">Shop Catalogue <ArrowRightIcon className="h-4 w-4" /></Link>
+            <Link href="/products" className="btn-red shrink-0">View Catalogue <ArrowRightIcon className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>

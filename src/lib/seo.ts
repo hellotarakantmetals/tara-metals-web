@@ -46,7 +46,7 @@ export const organizationSchema = () => ({
   legalName: site.legalName,
   description: site.shortDescription,
   url: site.url,
-  logo: `${site.url}/images/brand/logo-mark.svg`,
+  logo: `${site.url}/images/brand/tarakant-logo.svg`,
   image: `${site.url}/opengraph-image`,
   telephone: site.phoneE164,
   email: site.email,

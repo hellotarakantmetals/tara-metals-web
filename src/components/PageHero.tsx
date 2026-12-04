@@ -5,13 +5,11 @@ import { breadcrumbSchema } from "@/lib/seo";
 type Crumb = { name: string; path: string };
 
 export default function PageHero({
-  eyebrow,
   title,
   intro,
   crumbs,
   children,
 }: {
-  eyebrow?: string;
   title: string;
   intro?: string;
   crumbs: Crumb[];
@@ -37,7 +35,6 @@ export default function PageHero({
             ))}
           </ol>
         </nav>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 className="mt-5 max-w-3xl text-[2.6rem] leading-[1.08] tracking-tight md:text-[3.4rem]">{title}</h1>
         {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/65">{intro}</p>}
         {children && <div className="mt-8">{children}</div>}

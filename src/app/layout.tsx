@@ -4,8 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CartDrawer from "@/components/CartDrawer";
-import { CartProvider } from "@/components/CartProvider";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Tara Metals",
   },
   description:
-    "Shop brass, copper & kansa cookware, kitchenware, idols and pooja essentials online from Tara Metals, Guruwar Peth, Pune. Pan-India shipping and GST invoices.",
+    "Wholesale brass, copper & kansa cookware, kitchenware, idols and pooja essentials from Tara Metals, Guruwar Peth, Pune. Get a quote on WhatsApp. Pan-India dispatch and GST invoices.",
   applicationName: site.name,
   authors: [{ name: site.name }],
   creator: site.name,
@@ -48,12 +47,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
       <body>
-        <CartProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <CartDrawer />
-        </CartProvider>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <WhatsAppFloat />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
 
         {site.gaId && (

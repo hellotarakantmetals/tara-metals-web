@@ -10,8 +10,8 @@ type Props = {
   context?: string;
 };
 
-/** Every "Enquire Now" on the site goes through this — opens WhatsApp with a pre-filled message. */
-export default function EnquireButton({ message, label = "Enquire Now", variant = "red", className = "", context }: Props) {
+/** Every "Get a Quote" on the site goes through this — opens WhatsApp with a pre-filled message. */
+export default function EnquireButton({ message, label = "Get a Quote", variant = "gold", className = "", context }: Props) {
   const cls = variant === "gold" ? "btn-gold" : variant === "outline" ? "btn-outline" : "btn-red";
   return (
     <a

@@ -37,7 +37,6 @@ export default function BulkOrdersPage() {
   return (
     <>
       <PageHero
-        eyebrow="Bulk & Gifting"
         title="Bulk orders, custom engraving and gift sets"
         intro="Whether you need 50 copper bottles with your logo or 5,000 diyas for Diwali retail, send us the brief and we'll come back with options, rates and timelines."
         crumbs={[{ name: "Bulk Orders", path: "/bulk-orders" }]}
@@ -47,7 +46,7 @@ export default function BulkOrdersPage() {
 
       <section className="section">
         <div className="container">
-          <SectionHeading eyebrow="Who it's for" title="Programmes for every kind of buyer" />
+          <SectionHeading title="Programmes for every kind of buyer" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {programmes.map(({ Icon, title, text }) => (
               <div key={title} className="card p-6">
@@ -66,8 +65,7 @@ export default function BulkOrdersPage() {
             <SmartImage src={stock.diyas.src} fallback="/images/gallery/gift-hamper.svg" alt="Brass diyas for festive gifting" sizes="(max-width: 1024px) 100vw, 50vw" />
           </div>
           <div>
-            <p className="eyebrow">Popular gift ideas</p>
-            <h2 className="mt-3 text-3xl md:text-4xl">Gifts people actually keep and use</h2>
+            <h2 className="text-3xl md:text-4xl">Gifts people actually keep and use</h2>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {ideas.map((i) => (
                 <li key={i} className="flex gap-3 text-sm text-white/75"><CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {i}</li>

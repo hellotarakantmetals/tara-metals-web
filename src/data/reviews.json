@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Customer name",
+    "product": "copper-water-bottle",
+    "rating": 5,
+    "text": "Customer review goes here. Replace this placeholder with a real review from a buyer."
+  },
+  {
+    "name": "Customer name",
+    "product": "copper-glass-tumbler",
+    "rating": 5,
+    "text": "Customer review goes here. Replace this placeholder with a real review from a buyer."
+  },
+  {
+    "name": "Customer name",
+    "product": "copper-jug",
+    "rating": 5,
+    "text": "Customer review goes here. Replace this placeholder with a real review from a buyer."
+  },
+  {
+    "name": "Customer name",
+    "product": "kansa-thali-set",
+    "rating": 5,
+    "text": "Customer review goes here. Replace this placeholder with a real review from a buyer."
+  },
+  {
+    "name": "Customer name",
+    "product": "brass-samai-oil-lamp",
+    "rating": 5,
+    "text": "Customer review goes here. Replace this placeholder with a real review from a buyer."
+  }
+]

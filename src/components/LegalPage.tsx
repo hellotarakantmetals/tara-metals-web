@@ -5,7 +5,7 @@ import { legalNav, POLICY_UPDATED } from "@/lib/site";
 export default function LegalPage({ title, path, intro, children }: { title: string; path: string; intro: string; children: React.ReactNode }) {
   return (
     <>
-      <PageHero eyebrow="Policies" title={title} intro={intro} crumbs={[{ name: title, path }]} />
+      <PageHero title={title} intro={intro} crumbs={[{ name: title, path }]} />
       <section className="section !pt-10">
         <div className="container grid gap-12 lg:grid-cols-12">
           <article className="prose-legal lg:col-span-8">

@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { formatPrice } from "@/lib/format";
 import type { StoreProduct } from "@/lib/shopify/types";
-import AddToCartButton from "./AddToCartButton";
+import EnquireButton from "./EnquireButton";
 import { CheckIcon, MinusIcon, PhoneIcon, PlusIcon } from "./Icons";
 import SmartImage from "./SmartImage";
 import { site } from "@/lib/site";
+import { productEnquiry } from "@/lib/whatsapp";
 
 export default function ProductDetailClient({ product }: { product: StoreProduct }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string>(product.variants[0]?.id ?? "");
@@ -69,21 +69,6 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           </span>
         </div>
 
-        {selectedVariant && (
-          <div className="mt-4 flex items-baseline gap-3">
-            <p className="font-display text-3xl font-bold text-gold">
-              {formatPrice(selectedVariant.price)}
-            </p>
-            {selectedVariant.compareAtPrice &&
-              Number.parseFloat(selectedVariant.compareAtPrice.amount) >
-                Number.parseFloat(selectedVariant.price.amount) && (
-                <span className="text-base text-white/40 line-through">
-                  {formatPrice(selectedVariant.compareAtPrice)}
-                </span>
-              )}
-          </div>
-        )}
-
         <p className="mt-4 text-lg leading-relaxed text-white/75">{product.description}</p>
 
         {hasMultipleVariants && (
@@ -143,10 +128,14 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             </button>
           </div>
 
-          <AddToCartButton
-            product={product}
-            variantId={selectedVariant?.id}
-            quantity={quantity}
+          <EnquireButton
+            message={productEnquiry({
+              ...product,
+              sku: selectedVariant?.sku || product.sku,
+              size: hasMultipleVariants ? selectedVariant?.title : undefined,
+              quantity,
+            })}
+            context={product.name}
             className="min-h-[48px] flex-1 sm:flex-initial"
           />
 
@@ -160,7 +149,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             ["Metal", product.metal],
             ["Sizes / capacity", product.sizes],
             ["Finish", product.finish],
-            ["Dispatch", "Pan-India shipping · GST invoice available at checkout"],
+            ["Dispatch", "Pan-India dispatch · GST invoice with every order"],
           ].map(([k, v]) => (
             <div key={k} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-4 px-5 py-3.5 text-sm">
               <dt className="text-white/45">{k}</dt>
