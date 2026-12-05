@@ -47,7 +47,7 @@ function opacityForProgress(progress: number) {
  * regardless of scrollbars or where the corridor sits on the page. */
 function getLayout(root: HTMLElement) {
   const width = root.clientWidth || window.innerWidth;
-  const planeW = width < 768 ? Math.min(width * 0.26, 200) : Math.min(width * 0.24, 360);
+  const planeW = width < 768 ? Math.min(width * 0.43, 280) : Math.min(width * 0.24, 360);
   return {
     planeW,
     planeH: planeW * (4 / 3),
@@ -64,7 +64,7 @@ export function Endless({
   icon,
   children,
   duration = 16,
-  imageSizes = "(max-width: 768px) 200px, 440px",
+  imageSizes = "(max-width: 767px) 280px, 440px",
   className,
 }: EndlessProps) {
   const rootRef = useRef<HTMLDivElement>(null);
