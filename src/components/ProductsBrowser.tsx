@@ -41,7 +41,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
 
   return (
     <div>
-      <div className="sticky top-[72px] z-30 -mx-4 border-b border-ink-600 bg-ink/95 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
+      <div className="sticky top-[72px] z-30 -mx-4 border-b border-fg/15 bg-canvas/95 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="tablist" aria-label="Product categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible">
             {tabs.map((t) => {
@@ -55,10 +55,10 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
                   aria-selected={on}
                   onClick={() => select(t.slug)}
                   className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm transition ${
-                    on ? "border-gold bg-gold text-ink" : "border-ink-500 text-white/75 hover:border-gold/60 hover:text-gold"
+                    on ? "border-cta bg-cta text-cta-fg" : "border-fg/15 text-fg/80 hover:border-accent/60 hover:text-accent"
                   }`}
                 >
-                  {t.name} <span className={on ? "text-ink/70" : "text-white/40"}>({count})</span>
+                  {t.name} <span className={on ? "text-cta-fg/70" : "text-fg/55"}>({count})</span>
                 </button>
               );
             })}
@@ -71,7 +71,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search kadhai, Ganesha, copper…"
-                className="h-11 w-full rounded-full border border-ink-500 bg-ink-800 px-5 text-sm text-white placeholder:text-white/35 focus:border-gold focus:outline-none"
+                className="h-11 w-full rounded-full border border-fg/15 bg-canvas-alt px-5 text-sm text-fg placeholder:text-fg/55 focus:border-accent focus:outline-none"
               />
             </label>
             <label className="shrink-0">
@@ -79,7 +79,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="h-11 rounded-full border border-ink-500 bg-ink-800 px-4 text-sm text-white focus:border-gold focus:outline-none"
+                className="h-11 rounded-full border border-fg/15 bg-canvas-alt px-4 text-sm text-fg focus:border-accent focus:outline-none"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="name-asc">Name: A to Z</option>
@@ -89,7 +89,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
         </div>
       </div>
 
-      {activeCat && <p className="mt-8 max-w-3xl text-white/65">{activeCat.blurb}</p>}
+      {activeCat && <p className="mt-8 max-w-3xl text-fg/70">{activeCat.blurb}</p>}
 
       {list.length > 0 ? (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -98,7 +98,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
       ) : (
         <div className="card mt-10 p-10 text-center">
           <h2 className="text-2xl">No matching products found</h2>
-          <p className="mx-auto mt-3 max-w-md text-white/65">
+          <p className="mx-auto mt-3 max-w-md text-fg/70">
             Try clearing your search or switching back to All Products to browse the full collection.
           </p>
           <button

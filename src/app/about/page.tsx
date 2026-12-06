@@ -35,7 +35,7 @@ export default function AboutPage() {
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
-            <div className="mt-6 space-y-4 leading-relaxed text-white/70">
+            <div className="mt-6 space-y-4 leading-relaxed text-fg/80">
               <p>
                 Tara Metals is run by {site.owner} from {site.address.street}, in the heart of Pune&apos;s traditional
                 utensil and metalware market. We work as a wholesale supplier to shops, gifting companies,
@@ -54,27 +54,27 @@ export default function AboutPage() {
             {/* VERIFY with Tarakant: founding year, family history, team size — add them here once confirmed. */}
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl border border-gold/30">
+            <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl border border-accent/30">
               <SmartImage src={stock.artisan.src} fallback={stock.artisan.fallback} alt={stock.artisan.alt} sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-gold/30">
+            <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30">
               <SmartImage src={stock.brassLamp.src} fallback={stock.brassLamp.fallback} alt={stock.brassLamp.alt} sizes="25vw" />
             </div>
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-gold/30">
+            <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30">
               <SmartImage src={stock.copperJugs.src} fallback={stock.copperJugs.fallback} alt={stock.copperJugs.alt} sizes="25vw" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section bg-ink-900">
+      <section className="section bg-canvas-alt">
         <div className="container">
           <SectionHeading title="How we do business" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {values.map((v) => (
               <div key={v.title} className="card p-7">
-                <h3 className="text-xl text-gold">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/65">{v.text}</p>
+                <h3 className="text-xl text-accent">{v.title}</h3>
+                <p className="mt-3 leading-relaxed text-fg/70">{v.text}</p>
               </div>
             ))}
           </div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 "Kitchen storage — masala dabbas, ghee pots, glass jars",
                 "Corporate & festive gift sets with engraving and gift boxes",
               ].map((t) => (
-                <li key={t} className="flex gap-3 text-white/75"><CheckIcon className="mt-1 h-4 w-4 shrink-0 text-gold" /> {t}</li>
+                <li key={t} className="flex gap-3 text-fg/80"><CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" /> {t}</li>
               ))}
             </ul>
             <Link href="/products" className="btn-outline mt-8">See the catalogue <ArrowRightIcon className="h-4 w-4" /></Link>
@@ -102,11 +102,11 @@ export default function AboutPage() {
           <div className="card self-start p-8">
             <h2 className="text-2xl">Business details</h2>
             <dl className="mt-6 space-y-4 text-sm">
-              <div><dt className="text-white/45">Trade name</dt><dd className="mt-1 text-white/85">{site.legalName}</dd></div>
-              <div><dt className="text-white/45">Address</dt><dd className="mt-1 text-white/85">{fullAddress}</dd></div>
-              <div><dt className="text-white/45">GSTIN</dt><dd className="mt-1 text-white/85">{site.gstin}</dd></div>
-              <div><dt className="text-white/45">Nature of business</dt><dd className="mt-1 text-white/85">Wholesale supplier &amp; trader</dd></div>
-              <div><dt className="text-white/45">Contact</dt><dd className="mt-1 text-white/85">{site.phoneDisplay} · {site.email}</dd></div>
+              <div><dt className="text-fg/55">Trade name</dt><dd className="mt-1 text-fg/90">{site.legalName}</dd></div>
+              <div><dt className="text-fg/55">Address</dt><dd className="mt-1 text-fg/90">{fullAddress}</dd></div>
+              <div><dt className="text-fg/55">GSTIN</dt><dd className="mt-1 text-fg/90">{site.gstin}</dd></div>
+              <div><dt className="text-fg/55">Nature of business</dt><dd className="mt-1 text-fg/90">Wholesale supplier &amp; trader</dd></div>
+              <div><dt className="text-fg/55">Contact</dt><dd className="mt-1 text-fg/90">{site.phoneDisplay} · {site.email}</dd></div>
             </dl>
             <Link href="/products" className="btn-gold mt-8">Shop the Store <ArrowRightIcon className="h-4 w-4" /></Link>
           </div>

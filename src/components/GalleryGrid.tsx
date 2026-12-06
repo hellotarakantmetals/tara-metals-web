@@ -40,7 +40,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
             key={t}
             onClick={() => setTag(t)}
             aria-pressed={tag === t}
-            className={`min-h-[44px] rounded-full border px-4 text-sm transition ${tag === t ? "border-gold bg-gold text-ink" : "border-ink-500 text-white/75 hover:border-gold/60"}`}
+            className={`min-h-[44px] rounded-full border px-4 text-sm transition ${tag === t ? "border-cta bg-cta text-cta-fg" : "border-fg/15 text-fg/80 hover:border-accent/60"}`}
           >
             {t}
           </button>
@@ -55,8 +55,8 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 <SmartImage src={it.src} fallback={it.fallback} alt={it.alt} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" />
               </div>
               <div className="flex items-center justify-between gap-3 px-4 py-3">
-                <span className="text-sm text-white/80">{it.caption}</span>
-                <span className="shrink-0 text-[11px] uppercase tracking-widest text-kumkum-400">{it.tag}</span>
+                <span className="text-sm text-fg/90">{it.caption}</span>
+                <span className="shrink-0 text-[11px] uppercase tracking-widest text-accent">{it.tag}</span>
               </div>
             </button>
           </li>
@@ -64,13 +64,13 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       </ul>
 
       {current && (
-        <div role="dialog" aria-modal="true" aria-label={current.caption} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4" onClick={close}>
+        <div role="dialog" aria-modal="true" aria-label={current.caption} className="theme-dark fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4" onClick={close}>
           <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-gold/30 bg-ink">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-accent/30 bg-canvas">
               <SmartImage src={current.src} fallback={current.fallback} alt={current.alt} className="object-contain" sizes="90vw" />
             </div>
-            <p className="mt-3 text-center text-white/80">{current.caption}</p>
-            <button onClick={close} className="absolute -top-3 right-0 flex h-11 w-11 -translate-y-full items-center justify-center rounded-full border border-gold/40 text-gold" aria-label="Close">
+            <p className="mt-3 text-center text-fg/90">{current.caption}</p>
+            <button onClick={close} className="absolute -top-3 right-0 flex h-11 w-11 -translate-y-full items-center justify-center rounded-full border border-accent/40 text-accent" aria-label="Close">
               <CloseIcon />
             </button>
             <div className="mt-4 flex justify-center gap-3">

@@ -59,11 +59,11 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="section bg-ink-900">
+        <section className="section bg-canvas-alt">
           <div className="container">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-3xl">More in {p.categoryName ?? cat?.name ?? "this collection"}</h2>
-              <Link href={`/products?category=${p.category}`} className="text-sm text-gold hover:underline">
+              <Link href={`/products?category=${p.category}`} className="text-sm text-accent hover:underline">
                 View all
               </Link>
             </div>

@@ -12,7 +12,7 @@ export default function WhatsAppFloat() {
     >
       <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30 motion-reduce:hidden" />
       <WhatsAppIcon className="relative h-7 w-7" />
-      <span className="pointer-events-none absolute right-16 hidden whitespace-nowrap rounded-full bg-ink-700 px-3 py-1.5 text-xs text-white shadow-gold group-hover:block">
+      <span className="pointer-events-none absolute right-16 hidden whitespace-nowrap rounded-full bg-surface px-3 py-1.5 text-xs text-fg shadow-gold group-hover:block">
         Get a quote
       </span>
     </a>

@@ -3,22 +3,58 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light theme (default): cream page, burgundy headings & buttons, dark wine text. Values are RGB triplets. */
   :root {
+    color-scheme: light;
+    --canvas: 254 245 233; /* #FEF5E9 cream */
+    --canvas-alt: 248 236 219; /* alternate sections */
+    --surface: 255 252 246; /* cards */
+    --fg: 43 22 26; /* dark wine-brown text */
+    --heading: 142 27 46; /* #8E1B2E burgundy */
+    --accent: 142 27 46;
+    --cta: 142 27 46;
+    --cta-fg: 255 255 255;
+  }
+  /* Dark zones (hero, footer, burgundy bands): same classes, dark values, gold accents. */
+  .theme-dark,
+  .panel-burgundy {
     color-scheme: dark;
+    --canvas: 10 7 8;
+    --canvas-alt: 17 11 13;
+    --surface: 27 17 20;
+    --fg: 255 255 255;
+    --heading: 255 255 255;
+    --accent: 198 160 88;
+    --cta: 198 160 88;
+    --cta-fg: 10 7 8;
+    color: rgb(var(--fg) / 0.8);
+  }
+  /* Light island: a cream card sitting inside a dark zone (e.g. the Most-Loved Sets cards on the burgundy band). */
+  .theme-light {
+    color-scheme: light;
+    --canvas: 254 245 233;
+    --canvas-alt: 248 236 219;
+    --surface: 255 252 246;
+    --fg: 43 22 26;
+    --heading: 142 27 46;
+    --accent: 142 27 46;
+    --cta: 142 27 46;
+    --cta-fg: 255 255 255;
+    color: rgb(var(--fg) / 0.8);
   }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
   }
   body {
-    @apply relative bg-ink font-sans text-white/75 antialiased;
+    @apply relative bg-canvas font-sans text-fg/80 antialiased;
   }
   body::before {
     content: "";
     @apply pointer-events-none fixed inset-0 z-[1] bg-grain opacity-[0.035] mix-blend-overlay;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-normal text-white;
+    @apply font-display font-normal text-heading;
     text-wrap: balance;
     letter-spacing: -0.01em;
   }
@@ -26,7 +62,7 @@
     @apply bg-gold text-ink;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ink;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
   }
 }
 
@@ -36,64 +72,65 @@
     @apply bg-clip-text text-transparent;
   }
 
-  /* Buttons — ink/gold inversion is the primary CTA; kumkum is a rare, precision accent only */
+  /* Buttons — the primary CTA is burgundy on light sections and gold on dark zones (via --cta) */
   .btn {
     @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] transition duration-300;
   }
   .btn-primary {
-    @apply btn border border-gold/70 bg-gold text-ink hover:bg-transparent hover:text-gold;
+    @apply btn border border-cta bg-cta text-cta-fg hover:bg-transparent hover:text-cta;
   }
   .btn-outline {
-    @apply btn border border-white/25 text-white hover:border-white/50 hover:bg-white/[0.06];
+    @apply btn border border-fg/25 text-fg hover:border-fg/50 hover:bg-fg/[0.06];
   }
   .btn-dark {
-    @apply btn border border-white/15 bg-transparent text-white hover:border-white/40;
+    @apply btn border border-fg/15 bg-transparent text-fg hover:border-fg/40;
   }
   .btn-link {
-    @apply inline-flex items-center gap-2 text-sm text-gold/90 underline-offset-[6px] transition hover:text-gold hover:underline;
+    @apply inline-flex items-center gap-2 text-sm text-accent/90 underline-offset-[6px] transition hover:text-accent hover:underline;
   }
-  /* Legacy aliases kept so existing markup keeps working during rollout */
-  .btn-red {
-    @apply btn border border-kumkum/70 bg-kumkum text-white hover:bg-kumkum-600;
+  /* Aliases kept so existing markup keeps working */
+  .btn-burgundy {
+    @apply btn-primary;
   }
   .btn-gold {
     @apply btn-primary;
   }
 
   .card {
-    @apply relative rounded-[1.75rem] border border-white/[0.06] bg-ink-700/70 transition duration-500 before:absolute before:inset-x-6 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-gradient-to-r before:from-transparent before:via-gold before:to-transparent before:transition before:duration-500 hover:-translate-y-1 hover:border-white/[0.1] hover:shadow-lift hover:before:scale-x-100;
+    @apply relative rounded-[1.75rem] border border-fg/[0.14] bg-surface/70 transition duration-500 before:absolute before:inset-x-6 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-gradient-to-r before:from-transparent before:via-accent before:to-transparent before:transition before:duration-500 hover:-translate-y-1 hover:border-accent/25 hover:shadow-lift hover:before:scale-x-100;
   }
   .hairline {
-    @apply border-white/[0.08];
+    @apply border-fg/[0.14];
   }
   .section {
     @apply py-20 md:py-28 lg:py-32;
   }
-  .panel-paper {
-    @apply bg-paper text-paper-ink;
+  /* Burgundy band — a dark editorial panel between cream sections (dark zone, see :root above) */
+  .panel-burgundy {
+    @apply border-y border-accent/20 bg-burgundy-band;
   }
   .divider-gold {
-    @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent;
+    @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-accent to-transparent;
   }
   .num {
-    @apply font-display text-2xl text-gold/80;
+    @apply font-display text-2xl text-accent/80;
   }
 
   .prose-legal h2 {
-    @apply mb-3 mt-10 text-2xl text-gold;
+    @apply mb-3 mt-10 text-2xl text-accent;
   }
   .prose-legal h3 {
-    @apply mb-2 mt-6 text-lg text-white;
+    @apply mb-2 mt-6 text-lg text-fg;
   }
   .prose-legal p,
   .prose-legal li {
-    @apply leading-relaxed text-white/75;
+    @apply leading-relaxed text-fg/80;
   }
   .prose-legal ul {
-    @apply my-3 list-disc space-y-1 pl-6 marker:text-gold;
+    @apply my-3 list-disc space-y-1 pl-6 marker:text-accent;
   }
   .prose-legal a {
-    @apply text-gold underline-offset-4 hover:underline;
+    @apply text-accent underline-offset-4 hover:underline;
   }
 }
 

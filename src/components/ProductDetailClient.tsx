@@ -26,7 +26,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
   return (
     <div className="container grid gap-12 lg:grid-cols-2">
       <div>
-        <div className="relative aspect-square overflow-hidden rounded-3xl border border-gold/30 bg-ink-800">
+        <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30 bg-canvas-alt">
           <SmartImage
             src={selectedVariant?.image?.url || currentImg?.url}
             fallback={product.image}
@@ -42,8 +42,8 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
                 key={`${img.url}-${i}`}
                 type="button"
                 onClick={() => setActiveImageIdx(i)}
-                className={`relative aspect-square overflow-hidden rounded-xl border bg-ink-800 transition ${
-                  i === activeImageIdx ? "border-gold ring-1 ring-gold" : "border-ink-600 hover:border-gold/50"
+                className={`relative aspect-square overflow-hidden rounded-xl border bg-canvas-alt transition ${
+                  i === activeImageIdx ? "border-accent ring-1 ring-accent" : "border-fg/15 hover:border-accent/50"
                 }`}
               >
                 <SmartImage src={img.url} fallback={product.image} alt={img.altText || product.name} sizes="120px" />
@@ -55,25 +55,25 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
 
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm uppercase tracking-widest text-white/45">
+          <p className="text-sm uppercase tracking-widest text-fg/55">
             SKU {selectedVariant?.sku || product.sku}
           </p>
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
               selectedVariant?.availableForSale
-                ? "border border-gold/40 bg-gold/10 text-gold"
-                : "border border-kumkum/40 bg-kumkum/15 text-kumkum-400"
+                ? "border border-accent/40 bg-accent/10 text-accent"
+                : "border border-burgundy-500/40 bg-burgundy-700/10 text-burgundy-700"
             }`}
           >
             {selectedVariant?.availableForSale ? "In Stock" : "Out of Stock"}
           </span>
         </div>
 
-        <p className="mt-4 text-lg leading-relaxed text-white/75">{product.description}</p>
+        <p className="mt-4 text-lg leading-relaxed text-fg/80">{product.description}</p>
 
         {hasMultipleVariants && (
           <div className="mt-7">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold">
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">
               Select Option / Size
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -87,8 +87,8 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
                     disabled={!v.availableForSale}
                     className={`min-h-[40px] rounded-full border px-4 py-2 text-sm transition ${
                       active
-                        ? "border-gold bg-gold font-semibold text-ink"
-                        : "border-ink-500 text-white/80 hover:border-gold/60 hover:text-gold"
+                        ? "border-cta bg-cta font-semibold text-cta-fg"
+                        : "border-fg/15 text-fg/90 hover:border-accent/60 hover:text-accent"
                     } disabled:cursor-not-allowed disabled:opacity-40`}
                   >
                     {v.title}
@@ -100,12 +100,12 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
         )}
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <div className="inline-flex h-12 items-center rounded-full border border-ink-500 bg-ink-800 px-1">
+          <div className="inline-flex h-12 items-center rounded-full border border-fg/15 bg-canvas-alt px-1">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Decrease quantity"
-              className="flex h-10 w-10 items-center justify-center text-white/70 hover:text-gold"
+              className="flex h-10 w-10 items-center justify-center text-fg/80 hover:text-accent"
             >
               <MinusIcon className="h-4 w-4" />
             </button>
@@ -116,13 +116,13 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
               value={quantity}
               onChange={(e) => setQuantity(Math.max(1, Math.min(999, Number(e.target.value) || 1)))}
               aria-label="Quantity"
-              className="w-12 bg-transparent text-center text-sm font-semibold text-white focus:outline-none"
+              className="w-12 bg-transparent text-center text-sm font-semibold text-fg focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(999, q + 1))}
               aria-label="Increase quantity"
-              className="flex h-10 w-10 items-center justify-center text-white/70 hover:text-gold"
+              className="flex h-10 w-10 items-center justify-center text-fg/80 hover:text-accent"
             >
               <PlusIcon className="h-4 w-4" />
             </button>
@@ -144,7 +144,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           </a>
         </div>
 
-        <dl className="mt-8 divide-y divide-ink-600 rounded-2xl border border-ink-600 bg-ink-700/60">
+        <dl className="mt-8 divide-y divide-fg/15 rounded-2xl border border-fg/15 bg-surface/60">
           {[
             ["Metal", product.metal],
             ["Sizes / capacity", product.sizes],
@@ -152,28 +152,28 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             ["Dispatch", "Pan-India dispatch · GST invoice with every order"],
           ].map(([k, v]) => (
             <div key={k} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-4 px-5 py-3.5 text-sm">
-              <dt className="text-white/45">{k}</dt>
-              <dd className="text-white/85">{v}</dd>
+              <dt className="text-fg/55">{k}</dt>
+              <dd className="text-fg/90">{v}</dd>
             </div>
           ))}
         </dl>
 
         {product.uses.length > 0 && (
           <>
-            <h2 className="mt-8 font-sans text-sm font-semibold uppercase tracking-widest text-gold">Ideal for</h2>
+            <h2 className="mt-8 font-sans text-sm font-semibold uppercase tracking-widest text-accent">Ideal for</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {product.uses.map((u) => (
-                <li key={u} className="flex items-center gap-1.5 rounded-full border border-ink-500 px-3 py-1.5 text-sm text-white/75">
-                  <CheckIcon className="h-3.5 w-3.5 text-gold" /> {u}
+                <li key={u} className="flex items-center gap-1.5 rounded-full border border-fg/15 px-3 py-1.5 text-sm text-fg/80">
+                  <CheckIcon className="h-3.5 w-3.5 text-accent" /> {u}
                 </li>
               ))}
             </ul>
           </>
         )}
 
-        <p className="mt-5 text-xs text-white/45">
+        <p className="mt-5 text-xs text-fg/55">
           Looking for custom engraving or large institutional orders? Visit our{" "}
-          <Link href="/bulk-orders" className="text-gold underline-offset-4 hover:underline">
+          <Link href="/bulk-orders" className="text-accent underline-offset-4 hover:underline">
             Bulk Orders
           </Link>{" "}
           page.

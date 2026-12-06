@@ -151,7 +151,7 @@ export function Endless({
   return (
     <div
       ref={rootRef}
-      className={cn("relative h-full w-full select-none overflow-hidden bg-ink", className)}
+      className={cn("relative h-full w-full select-none overflow-hidden bg-canvas", className)}
       style={{ perspective: "1100px" }}
     >
       <div
@@ -164,7 +164,7 @@ export function Endless({
           <div
             key={`${item.src}-${index}`}
             data-endless-plane
-            className="absolute left-1/2 top-1/2 origin-center overflow-hidden bg-ink will-change-transform"
+            className="absolute left-1/2 top-1/2 origin-center overflow-hidden bg-canvas will-change-transform"
             style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
           >
             <Image
@@ -183,7 +183,7 @@ export function Endless({
       {/* Soft center radial fade to keep headline legible without hiding the inner corridor */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_40%_54%_at_50%_48%,rgba(13,11,8,0.88)_0%,rgba(13,11,8,0.45)_55%,rgba(13,11,8,0)_100%)]"
+        className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_40%_54%_at_50%_48%,rgba(10,7,8,0.88)_0%,rgba(10,7,8,0.45)_55%,rgba(10,7,8,0)_100%)]"
       />
 
       {children ? (
@@ -192,7 +192,7 @@ export function Endless({
         </div>
       ) : (
         title && (
-          <h1 className="pointer-events-none absolute left-1/2 top-1/2 z-50 w-max max-w-[85vw] -translate-x-1/2 -translate-y-1/2 text-center font-display text-2xl font-semibold leading-tight tracking-[0.04em] text-white md:text-4xl lg:text-5xl">
+          <h1 className="pointer-events-none absolute left-1/2 top-1/2 z-50 w-max max-w-[85vw] -translate-x-1/2 -translate-y-1/2 text-center font-display text-2xl font-semibold leading-tight tracking-[0.04em] text-fg md:text-4xl lg:text-5xl">
             {title.split("\n").map((line, index) => (
               <span key={index} className="block">
                 {line}
@@ -206,7 +206,7 @@ export function Endless({
         <div className="pointer-events-none absolute bottom-8 left-1/2 z-50 flex w-max max-w-[88vw] -translate-x-1/2 flex-col items-center gap-2 md:bottom-8">
           {icon}
           {caption && (
-            <p className="text-center font-sans text-xs font-medium tracking-wide text-white/60 sm:text-sm">
+            <p className="text-center font-sans text-xs font-medium tracking-wide text-fg/70 sm:text-sm">
               {caption}
             </p>
           )}

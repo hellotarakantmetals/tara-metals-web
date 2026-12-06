@@ -7,12 +7,12 @@ import { PlusIcon, ShieldIcon, TagIcon, TruckIcon, WhatsAppIcon } from "../Icons
 import SmartImage from "../SmartImage";
 import Carousel from "./Carousel";
 
-export function SectionTitle({ title, subtitle, light = false }: { title: string; subtitle?: string; light?: boolean }) {
+export function SectionTitle({ title, subtitle, onBurgundy = false }: { title: string; subtitle?: string; onBurgundy?: boolean }) {
   return (
     <div className="text-center">
-      <h2 className={`text-[1.9rem] leading-tight md:text-[2.4rem] ${light ? "text-paper-ink" : ""}`}>{title}</h2>
-      <span aria-hidden className={`mx-auto mt-4 block h-px w-12 ${light ? "bg-paper-ink/50" : "bg-gold"}`} />
-      {subtitle && <p className={`mx-auto mt-4 max-w-xl italic ${light ? "text-paper-ink/65" : "text-white/55"}`}>{subtitle}</p>}
+      <h2 className="text-[1.9rem] leading-tight md:text-[2.4rem]">{title}</h2>
+      <span aria-hidden className="mx-auto mt-4 block h-px w-12 bg-gold" />
+      {subtitle && <p className={`mx-auto mt-4 max-w-xl italic ${onBurgundy ? "text-fg/80" : "text-fg/65"}`}>{subtitle}</p>}
     </div>
   );
 }
@@ -33,41 +33,41 @@ export function MostLovedSets({ products }: { products: Map<string, StoreProduct
   if (!resolved.length) return null;
 
   return (
-    <section className="bg-paper py-16 md:py-20">
+    <section className="panel-burgundy py-16 md:py-20">
       <div className="container">
-        <SectionTitle light title="Most-Loved Sets" subtitle="Pieces that work best together, for the kitchen, the table and the mandir." />
+        <SectionTitle onBurgundy title="Most-Loved Sets" subtitle="Pieces that work best together, for the kitchen, the table and the mandir." />
         <Carousel
           label="Product sets"
           className="mt-12"
           itemClassName="w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
         >
           {resolved.map((s) => (
-            <article key={s.name} className="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-paper-line bg-cream">
+            <article key={s.name} className="theme-light flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-gold/50 bg-canvas-alt">
               <div className="relative p-5 pb-6">
-                <span className="inline-block rounded-full border border-paper-line bg-white px-3 py-1 text-xs text-paper-ink/80">{s.tag}</span>
+                <span className="inline-block rounded-full border border-accent/30 bg-surface px-3 py-1 text-xs text-accent">{s.tag}</span>
                 <div className="mt-4 flex items-center gap-3">
                   {s.products.map((p, i) => (
                     <div key={p.slug} className="contents">
                       {i > 0 && (
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-paper-line bg-white text-paper-ink">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-surface text-accent">
                           <PlusIcon className="h-3.5 w-3.5" />
                         </span>
                       )}
-                      <Link href={`/products/${p.slug}`} className="relative block aspect-square flex-1 overflow-hidden rounded-2xl bg-white" aria-label={p.name}>
+                      <Link href={`/products/${p.slug}`} className="relative block aspect-square flex-1 overflow-hidden rounded-2xl bg-canvas" aria-label={p.name}>
                         <SmartImage src={p.photo} fallback={p.image} alt={p.name} sizes="(max-width: 640px) 40vw, 15vw" className="object-cover" />
                       </Link>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="flex flex-1 flex-col border-t border-paper-line bg-white/60 p-5">
-                <h3 className="text-xl text-paper-ink">{s.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-paper-ink/65">{s.text}</p>
-                <p className="mt-auto pt-4 text-sm text-paper-ink/80">
+              <div className="flex flex-1 flex-col border-t border-fg/10 bg-canvas p-5">
+                <h3 className="text-xl">{s.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg/70">{s.text}</p>
+                <p className="mt-auto pt-4 text-sm text-fg/80">
                   {s.products.map((p, i) => (
                     <span key={p.slug}>
                       {i > 0 && " + "}
-                      <Link href={`/products/${p.slug}`} className="underline underline-offset-4 hover:text-paper-ink">{p.name}</Link>
+                      <Link href={`/products/${p.slug}`} className="underline underline-offset-4 hover:text-accent">{p.name}</Link>
                     </span>
                   ))}
                 </p>
@@ -76,7 +76,7 @@ export function MostLovedSets({ products }: { products: Map<string, StoreProduct
           ))}
         </Carousel>
         <div className="mt-10 text-center">
-          <Link href="/products" className="btn border border-paper-ink bg-paper-ink text-paper hover:bg-transparent hover:text-paper-ink">
+          <Link href="/products" className="btn-primary">
             View all products
           </Link>
         </div>
@@ -88,9 +88,9 @@ export function MostLovedSets({ products }: { products: Map<string, StoreProduct
 export function BrandStatement() {
   return (
     <section className="pb-6 pt-16 md:pt-20">
-      <p className="container text-center font-display text-[1.5rem] leading-snug text-white/70 md:text-[2rem]">
-        Honest metal, made to be <strong className="font-medium text-gold">used every day</strong> and{" "}
-        <strong className="font-medium text-gold">handed down for generations</strong>.
+      <p className="container text-center font-display text-[1.5rem] leading-snug text-fg/80 md:text-[2rem]">
+        Honest metal, made to be <strong className="font-medium text-accent">used every day</strong> and{" "}
+        <strong className="font-medium text-accent">handed down for generations</strong>.
       </p>
     </section>
   );
@@ -109,8 +109,8 @@ export function TrustBadges() {
       <ul className="container flex flex-wrap justify-center gap-x-12 gap-y-8 sm:gap-x-20">
         {badges.map(({ Icon, label }) => (
           <li key={label.join(" ")} className="flex w-24 flex-col items-center text-center">
-            <Icon className="h-9 w-9 text-gold" />
-            <span className="mt-3 text-sm leading-snug text-white/70">
+            <Icon className="h-9 w-9 text-accent" />
+            <span className="mt-3 text-sm leading-snug text-fg/80">
               {label[0]}
               <br />
               {label[1]}
@@ -140,7 +140,7 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
             const photo = tilePhotos[c.slug];
             return (
               <Link key={c.slug} href={`/products?category=${c.slug}`} className="group text-center">
-                <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-ink-700">
+                <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-surface">
                   <SmartImage
                     src={photo?.src ?? c.photo}
                     fallback={c.image}
@@ -149,7 +149,7 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
                     className={`object-cover ${photo?.position ?? ""} transition duration-700 group-hover:scale-105`}
                   />
                 </div>
-                <p className="mt-4 font-display text-lg text-gold/90 transition group-hover:text-gold">{c.name}</p>
+                <p className="mt-4 font-display text-lg text-accent/90 transition group-hover:text-accent">{c.name}</p>
               </Link>
             );
           })}
@@ -175,7 +175,7 @@ export function Spotlight() {
         <SectionTitle title="Products in Spotlight" />
         <div className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:px-0 [&::-webkit-scrollbar]:hidden">
           {spotlight.map((s) => (
-            <Link key={s.title} href={s.href} className="group relative block aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink-700 sm:w-[30%] lg:w-auto">
+            <Link key={s.title} href={s.href} className="group relative block aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface sm:w-[30%] lg:w-auto">
               <SmartImage src={s.src} fallback="/images/gallery/showroom.svg" alt={s.title} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/70 to-transparent" />
               <span className="absolute inset-x-3 top-6 text-center font-display text-lg leading-tight text-white">{s.title}</span>
@@ -189,7 +189,7 @@ export function Spotlight() {
 
 export function Journal() {
   return (
-    <section className="border-t border-white/[0.06] py-16 md:py-20">
+    <section className="border-t border-fg/[0.14] py-16 md:py-20">
       <div className="container">
         <SectionTitle title="From Our Journal" />
         {/* Swipe row on phones so each photo isn't a full-screen square; 3-column grid from md up. */}
@@ -197,14 +197,14 @@ export function Journal() {
           {journal.map((post) => {
             const body = (
               <>
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-ink-700">
+                <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface">
                   <SmartImage src={post.image} fallback="/images/gallery/showroom.svg" alt="" sizes="(max-width: 640px) 75vw, (max-width: 768px) 45vw, 33vw" className={`object-cover ${"position" in post ? post.position : ""}`} />
                   {!post.href && (
-                    <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1 text-xs text-white/85 backdrop-blur">Coming soon</span>
+                    <span className="absolute left-4 top-4 rounded-full bg-canvas/80 px-3 py-1 text-xs text-fg/90 backdrop-blur">Coming soon</span>
                   )}
                 </div>
-                <h3 className="mt-5 font-sans text-base font-normal leading-snug text-white/90">{post.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">{post.excerpt}</p>
+                <h3 className="mt-5 font-sans text-base font-normal leading-snug text-fg/90">{post.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-fg/65">{post.excerpt}</p>
               </>
             );
             const item = "w-[75%] shrink-0 snap-start sm:w-[45%] md:w-auto";
@@ -224,7 +224,7 @@ function Stars({ rating }: { rating: number }) {
   return (
     <div className="flex justify-center gap-1" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} viewBox="0 0 20 20" className={`h-5 w-5 ${i < rating ? "fill-gold" : "fill-white/15"}`} aria-hidden>
+        <svg key={i} viewBox="0 0 20 20" className={`h-5 w-5 ${i < rating ? "fill-accent" : "fill-fg/15"}`} aria-hidden>
           <path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15.2 4.7 18l1.1-6L1.4 7.8l6-.8z" />
         </svg>
       ))}
@@ -234,7 +234,7 @@ function Stars({ rating }: { rating: number }) {
 
 export function Reviews({ products }: { products: Map<string, StoreProduct> }) {
   return (
-    <section className="border-t border-white/[0.06] py-16 md:py-20">
+    <section className="border-t border-fg/[0.14] py-16 md:py-20">
       <div className="container">
         <SectionTitle title="Customers Are Saying" />
         <Carousel
@@ -245,16 +245,16 @@ export function Reviews({ products }: { products: Map<string, StoreProduct> }) {
           {reviews.map((r, i) => {
             const p = products.get(r.product);
             return (
-              <article key={i} className="flex h-full flex-col overflow-hidden rounded-2xl bg-ink-700 text-center">
-                <div className="relative aspect-[4/3] bg-ink-800">
+              <article key={i} className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface text-center">
+                <div className="relative aspect-[4/3] bg-canvas-alt">
                   {p && <SmartImage src={p.photo} fallback={p.image} alt={p.name} sizes="(max-width: 640px) 80vw, 25vw" className="object-cover" />}
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="text-sm leading-relaxed text-white/75">{r.text}</p>
+                  <p className="text-sm leading-relaxed text-fg/80">{r.text}</p>
                   <div className="mt-auto pt-5">
                     <Stars rating={r.rating} />
-                    <p className="mt-3 text-sm font-medium text-white/90">{r.name}</p>
-                    {p && <p className="mt-1 text-xs text-white/45">{p.name}</p>}
+                    <p className="mt-3 text-sm font-medium text-fg/90">{r.name}</p>
+                    {p && <p className="mt-1 text-xs text-fg/55">{p.name}</p>}
                   </div>
                 </div>
               </article>

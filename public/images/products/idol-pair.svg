@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Ganesh-Lakshmi Idol Set">
 <defs>
-  <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2a2312"/><stop offset=".55" stop-color="#110f09"/><stop offset="1" stop-color="#050505"/></radialGradient>
+  <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#3A0F1E"/><stop offset=".55" stop-color="#16090E"/><stop offset="1" stop-color="#050304"/></radialGradient>
   <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF0C4"/><stop offset=".35" stop-color="#E3C45E"/><stop offset=".7" stop-color="#B8922A"/><stop offset="1" stop-color="#6F5618"/></linearGradient>
   <linearGradient id="mv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F5618"/><stop offset=".25" stop-color="#B8922A"/><stop offset=".5" stop-color="#FBF0C4"/><stop offset=".75" stop-color="#E3C45E"/><stop offset="1" stop-color="#6F5618"/></linearGradient>
   <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F5618"/><stop offset="1" stop-color="#1a1406"/></linearGradient>
-  <radialGradient id="flame" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".5" stop-color="#FFB23F"/><stop offset="1" stop-color="#C1121F" stop-opacity="0"/></radialGradient>
+  <radialGradient id="flame" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".5" stop-color="#FFB23F"/><stop offset="1" stop-color="#B93A58" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="800" height="800" fill="url(#bg)"/>
 <g fill="none" stroke="#D4AF37" stroke-opacity=".09">
@@ -22,5 +22,5 @@
       <path d="M330 470 Q290 440 270 470 M470 470 Q510 440 530 470" stroke="url(#m)" stroke-width="18" stroke-linecap="round" fill="none"/></g><path d="M230 560 Q260 520 300 560 Q340 515 380 560 Q400 510 420 560 Q460 515 500 560 Q540 520 570 560 Z" fill="url(#mv)"/><rect x="230" y="560" width="340" height="30" rx="6" fill="url(#m)"/>
 <rect x="24" y="24" width="752" height="752" fill="none" stroke="#D4AF37" stroke-opacity=".35" rx="6"/>
 <text x="400" y="700" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#F5E9BF">Ganesh-Lakshmi Idol Set</text>
-<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#C1121F">TARA METALS · PUNE</text>
+<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METALS · PUNE</text>
 </svg>

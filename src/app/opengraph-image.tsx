@@ -17,20 +17,20 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "70px 80px",
-          background: "radial-gradient(ellipse at 75% 40%, #3a2e12 0%, #0A0A0A 60%)",
+          background: "radial-gradient(ellipse at 75% 40%, #5E1022 0%, #0A0708 62%)",
           color: "white",
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 8, color: "#E03A3E" }}>WHOLESALE · GURUWAR PETH · PUNE</div>
-        <div style={{ display: "flex", fontSize: 104, fontWeight: 700, marginTop: 18, color: "#E3C45E", letterSpacing: 6 }}>TARA METALS</div>
-        <div style={{ display: "flex", fontSize: 40, marginTop: 14, color: "#F5E9BF" }}>Brass · Copper · Kansa — Cookware, Idols &amp; Pooja Items</div>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 8, color: "#D4607A" }}>WHOLESALE · GURUWAR PETH · PUNE</div>
+        <div style={{ display: "flex", fontSize: 104, fontWeight: 700, marginTop: 18, color: "#D4B06C", letterSpacing: 6 }}>TARA METALS</div>
+        <div style={{ display: "flex", fontSize: 40, marginTop: 14, color: "#F1E3C2" }}>Brass · Copper · Kansa — Cookware, Idols &amp; Pooja Items</div>
         <div style={{ display: "flex", marginTop: 48, alignItems: "center" }}>
-          <div style={{ display: "flex", background: "#C1121F", borderRadius: 999, padding: "16px 34px", fontSize: 30, fontFamily: "sans-serif" }}>
+          <div style={{ display: "flex", background: "#7A1530", border: "2px solid #C6A058", borderRadius: 999, padding: "16px 34px", fontSize: 30, fontFamily: "sans-serif" }}>
             WhatsApp +91 98222 96812
           </div>
         </div>
-        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 14, display: "flex", background: "linear-gradient(#F5E9BF, #D4AF37, #6F5618)" }} />
+        <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: 14, display: "flex", background: "linear-gradient(#F1E3C2, #C6A058, #876530)" }} />
       </div>
     ),
     size

@@ -9,16 +9,16 @@ export default function LegalPage({ title, path, intro, children }: { title: str
       <section className="section !pt-10">
         <div className="container grid gap-12 lg:grid-cols-12">
           <article className="prose-legal lg:col-span-8">
-            <p className="text-sm text-white/45">Last updated: {POLICY_UPDATED}</p>
+            <p className="text-sm text-fg/55">Last updated: {POLICY_UPDATED}</p>
             {children}
           </article>
           <aside className="lg:col-span-4">
             <nav aria-label="Policies" className="card p-6 lg:sticky lg:top-28">
-              <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">All policies</h2>
+              <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-accent">All policies</h2>
               <ul className="mt-4 space-y-2">
                 {legalNav.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} aria-current={l.href === path ? "page" : undefined} className={`block rounded-lg px-3 py-2 text-sm ${l.href === path ? "bg-gold/10 text-gold" : "text-white/70 hover:text-gold"}`}>
+                    <Link href={l.href} aria-current={l.href === path ? "page" : undefined} className={`block rounded-lg px-3 py-2 text-sm ${l.href === path ? "bg-accent/10 text-accent" : "text-fg/80 hover:text-accent"}`}>
                       {l.label}
                     </Link>
                   </li>

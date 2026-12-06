@@ -32,8 +32,8 @@ export default function ContactForm() {
     setSent(true);
   };
 
-  const field = "mt-2 w-full rounded-xl border border-ink-500 bg-ink-800 px-4 py-3 text-base text-white placeholder:text-white/30 focus:border-gold focus:outline-none";
-  const label = "block text-sm text-white/70";
+  const field = "mt-2 w-full rounded-xl border border-fg/15 bg-canvas-alt px-4 py-3 text-base text-fg placeholder:text-fg/55 focus:border-accent focus:outline-none";
+  const label = "block text-sm text-fg/80";
 
   return (
     <form onSubmit={submit} className="card space-y-5 p-6 md:p-8" noValidate>
@@ -56,12 +56,12 @@ export default function ContactForm() {
       <label className={label}>How can we help? *
         <textarea required rows={4} value={form.message} onChange={set("message")} className={field} placeholder="Products, sizes, order ID, delivery date…" />
       </label>
-      {error && <p role="alert" className="text-sm text-kumkum-400">{error}</p>}
-      {sent && <p role="status" className="text-sm text-gold">Opening your email client addressed to {site.email}.</p>}
-      <button type="submit" className="btn-red w-full sm:w-auto">
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+      {sent && <p role="status" className="text-sm text-accent">Opening your email client addressed to {site.email}.</p>}
+      <button type="submit" className="btn-burgundy w-full sm:w-auto">
         <MailIcon className="h-4 w-4" /> Send Email Enquiry
       </button>
-      <p className="text-xs text-white/45">Opens your email client with your details pre-filled. We don&apos;t store form data on this website.</p>
+      <p className="text-xs text-fg/55">Opens your email client with your details pre-filled. We don&apos;t store form data on this website.</p>
     </form>
   );
 }

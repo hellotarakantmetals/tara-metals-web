@@ -32,7 +32,7 @@ export default function ShopTabs({ tabs }: { tabs: ShopTab[] }) {
               aria-selected={selected}
               onClick={() => setActive(t.slug)}
               className={`shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-sm transition ${
-                selected ? "border-gold bg-gold text-ink" : "border-white/20 text-white/75 hover:border-white/40 hover:text-white"
+                selected ? "border-cta bg-cta text-cta-fg" : "border-fg/20 text-fg/80 hover:border-fg/40 hover:text-fg"
               }`}
             >
               {t.name}
@@ -60,7 +60,7 @@ function ShopCard({ product }: { product: StoreProduct }) {
 
   return (
     <article className="flex h-full flex-col text-center">
-      <Link href={href} className="group relative block aspect-square overflow-hidden rounded-2xl bg-ink-700">
+      <Link href={href} className="group relative block aspect-square overflow-hidden rounded-2xl bg-surface">
         <SmartImage
           src={product.photo}
           fallback={product.image}
@@ -69,10 +69,10 @@ function ShopCard({ product }: { product: StoreProduct }) {
           className="object-cover transition duration-700 group-hover:scale-105"
         />
       </Link>
-      <h3 className="mt-4 font-sans text-[15px] font-normal text-white/90">
-        <Link href={href} className="hover:text-white">{product.name}</Link>
+      <h3 className="mt-4 font-sans text-[15px] font-normal text-fg/90">
+        <Link href={href} className="hover:text-fg">{product.name}</Link>
       </h3>
-      <p className="mt-1 text-sm text-white/50">{product.metal}</p>
+      <p className="mt-1 text-sm text-fg/65">{product.metal}</p>
       <div className="mt-auto pt-4">
         <EnquireButton message={productEnquiry(product)} context={product.name} className="w-full" />
       </div>

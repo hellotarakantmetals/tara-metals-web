@@ -49,7 +49,7 @@ export default async function ProductsPage() {
             <ProductsBrowser products={products} categories={categories} />
           </Suspense>
 
-          <p className="mt-12 text-center text-sm text-white/45">
+          <p className="mt-12 text-center text-sm text-fg/55">
             Handmade metalware may carry subtle artisan marks and natural variations in weight and finish.
           </p>
         </div>

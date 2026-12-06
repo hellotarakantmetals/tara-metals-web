@@ -37,7 +37,7 @@ export default function Header() {
 
       <header
         className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-          scrolled ? "border-white/[0.08] bg-ink/90 backdrop-blur-md" : "border-transparent bg-ink"
+          scrolled ? "border-accent/20 bg-canvas/90 backdrop-blur-md" : "border-transparent bg-canvas"
         }`}
       >
         <div className="container flex h-20 items-center justify-between gap-4">
@@ -51,8 +51,8 @@ export default function Header() {
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={`relative py-2 text-[13px] uppercase tracking-[0.1em] transition ${
-                      isActive(item.href) ? "text-white" : "text-white/60 hover:text-white"
-                    } after:absolute after:-bottom-[1px] after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300 ${
+                      isActive(item.href) ? "text-fg" : "text-fg/70 hover:text-fg"
+                    } after:absolute after:-bottom-[1px] after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
                       isActive(item.href) ? "after:w-full" : "after:w-0 hover:after:w-full"
                     }`}
                   >
@@ -68,7 +68,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-fg/15 text-fg lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -82,15 +82,15 @@ export default function Header() {
         <div
           id="mobile-menu"
           hidden={!open}
-          className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-ink px-6 pb-10 pt-6 lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-canvas px-6 pb-10 pt-6 lg:hidden"
         >
           <nav aria-label="Mobile">
-            <ul className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
+            <ul className="divide-y divide-fg/[0.14] border-y border-fg/[0.14]">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`flex min-h-[56px] items-center font-display text-2xl ${isActive(item.href) ? "text-gold" : "text-white"}`}
+                    className={`flex min-h-[56px] items-center font-display text-2xl ${isActive(item.href) ? "text-accent" : "text-fg"}`}
                   >
                     {item.label}
                   </Link>

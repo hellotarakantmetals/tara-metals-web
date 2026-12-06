@@ -20,7 +20,7 @@ export default function Carousel({
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: "smooth" });
   };
   const arrow =
-    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cream text-ink shadow-lift transition hover:bg-white md:flex";
+    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-cta text-cta-fg shadow-lift transition hover:opacity-90 md:flex";
 
   return (
     <div className={`relative ${className}`} role="region" aria-roledescription="carousel" aria-label={label}>

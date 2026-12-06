@@ -35,13 +35,13 @@ export default function ContactPage() {
             <ul className="space-y-4">
               {rows.map(({ Icon, label, value, href }) => (
                 <li key={label} className="card flex gap-4 p-5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold"><Icon className="h-5 w-5" /></span>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent"><Icon className="h-5 w-5" /></span>
                   <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-widest text-white/45">{label}</p>
+                    <p className="text-xs uppercase tracking-widest text-fg/55">{label}</p>
                     {href ? (
-                      <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="mt-1 block break-words text-white hover:text-gold">{value}</a>
+                      <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="mt-1 block break-words text-fg hover:text-accent">{value}</a>
                     ) : (
-                      <p className="mt-1 text-white">{value}</p>
+                      <p className="mt-1 text-fg">{value}</p>
                     )}
                   </div>
                 </li>
@@ -55,14 +55,14 @@ export default function ContactPage() {
 
           <div className="lg:col-span-7">
             <h2 className="text-3xl">Send an enquiry</h2>
-            <p className="mt-2 text-white/65">Fill this in and it opens your email client with everything pre-filled.</p>
+            <p className="mt-2 text-fg/70">Fill this in and it opens your email client with everything pre-filled.</p>
             <div className="mt-6"><ContactForm /></div>
           </div>
         </div>
 
         <div className="container mt-14">
           {site.mapsEmbedSrc ? (
-            <div className="overflow-hidden rounded-3xl border border-gold/30">
+            <div className="overflow-hidden rounded-3xl border border-accent/30">
               <iframe
                 src={site.mapsEmbedSrc}
                 title={`Map — ${site.name}, ${site.address.street}, Pune`}
@@ -73,9 +73,9 @@ export default function ContactPage() {
             </div>
           ) : (
             <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="card flex flex-col items-center justify-center gap-3 p-12 text-center">
-              <PinIcon className="h-8 w-8 text-gold" />
+              <PinIcon className="h-8 w-8 text-accent" />
               <span className="font-display text-2xl">{site.address.street}, Pune {site.address.postalCode}</span>
-              <span className="text-sm text-gold">Open in Google Maps →</span>
+              <span className="text-sm text-accent">Open in Google Maps →</span>
             </a>
           )}
         </div>

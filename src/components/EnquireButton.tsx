@@ -12,7 +12,7 @@ type Props = {
 
 /** Every "Get a Quote" on the site goes through this — opens WhatsApp with a pre-filled message. */
 export default function EnquireButton({ message, label = "Get a Quote", variant = "gold", className = "", context }: Props) {
-  const cls = variant === "gold" ? "btn-gold" : variant === "outline" ? "btn-outline" : "btn-red";
+  const cls = variant === "gold" ? "btn-gold" : variant === "outline" ? "btn-outline" : "btn-burgundy";
   return (
     <a
       href={whatsappLink(message)}

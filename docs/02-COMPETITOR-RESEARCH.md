@@ -47,7 +47,7 @@ Research is from public websites and listings, Nov 2026. Instagram and Google Ma
 
 ## Design takeaways applied
 
-1. **Dark, rich palette** reads "premium heritage". Ours is black + gold with kumkum red for action, which differs from P-TAL's light editorial look.
+1. **Warm, rich palette** reads "premium heritage". At the client's request the site now follows P-TAL's light editorial look — cream page, burgundy headings and buttons, black hero banner — with a deeper burgundy than P-TAL's brick red.
 2. **Category-first navigation**: 4 clear categories on the home page and filter tabs on Products.
 3. **One action everywhere**: competitors push "Add to cart". We push "Enquire Now → WhatsApp".
 4. **Disclaimers that prevent disputes**: handmade variation, kalai care, unboxing video for damage claims.

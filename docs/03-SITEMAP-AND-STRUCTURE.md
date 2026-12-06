@@ -154,11 +154,26 @@ SKU prefixes: **CW** cookware · **KW** kitchenware · **ID** idols · **PJ** po
 
 ## 7. Theme tokens (`tailwind.config.ts`)
 
-| Token | Hex | Use |
+The theme is **cream, burgundy & black** (light, in the style of P-TAL). Colours are CSS variables defined in
+`src/app/globals.css`: `:root` holds the light values, and the `.theme-dark` class (also applied by
+`.panel-burgundy`) flips them for the hero, footer and burgundy bands, so the same utility classes work in both.
+
+| Token (Tailwind) | Light (default) | Dark zones (`.theme-dark`) | Use |
+|---|---|---|---|
+| `canvas` | #FEF5E9 cream | #0A0708 | page background |
+| `canvas-alt` | #F8ECDB | #110B0D | alternate sections, image wells |
+| `surface` | #FFFCF6 | #1B1114 | cards |
+| `fg` | #2B161A wine-brown | #FFFFFF | text and hairlines (`text-fg/80`, `border-fg/15`) |
+| `heading` | #8E1B2E burgundy | #FFFFFF | h1–h4 |
+| `accent` | #8E1B2E burgundy | #C6A058 gold | links, icons, small accents |
+| `cta` / `cta-fg` | #8E1B2E / white | #C6A058 / #0A0708 | primary buttons (`btn-primary`, `btn-burgundy`, `btn-gold`) |
+| `burgundy` | #5E1022 (+ 200–950 scale) | — | bands, footer (`burgundy-900`), badges |
+| `gold` | #C6A058 (+ 50–700 scale) | — | decorative rules; accent on dark zones |
+| `ink` | #0A0708 (static) | — | hero banner; text on gold fills |
+
+Rules: gold is never used as text on cream (low contrast) — use `accent`. Burgundy 500–950 are fill colours only on
+dark backgrounds. White text on burgundy is ~13:1; `#8E1B2E` on cream is ~8.9:1.
+
+| Other | Value | Via |
 |---|---|---|
-| `ink` | #0A0A0A | page background (every page) |
-| `ink-700` / `ink-600` | #181818 / #222222 | cards / borders |
-| `gold` | #D4AF37 (+ 50–700 scale) | brand metal, headings accents, outlines |
-| `kumkum` | #C1121F | primary action (Enquire Now), eyebrows |
-| `white` | #FFFFFF | text (85% body, 65% secondary) |
-| Fonts | Cinzel (display) · Inter (body) | via next/font |
+| Fonts | Cinzel (display) · Inter (body) | next/font |

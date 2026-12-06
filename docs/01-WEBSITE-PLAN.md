@@ -60,7 +60,7 @@ The D2C brands (P-TAL, Vedansh Craft, Kansawala) sell to households at retail pr
 | Performance | Static pages, next/image, font swap, no heavy libraries |
 | Accessibility | Skip link, landmarks, 44px targets, focus rings, alt text, reduced-motion support |
 | Analytics (optional) | GA4 with a `whatsapp_enquiry` event on every WhatsApp click |
-| Theme | Black background on every page, gold metal accents, kumkum-red CTAs, white text |
+| Theme | Cream, burgundy & black (light, P-TAL style) — cream page, burgundy headings and buttons, black hero banner, burgundy bands and footer, gold accents on dark zones |
 
 ## 6. Success metrics (first 90 days)
 
