@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How Tara Metals collects, uses and protects information shared through this website, WhatsApp, phone and email.",
+  description: "How TARA METAL collects, uses and protects information shared through this website, WhatsApp, phone and email.",
   path: "/privacy-policy",
 });
 
@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage title="Privacy Policy" path="/privacy-policy" intro="We keep this simple: we only use your details to answer your enquiry and fulfil your order.">
       <h2>1. Who we are</h2>
       <p>
-        This website is operated by {site.legalName} (&quot;Tara Metals&quot;, &quot;we&quot;, &quot;us&quot;), {fullAddress}. For any privacy
+        This website is operated by {site.legalName} (&quot;TARA METAL&quot;, &quot;we&quot;, &quot;us&quot;), {fullAddress}. For any privacy
         question, contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}.
       </p>
 

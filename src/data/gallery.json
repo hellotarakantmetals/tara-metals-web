@@ -1,12 +1,7 @@
 [
   {
-    "src": "/images/gallery/showroom.svg",
-    "alt": "Tara Metals showroom, Guruwar Peth, Pune",
-    "caption": "Our showroom — Guruwar Peth, Pune",
-    "tag": "Showroom"
-  },
-  {
     "src": "/images/products/kadhai.svg",
+    "photo": "/images/products/photos/brass-kadhai-with-kalai.jpg",
     "alt": "Brass kadhai with kalai",
     "caption": "Brass kadhai with kalai",
     "tag": "Cookware"
@@ -27,7 +22,9 @@
   },
   {
     "src": "/images/products/thali.svg",
-    "alt": "Kansa thali set",
+    "photo": "/images/gallery/kansa-thali-set.jpg",
+    "square": true,
+    "alt": "Kansa thali set with plate, bowls, glass and spoon",
     "caption": "Kansa thali sets",
     "tag": "Kitchenware"
   },
@@ -39,17 +36,11 @@
     "photo": "https://images.pexels.com/photos/34899896/pexels-photo-34899896.jpeg?auto=compress&cs=tinysrgb&w=1200"
   },
   {
-    "src": "/images/gallery/bulk-stock.svg",
-    "alt": "Bulk stock of brass and copper utensils",
-    "caption": "Bulk stock ready for dispatch",
-    "tag": "Wholesale"
-  },
-  {
     "src": "/images/products/copper-handi.svg",
-    "alt": "Hammered copper handi",
+    "photo": "/images/products/photos/copper-handi-with-lid.jpg",
+    "alt": "Hammered copper handi with lid",
     "caption": "Hammered copper handi",
-    "tag": "Cookware",
-    "photo": "https://images.pexels.com/photos/39521/pexels-photo-39521.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    "tag": "Cookware"
   },
   {
     "src": "/images/products/glass.svg",
@@ -60,27 +51,25 @@
   },
   {
     "src": "/images/products/idol-pair.svg",
+    "photo": "/images/products/photos/brass-ganesh-lakshmi-set.jpg",
     "alt": "Ganesh Lakshmi idol set",
     "caption": "Diwali Ganesh-Lakshmi sets",
     "tag": "Idols"
   },
   {
     "src": "/images/gallery/gift-hamper.svg",
-    "alt": "Corporate gift hamper with brass and copper items",
-    "caption": "Corporate & festive gift hampers",
+    "photo": "/images/gallery/corporate-gift-set.jpg",
+    "square": true,
+    "alt": "Copper jug with four copper glasses, a corporate gift set",
+    "caption": "Corporate gift sets",
     "tag": "Gifting"
   },
   {
     "src": "/images/products/kalash.svg",
+    "photo": "/images/products/photos/copper-brass-kalash.jpg",
     "alt": "Copper kalash",
     "caption": "Copper & brass kalash",
     "tag": "Pooja"
-  },
-  {
-    "src": "/images/gallery/packing.svg",
-    "alt": "Packing an order for dispatch",
-    "caption": "Careful packing for safe transit",
-    "tag": "Wholesale"
   },
   {
     "src": "/images/products/idol-hanuman.svg",

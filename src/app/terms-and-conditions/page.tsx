@@ -6,16 +6,16 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
-  description: "Terms for wholesale enquiries, quotations, orders, payment, delivery and use of the Tara Metals website.",
+  description: "Terms for wholesale enquiries, quotations, orders, payment, delivery and use of the TARA METAL website.",
   path: "/terms-and-conditions",
 });
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms & Conditions" path="/terms-and-conditions" intro="These terms apply to the use of this website and to orders placed with Tara Metals.">
+    <LegalPage title="Terms & Conditions" path="/terms-and-conditions" intro="These terms apply to the use of this website and to orders placed with TARA METAL.">
       <h2>1. About these terms</h2>
       <p>
-        By using this website or placing an order with {site.legalName} (&quot;Tara Metals&quot;), you agree to these terms. Orders are
+        By using this website or placing an order with {site.legalName} (&quot;TARA METAL&quot;), you agree to these terms. Orders are
         primarily business-to-business (B2B). Any specific terms agreed in writing (WhatsApp, email or on our invoice) for a particular order will prevail over these general terms.
       </p>
 
@@ -54,7 +54,7 @@ export default function TermsPage() {
       <p>Brass and copper cookware should be used with an intact kalai (tin lining) for cooking, and cared for as described in our <Link href="/faqs">FAQs</Link>. We are not responsible for damage caused by misuse, overheating an empty vessel, harsh cleaning agents or normal wear such as kalai fading.</p>
 
       <h2>9. Intellectual property</h2>
-      <p>The Tara Metals name, logo, text and original artwork on this website belong to Tara Metals. Stock photographs are used under their respective licences. Do not copy website content for commercial use without permission.</p>
+      <p>The TARA METAL name, logo, text and original artwork on this website belong to TARA METAL. Stock photographs are used under their respective licences. Do not copy website content for commercial use without permission.</p>
 
       <h2>10. Limitation of liability</h2>
       <p>To the extent permitted by law, our total liability for any order is limited to the amount paid for that order. We are not liable for indirect losses such as lost profit or business interruption, or for delays caused by events beyond our reasonable control.</p>

@@ -12,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = pageMetadata({
   title: "Brass, Copper & Kansa Products Store",
   description:
-    "Shop brass kadhai & handi, kansa thali sets, copper bottles, brass Ganesha & Lakshmi idols, samai, diyas & pooja thalis online from Tara Metals, Pune.",
+    "Shop brass kadhai & handi, kansa thali sets, copper bottles, brass Ganesha & Lakshmi idols, samai, diyas & pooja thalis online from TARA METAL, Pune.",
   path: "/products",
   keywords: [
     "brass kadhai online",

@@ -183,7 +183,7 @@ All copy on the site lives in code and data files (see README → "Editing conte
 Tara Metals is primarily a wholesale (B2B) supplier for retailers, gifting companies, temples, caterers and hotels. Minimum order quantities depend on the product — send us the item and quantity on WhatsApp and we will confirm the MOQ and price.
 
 **Q. How do I get a price list or catalogue?**
-Tap any "Enquire Now" button or message us on WhatsApp at +91 98222 96812. Share the products you're interested in and your approximate quantity, and we will send current wholesale rates and photos.
+Tap any "Enquire Now" button or message us on WhatsApp at +91-9225526877. Share the products you're interested in and your approximate quantity, and we will send current wholesale rates and photos.
 
 **Q. Why are prices not shown on the website?**
 Brass, copper and bronze prices move with metal rates, and our wholesale price depends on weight, finish and order quantity. We quote fresh on every enquiry so you always get the current rate.

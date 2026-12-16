@@ -1,7 +1,7 @@
 import { stock } from "./images";
 
 /**
- * Real Tarakant / Tara Metals product photography (sourced from the brand's
+ * Real Tarakant / TARA METAL product photography (sourced from the brand's
  * own Instagram catalogue), replacing the generic Pexels stock in lib/images.ts.
  */
 

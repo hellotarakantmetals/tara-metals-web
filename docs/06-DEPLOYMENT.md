@@ -35,8 +35,8 @@ git push -u origin main
 | Key | Value |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://www.tarametals.in` (your final domain, no trailing slash) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | `919822296812` |
-| `NEXT_PUBLIC_PHONE_DISPLAY` | `+91 98222 96812` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | `919225526877` |
+| `NEXT_PUBLIC_PHONE_DISPLAY` | `+91-9225526877` |
 | `NEXT_PUBLIC_EMAIL` | real business email |
 | `NEXT_PUBLIC_GOOGLE_MAPS_URL` | `https://maps.app.goo.gl/yfXDtyeQkyPu7uuaA` |
 | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_SRC` | optional, from Google Maps → Share → Embed a map → the `src` value |

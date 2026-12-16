@@ -31,7 +31,7 @@ const Z_FAR = -2400;
 // Was 780 against a 1100px perspective (~3.4x magnification at the closest
 // point) — that blew images up and dragged their x-offset outward with them,
 // so one rail could balloon past the frame edge while the other sat small,
-// reading as an off-centre black gap instead of a symmetric corridor.
+// reading as an off-centre empty gap instead of a symmetric corridor.
 const Z_NEAR = 420;
 const RANGE = Z_NEAR - Z_FAR;
 const FADE_IN = 0.06;
@@ -179,12 +179,6 @@ export function Endless({
           </div>
         ))}
       </div>
-
-      {/* Soft center radial fade to keep headline legible without hiding the inner corridor */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 bg-[radial-gradient(ellipse_40%_54%_at_50%_48%,rgba(10,7,8,0.88)_0%,rgba(10,7,8,0.45)_55%,rgba(10,7,8,0)_100%)]"
-      />
 
       {children ? (
         <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-4 text-center">

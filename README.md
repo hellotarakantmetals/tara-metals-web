@@ -1,7 +1,7 @@
 # Tara Metals — B2B Website
 
 Wholesale website for **Tara Metals**, Guruwar Peth, Pune (Tarakant): brass, copper and kansa cookware, kitchenware, idols and pooja essentials.
-Every product has an **Enquire Now** button that opens WhatsApp **+91 98222 96812** with a pre-filled message.
+Every product has an **Enquire Now** button that opens WhatsApp **+91-9225526877** with a pre-filled message.
 
 **Stack:** Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS 3 · deployed on Vercel.
 This is the same stack as the reference site (gayatrigatividyagurukul.vercel.app) **without Firebase**: there is no database, no login and no backend. The site is fully static.

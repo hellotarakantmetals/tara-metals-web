@@ -2,7 +2,7 @@ import { site } from "./site";
 
 /** Generic enquiry used by header / floating button / hero. */
 export const DEFAULT_ENQUIRY =
-  "Hello Tara Metals, I found you on your website. I'd like a quote for your wholesale range of brass, copper & kansa products. Please share your catalogue and price list.";
+  "Hello TARA METAL, I found you on your website. I'd like a quote for your wholesale range of brass, copper & kansa products. Please share your catalogue and price list.";
 
 /** Build a wa.me link with a pre-filled message. */
 export function whatsappLink(message: string = DEFAULT_ENQUIRY): string {
@@ -28,7 +28,7 @@ export function productEnquiry(p: EnquiryProduct): string {
     `• Quantity required: ${p.quantity ?? "____"}`,
   ].filter(Boolean);
   return [
-    `Hello Tara Metals, I'd like a quote for:`,
+    `Hello TARA METAL, I'd like a quote for:`,
     ...details,
     ``,
     `Please share the wholesale price, MOQ and availability.`,

@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Us — Brass & Copper Wholesaler, Pune",
   description:
-    "Tara Metals, Guruwar Peth, Pune: wholesale brass, copper & kansa utensils, idols, lamps and pooja items for retailers, gifting companies, temples and hotels.",
+    "TARA METAL, Guruwar Peth, Pune: wholesale brass, copper & kansa utensils, idols, lamps and pooja items for retailers, gifting companies, temples and hotels.",
   path: "/about",
 });
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="A Pune metal shop that grew into a wholesale supplier"
-        intro="From the old trading lanes of Guruwar Peth, Tara Metals supplies brass, copper and kansa products to businesses across Pune, Maharashtra and India."
+        intro="From the old trading lanes of Guruwar Peth, TARA METAL supplies brass, copper and kansa products to businesses across Pune, Maharashtra and India."
         crumbs={[{ name: "About Us", path: "/about" }]}
       />
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
             <h2 className="text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-fg/80">
               <p>
-                Tara Metals is run by {site.owner} from {site.address.street}, in the heart of Pune&apos;s traditional
+                TARA METAL is run by {site.owner} from {site.address.street}, in the heart of Pune&apos;s traditional
                 utensil and metalware market. We work as a wholesale supplier to shops, gifting companies,
                 temples, caterers and hotels, and we also welcome walk-in buyers at our shop.
               </p>
@@ -105,7 +105,7 @@ export default function AboutPage() {
               <div><dt className="text-fg/55">Trade name</dt><dd className="mt-1 text-fg/90">{site.legalName}</dd></div>
               <div><dt className="text-fg/55">Address</dt><dd className="mt-1 text-fg/90">{fullAddress}</dd></div>
               <div><dt className="text-fg/55">GSTIN</dt><dd className="mt-1 text-fg/90">{site.gstin}</dd></div>
-              <div><dt className="text-fg/55">Nature of business</dt><dd className="mt-1 text-fg/90">Wholesale supplier &amp; trader</dd></div>
+              <div><dt className="text-fg/55">Nature of business</dt><dd className="mt-1 text-fg/90">Manufacturer, Supplier &amp; Trader</dd></div>
               <div><dt className="text-fg/55">Contact</dt><dd className="mt-1 text-fg/90">{site.phoneDisplay} · {site.email}</dd></div>
             </dl>
             <Link href="/products" className="btn-gold mt-8">Shop the Store <ArrowRightIcon className="h-4 w-4" /></Link>

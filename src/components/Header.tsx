@@ -31,7 +31,7 @@ export default function Header() {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-cta focus:px-4 focus:py-2 focus:text-cta-fg">
         Skip to content
       </a>
 
@@ -78,34 +78,37 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile menu */}
-        <div
-          id="mobile-menu"
-          hidden={!open}
-          className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto bg-canvas px-6 pb-10 pt-6 lg:hidden"
-        >
-          <nav aria-label="Mobile">
-            <ul className="divide-y divide-fg/[0.14] border-y border-fg/[0.14]">
-              {mainNav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`flex min-h-[56px] items-center font-display text-2xl ${isActive(item.href) ? "text-accent" : "text-fg"}`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mt-8 grid gap-3">
-            <EnquireButton label="Get a Quote on WhatsApp" className="w-full" />
-            <a href={`tel:${site.phoneE164}`} className="btn-outline w-full">
-              <PhoneIcon className="h-4 w-4" /> Call {site.phoneDisplay}
-            </a>
-          </div>
-        </div>
       </header>
+
+      {/* Mobile menu. Must stay outside <header>: the header's backdrop-blur (on when scrolled) becomes the
+          containing block for fixed descendants, which would squash this menu to the header's height. */}
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="fixed inset-x-0 bottom-0 top-[81px] z-40 overflow-y-auto bg-canvas px-6 pb-10 pt-6 lg:hidden"
+      >
+        <nav aria-label="Mobile">
+          <ul className="divide-y divide-fg/[0.14] border-y border-fg/[0.14]">
+            {mainNav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-[56px] items-center font-display text-2xl ${isActive(item.href) ? "text-accent" : "text-fg"}`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-8 grid gap-3">
+          <EnquireButton label="Get a Quote on WhatsApp" className="w-full" />
+          <a href={`tel:${site.phoneE164}`} className="btn-outline w-full">
+            <PhoneIcon className="h-4 w-4" /> Call {site.phoneDisplay}
+          </a>
+        </div>
+      </div>
     </>
   );
 }

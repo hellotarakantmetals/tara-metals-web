@@ -3,7 +3,7 @@ import { fullAddress, site } from "./site";
 
 type PageMeta = {
   title: string;
-  /** Use the title as-is (no "| Tara Metals" suffix) — for the home page. */
+  /** Use the title as-is (no "| TARA METAL" suffix) — for the home page. */
   absolute?: boolean;
   description: string;
   path: string;

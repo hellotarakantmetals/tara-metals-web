@@ -8,7 +8,7 @@ import { faqSchema, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "FAQs — Wholesale Orders, MOQ, Kalai & Care",
   description:
-    "Wholesale ordering, MOQ, engraving, kalai (tin coating), brass vs copper vs kansa, payment, pan-India delivery and cleaning — answered by Tara Metals, Pune.",
+    "Wholesale ordering, MOQ, engraving, kalai (tin coating), brass vs copper vs kansa, payment, pan-India delivery and cleaning — answered by TARA METAL, Pune.",
   path: "/faqs",
 });
 

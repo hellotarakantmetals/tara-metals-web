@@ -14,5 +14,5 @@
 <ellipse cx="400" cy="460" rx="150" ry="120" fill="url(#m)"/><path d="M340 320 Q330 280 300 270 H500 Q470 280 460 320 Z" fill="url(#mv)"/><ellipse cx="400" cy="270" rx="100" ry="16" fill="url(#dark)"/><ellipse cx="400" cy="580" rx="80" ry="14" fill="url(#mv)"/>
 <rect x="24" y="24" width="752" height="752" fill="none" stroke="#D4AF37" stroke-opacity=".35" rx="6"/>
 <text x="400" y="700" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#F5E9BF">Copper Lota</text>
-<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METALS · PUNE</text>
+<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METAL · PUNE</text>
 </svg>

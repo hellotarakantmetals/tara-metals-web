@@ -14,5 +14,5 @@
 <ellipse cx="400" cy="560" rx="220" ry="40" fill="url(#m)"/><path d="M320 340 L335 540 Q400 560 465 540 L480 340 Z" fill="url(#mv)"/><ellipse cx="400" cy="340" rx="80" ry="16" fill="url(#dark)"/><rect x="470" y="300" width="12" height="230" rx="6" fill="url(#m)" transform="rotate(18 476 415)"/>
 <rect x="24" y="24" width="752" height="752" fill="none" stroke="#D4AF37" stroke-opacity=".35" rx="6"/>
 <text x="400" y="700" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#F5E9BF">Copper Panchpatra &amp; Achamani</text>
-<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METALS · PUNE</text>
+<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METAL · PUNE</text>
 </svg>

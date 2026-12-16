@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import SmartImage from "./SmartImage";
 import { CloseIcon } from "./Icons";
 
-export type GalleryItem = { src: string; fallback: string; alt: string; caption: string; tag: string };
+/** `square` keeps a photo in a 1:1 tile (never the tall 4:5 one) so a brand logo or caption baked into it isn't cropped. */
+export type GalleryItem = { src: string; fallback: string; alt: string; caption: string; tag: string; square?: boolean };
 
 export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const tags = ["All", ...Array.from(new Set(items.map((i) => i.tag)))];
@@ -51,7 +52,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
         {shown.map((it, i) => (
           <li key={it.src + i} className="mb-5 break-inside-avoid">
             <button onClick={() => setOpen(i)} className="card group block w-full overflow-hidden text-left" aria-label={`Open image: ${it.caption}`}>
-              <div className={`relative overflow-hidden ${i % 3 === 0 ? "aspect-[4/5]" : "aspect-square"}`}>
+              <div className={`relative overflow-hidden ${i % 3 === 0 && !it.square ? "aspect-[4/5]" : "aspect-square"}`}>
                 <SmartImage src={it.src} fallback={it.fallback} alt={it.alt} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" />
               </div>
               <div className="flex items-center justify-between gap-3 px-4 py-3">

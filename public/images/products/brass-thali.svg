@@ -14,5 +14,5 @@
 <ellipse cx="400" cy="440" rx="270" ry="130" fill="url(#m)"/><ellipse cx="400" cy="436" rx="236" ry="104" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-dasharray="10 8"/><ellipse cx="400" cy="436" rx="150" ry="62" fill="none" stroke="#5e4512" stroke-width="3"/><path d="M400 400 l20 36 -20 36 -20 -36z" fill="#B93A58" opacity=".7"/>
 <rect x="24" y="24" width="752" height="752" fill="none" stroke="#D4AF37" stroke-opacity=".35" rx="6"/>
 <text x="400" y="700" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#F5E9BF">Brass Thali</text>
-<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METALS · PUNE</text>
+<text x="400" y="738" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" fill="#B93A58">TARA METAL · PUNE</text>
 </svg>

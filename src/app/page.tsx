@@ -14,10 +14,10 @@ import faqs from "@/data/faqs.json";
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Tara Metals Pune | Wholesale Brass, Copper & Kansa Utensils",
+  title: "TARA METAL Pune | Wholesale Brass, Copper & Kansa Utensils",
   absolute: true,
   description:
-    "Wholesale brass, copper & kansa cookware, kansa thalis, copper bottles, brass idols, samai and pooja items from Tara Metals, Guruwar Peth, Pune. Get a quote on WhatsApp.",
+    "Wholesale brass, copper & kansa cookware, kansa thalis, copper bottles, brass idols, samai and pooja items from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp.",
   path: "/",
   keywords: ["brass utensils wholesale Pune", "copper utensils wholesaler Pune", "kansa thali set wholesale", "brass idols supplier Pune", "pooja items wholesale", "Guruwar Peth brass shop"],
 });
@@ -57,7 +57,7 @@ export default async function HomePage() {
       <section className="theme-dark relative h-[70vh] min-h-[500px] max-h-[760px] w-full overflow-hidden border-b border-fg/[0.14] bg-canvas">
         <Endless items={corridorPhotos}>
           <h1 className="max-w-[16rem] text-[1.15rem] leading-[1.2] tracking-tight sm:max-w-md sm:text-[2.1rem] lg:max-w-lg lg:text-[2.6rem]">
-            <span className="text-accent">Brass, Copper &amp; Kansa</span>
+            <span className="text-accent [text-shadow:0_1px_3px_rgba(0,0,0,0.55),0_0_18px_rgba(0,0,0,0.45)]">Brass, Copper &amp; Kansa</span>
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-4">
             <Link href="/products" className="btn-primary">

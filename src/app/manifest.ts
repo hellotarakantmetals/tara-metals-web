@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Tara Metals — Wholesale Brass, Copper & Kansa, Pune",
-    short_name: "Tara Metals",
+    name: "TARA METAL — Wholesale Brass, Copper & Kansa, Pune",
+    short_name: "TARA METAL",
     description: "Wholesale brass, copper & kansa cookware, kitchenware, idols and pooja items from Guruwar Peth, Pune.",
     start_url: "/",
     display: "standalone",

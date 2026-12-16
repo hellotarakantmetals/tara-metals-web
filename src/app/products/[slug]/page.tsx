@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct(params.slug);
   if (!p) return {};
   return pageMetadata({
-    title: `${p.name} — Wholesale | Tara Metals Pune`,
+    title: `${p.name} — Wholesale | TARA METAL Pune`,
     description: clamp(
-      `${p.name} in ${p.metal} (${p.sizes}). Wholesale supply from Tara Metals, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
+      `${p.name} in ${p.metal} (${p.sizes}). Wholesale supply from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
     ),
     path: `/products/${p.slug}`,
     image: p.photo,

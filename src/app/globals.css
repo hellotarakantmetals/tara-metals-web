@@ -3,30 +3,30 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light theme (default): cream page, burgundy headings & buttons, dark wine text. Values are RGB triplets. */
+  /* Light theme (default): cream page, maroon headings & buttons, dark wine text. Values are RGB triplets. */
   :root {
     color-scheme: light;
     --canvas: 254 245 233; /* #FEF5E9 cream */
     --canvas-alt: 248 236 219; /* alternate sections */
     --surface: 255 252 246; /* cards */
     --fg: 43 22 26; /* dark wine-brown text */
-    --heading: 142 27 46; /* #8E1B2E burgundy */
-    --accent: 142 27 46;
-    --cta: 142 27 46;
+    --heading: 128 0 0; /* #800000 maroon */
+    --accent: 128 0 0;
+    --cta: 128 0 0;
     --cta-fg: 255 255 255;
   }
-  /* Dark zones (hero, footer, burgundy bands): same classes, dark values, gold accents. */
+  /* Dark zones (hero, footer, burgundy bands): same classes, maroon background, cream text and accents. */
   .theme-dark,
   .panel-burgundy {
     color-scheme: dark;
-    --canvas: 10 7 8;
-    --canvas-alt: 17 11 13;
-    --surface: 27 17 20;
-    --fg: 255 255 255;
-    --heading: 255 255 255;
-    --accent: 198 160 88;
-    --cta: 198 160 88;
-    --cta-fg: 10 7 8;
+    --canvas: 128 0 0;
+    --canvas-alt: 110 0 0;
+    --surface: 148 24 24;
+    --fg: 254 245 233;
+    --heading: 254 245 233;
+    --accent: 254 245 233;
+    --cta: 254 245 233;
+    --cta-fg: 128 0 0;
     color: rgb(var(--fg) / 0.8);
   }
   /* Light island: a cream card sitting inside a dark zone (e.g. the Most-Loved Sets cards on the burgundy band). */
@@ -36,9 +36,9 @@
     --canvas-alt: 248 236 219;
     --surface: 255 252 246;
     --fg: 43 22 26;
-    --heading: 142 27 46;
-    --accent: 142 27 46;
-    --cta: 142 27 46;
+    --heading: 128 0 0;
+    --accent: 128 0 0;
+    --cta: 128 0 0;
     --cta-fg: 255 255 255;
     color: rgb(var(--fg) / 0.8);
   }
@@ -59,7 +59,7 @@
     letter-spacing: -0.01em;
   }
   ::selection {
-    @apply bg-gold text-ink;
+    @apply bg-burgundy text-canvas;
   }
   :focus-visible {
     @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
@@ -72,7 +72,7 @@
     @apply bg-clip-text text-transparent;
   }
 
-  /* Buttons — the primary CTA is burgundy on light sections and gold on dark zones (via --cta) */
+  /* Buttons — the primary CTA is maroon on light sections and cream on maroon zones (via --cta) */
   .btn {
     @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] transition duration-300;
   }

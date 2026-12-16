@@ -11,7 +11,7 @@ export function SectionTitle({ title, subtitle, onBurgundy = false }: { title: s
   return (
     <div className="text-center">
       <h2 className="text-[1.9rem] leading-tight md:text-[2.4rem]">{title}</h2>
-      <span aria-hidden className="mx-auto mt-4 block h-px w-12 bg-gold" />
+      <span aria-hidden className="mx-auto mt-4 block h-px w-12 bg-accent" />
       {subtitle && <p className={`mx-auto mt-4 max-w-xl italic ${onBurgundy ? "text-fg/80" : "text-fg/65"}`}>{subtitle}</p>}
     </div>
   );
@@ -42,7 +42,7 @@ export function MostLovedSets({ products }: { products: Map<string, StoreProduct
           itemClassName="w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
         >
           {resolved.map((s) => (
-            <article key={s.name} className="theme-light flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-gold/50 bg-canvas-alt">
+            <article key={s.name} className="theme-light flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-accent/25 bg-canvas-alt">
               <div className="relative p-5 pb-6">
                 <span className="inline-block rounded-full border border-accent/30 bg-surface px-3 py-1 text-xs text-accent">{s.tag}</span>
                 <div className="mt-4 flex items-center gap-3">
@@ -134,7 +134,7 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
   return (
     <section className="py-16 md:py-20">
       <div className="container">
-        <SectionTitle title="Everything Tara Metals Offers" />
+        <SectionTitle title="Everything TARA METAL Offers" />
         <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {categories.map((c) => {
             const photo = tilePhotos[c.slug];

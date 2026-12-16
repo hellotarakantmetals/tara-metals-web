@@ -8,8 +8,8 @@ import { pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact — Tara Metals Pune",
-  description: `Get a wholesale quote from Tara Metals on WhatsApp ${site.whatsappDisplay}, call ${site.phoneDisplay}, email ${site.email}, or visit our shop at ${site.address.street}, Pune ${site.address.postalCode}.`,
+  title: "Contact — TARA METAL Pune",
+  description: `Get a wholesale quote from TARA METAL on WhatsApp ${site.whatsappDisplay}, call ${site.phoneDisplay}, email ${site.email}, or visit our shop at ${site.address.street}, Pune ${site.address.postalCode}.`,
   path: "/contact",
 });
 
@@ -25,7 +25,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        title="Talk to Tara Metals"
+        title="Talk to TARA METAL"
         intro="Need a wholesale quote, product sizing or custom bulk gifting? Message us on WhatsApp, call, email, or visit our shop in Guruwar Peth, Pune."
         crumbs={[{ name: "Contact", path: "/contact" }]}
       />

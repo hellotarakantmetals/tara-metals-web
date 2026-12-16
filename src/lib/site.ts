@@ -13,19 +13,19 @@ const env = (key: string, fallback = ""): string => {
 };
 
 export const site = {
-  name: "Tara Metals",
-  legalName: "Tara Metal", // VERIFY: exact registered firm name (IndiaMART lists "Tara Metal")
+  name: "TARA METAL",
+  legalName: "TARA METAL", // VERIFY: exact registered firm name (IndiaMART lists "TARA METAL")
   tagline: "Wholesale Brass, Copper & Kansa — from the heart of Pune",
   shortDescription:
-    "Tara Metals is a Pune-based B2B wholesaler and supplier of brass, copper and kansa cookware, kitchenware, idols, lamps and pooja essentials for retailers, gifting companies, temples, caterers and hotels.",
+    "TARA METAL is a Pune-based B2B wholesaler and supplier of brass, copper and kansa cookware, kitchenware, idols, lamps and pooja essentials for retailers, gifting companies, temples, caterers and hotels.",
   owner: "Tarakant", // VERIFY: full name and title for About page
   url: env("NEXT_PUBLIC_SITE_URL", "https://www.tarametals.in").replace(/\/$/, ""),
 
-  // WhatsApp (quotes & enquiries) and the call number are separate lines.
-  whatsappNumber: env("NEXT_PUBLIC_WHATSAPP_NUMBER", "918698948363"),
-  whatsappDisplay: env("NEXT_PUBLIC_WHATSAPP_DISPLAY", "+91 86989 48363"),
-  phoneDisplay: env("NEXT_PUBLIC_PHONE_DISPLAY", "+91 98222 96812"),
-  phoneE164: "+" + env("NEXT_PUBLIC_PHONE_NUMBER", "919822296812"),
+  // One number for both WhatsApp (quotes & enquiries) and calls, as requested by the client.
+  whatsappNumber: env("NEXT_PUBLIC_WHATSAPP_NUMBER", "919225526877"),
+  whatsappDisplay: env("NEXT_PUBLIC_WHATSAPP_DISPLAY", "+91-9225526877"),
+  phoneDisplay: env("NEXT_PUBLIC_PHONE_DISPLAY", "+91-9225526877"),
+  phoneE164: "+" + env("NEXT_PUBLIC_PHONE_NUMBER", "919225526877"),
   email: env("NEXT_PUBLIC_EMAIL", "sales@tarametals.in"), // VERIFY
 
   address: {
@@ -37,7 +37,7 @@ export const site = {
     country: "IN",
     countryName: "India",
   },
-  geo: { lat: 18.5095017, lng: 73.859416 }, // From the "Tara Metal" Google Maps listing pin
+  geo: { lat: 18.5095017, lng: 73.859416 }, // From the "TARA METAL" Google Maps listing pin
   gstin: "27AAMFT5115F1Z5", // VERIFY (from IndiaMART listing)
   hours: [
     // VERIFY
@@ -46,7 +46,7 @@ export const site = {
   ],
 
   mapsUrl: env("NEXT_PUBLIC_GOOGLE_MAPS_URL", "https://maps.app.goo.gl/yfXDtyeQkyPu7uuaA"),
-  // Shows the "Tara Metal" Google listing (name, address, rating) pinned at the shop.
+  // Shows the "TARA METAL" Google listing (name, address, rating) pinned at the shop.
   mapsEmbedSrc: env(
     "NEXT_PUBLIC_GOOGLE_MAPS_EMBED_SRC",
     "https://maps.google.com/maps?q=Tara%20Metal%2C%20Guruwar%20Peth%2C%20Pune&ll=18.5095017,73.859416&z=17&output=embed"

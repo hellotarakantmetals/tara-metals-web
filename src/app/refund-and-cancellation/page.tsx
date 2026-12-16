@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Refund & Cancellation Policy",
-  description: "How cancellations, transit damage, wrong items, replacements and refunds work for wholesale orders with Tara Metals, Pune.",
+  description: "How cancellations, transit damage, wrong items, replacements and refunds work for wholesale orders with TARA METAL, Pune.",
   path: "/refund-and-cancellation",
 });
 

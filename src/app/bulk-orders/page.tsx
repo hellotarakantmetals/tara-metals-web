@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Bulk Orders & Corporate Gifting",
   description:
-    "Logo-engraved copper bottles, brass idols, kansa thali sets, pooja kits and Diwali hampers in bulk — wholesale rates from Tara Metals, Pune.",
+    "Logo-engraved copper bottles, brass idols, kansa thali sets, pooja kits and Diwali hampers in bulk — wholesale rates from TARA METAL, Pune.",
   path: "/bulk-orders",
   keywords: ["corporate gifting copper bottle", "Diwali corporate gifts brass", "brass return gifts wholesale", "logo engraved copper bottle bulk"],
 });

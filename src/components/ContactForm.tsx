@@ -26,7 +26,7 @@ export default function ContactForm() {
     if (form.city.trim()) details.push(`City: ${form.city.trim()}`);
     details.push(`Buyer type: ${form.buyer}`, `Interested in: ${form.interest}`);
     if (form.quantity.trim()) details.push(`Approx. quantity: ${form.quantity.trim()}`);
-    const body = ["Hello Tara Metals,", "", ...details, "", form.message.trim()].join("\n");
+    const body = ["Hello TARA METAL,", "", ...details, "", form.message.trim()].join("\n");
     const subject = encodeURIComponent(`Store Enquiry — ${form.interest}`);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
     setSent(true);

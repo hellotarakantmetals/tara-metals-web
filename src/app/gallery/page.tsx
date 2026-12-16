@@ -8,11 +8,11 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Gallery — Brass Idols, Lamps & Utensils",
-  description: "Photos of brass idols, samai and diyas, copper and kansa utensils, gift hampers and bulk stock at Tara Metals, Guruwar Peth, Pune.",
+  description: "Photos of brass idols, samai and diyas, copper and kansa utensils and corporate gift sets from TARA METAL, Guruwar Peth, Pune.",
   path: "/gallery",
 });
 
-type Raw = { src: string; photo?: string; alt: string; caption: string; tag: string };
+type Raw = { src: string; photo?: string; square?: boolean; alt: string; caption: string; tag: string };
 
 export default function GalleryPage() {
   const items: GalleryItem[] = (gallery as Raw[]).map((g) => ({
@@ -21,13 +21,14 @@ export default function GalleryPage() {
     alt: g.alt,
     caption: g.caption,
     tag: g.tag,
+    square: g.square,
   }));
 
   return (
     <>
       <PageHero
         title="A look at the range"
-        intro="Idols, lamps, cookware, gift hampers and brassware from our Pune store. Browse the catalogue and get a quote on WhatsApp."
+        intro="Idols, lamps, cookware, gift sets and brassware from our Pune store. Browse the catalogue and get a quote on WhatsApp."
         crumbs={[{ name: "Gallery", path: "/gallery" }]}
       />
       <section className="section !pt-10">

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shipping & Delivery Policy",
-  description: "Dispatch times, freight, packing, local Pune delivery and pan-India transport for Tara Metals wholesale orders.",
+  description: "Dispatch times, freight, packing, local Pune delivery and pan-India transport for TARA METAL wholesale orders.",
   path: "/shipping-policy",
 });
 

@@ -21,11 +21,11 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Tara Metals Pune | Brass, Copper & Kansa Utensils Store",
-    template: "%s | Tara Metals",
+    default: "TARA METAL Pune | Brass, Copper & Kansa Utensils Store",
+    template: "%s | TARA METAL",
   },
   description:
-    "Wholesale brass, copper & kansa cookware, kitchenware, idols and pooja essentials from Tara Metals, Guruwar Peth, Pune. Get a quote on WhatsApp. Pan-India dispatch and GST invoices.",
+    "Wholesale brass, copper & kansa cookware, kitchenware, idols and pooja essentials from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp. Pan-India dispatch and GST invoices.",
   applicationName: site.name,
   authors: [{ name: site.name }],
   creator: site.name,

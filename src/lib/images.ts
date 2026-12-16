@@ -3,7 +3,7 @@
  * credits are kept in docs/IMAGE_CREDITS.md as good practice).
  *
  * Every remote photo has an on-brand SVG fallback in /public/images so the site
- * never shows a broken image. Replace these with Tara Metals' own product and
+ * never shows a broken image. Replace these with TARA METAL's own product and
  * shop photos before launch — real photos convert far better for B2B buyers.
  */
 
