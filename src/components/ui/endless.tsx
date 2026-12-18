@@ -181,7 +181,7 @@ export function Endless({
       </div>
 
       {children ? (
-        <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-4 text-center">
+        <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-end px-4 pb-8 text-center sm:justify-center sm:pb-0">
           {children}
         </div>
       ) : (

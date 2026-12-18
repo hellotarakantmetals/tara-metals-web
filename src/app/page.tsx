@@ -82,10 +82,10 @@ export default async function HomePage() {
       {/* ───────── HERO ───────── */}
       <section className="theme-dark relative h-[70vh] min-h-[500px] max-h-[760px] w-full overflow-hidden border-b border-fg/[0.14] bg-canvas">
         <Endless items={corridorPhotos}>
-          <h1 className="max-w-[16rem] text-[1.15rem] leading-[1.2] tracking-tight sm:max-w-md sm:text-[2.1rem] lg:max-w-lg lg:text-[2.6rem]">
-            <span className="text-accent [text-shadow:0_1px_3px_rgba(0,0,0,0.55),0_0_18px_rgba(0,0,0,0.45)]">Brass, Copper &amp; Kansa</span>
-            <span className="mt-2 block font-sans text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] sm:text-sm">
-              Utensils, idols &amp; pooja items · Wholesale from Pune
+          <h1 className="max-w-[22rem] text-[1.9rem] leading-[1.15] tracking-tight sm:max-w-md sm:text-[2.1rem] lg:max-w-lg lg:text-[2.6rem]">
+            {/* A thin dark outline plus shadow keeps the heading readable over any photo. */}
+            <span className="font-semibold text-accent [-webkit-text-stroke:0.75px_rgba(0,0,0,0.55)] [paint-order:stroke_fill] [text-shadow:0_2px_4px_rgba(0,0,0,0.8),0_0_14px_rgba(0,0,0,0.6)]">
+              Brass, Copper &amp; Kansa
             </span>
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-4">
