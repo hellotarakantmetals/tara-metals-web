@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { isImported, listProducts, PAGE_SIZE, requireAdmin } from "@/lib/admin/data";
+import { isImported, listProducts, PAGE_SIZE, productPath, requireAdmin } from "@/lib/admin/data";
+import { CheckIcon, ExternalIcon, PencilIcon, PlusIcon, SearchIcon } from "./AdminIcons";
 import ImportPanel from "./ImportPanel";
+import PageHeader from "./PageHeader";
 import ToggleVisible from "./RowActions";
 import { thumb } from "./client";
 import { ui } from "./ui";
@@ -28,28 +30,43 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
   const link = (p: number) => `/admin?${new URLSearchParams({ ...(q ? { q } : {}), page: String(p) })}`;
 
   return (
-    <div className="space-y-5">
+    <div>
+      <PageHeader
+        title="Products"
+        description="Everything you sell. Add a new product, or change the photos and details of an existing one."
+        places={[
+          { label: "Products page", href: "/products" },
+          { label: "Home page", href: "/" },
+        ]}
+        action={
+          <Link href="/admin/products/new" className={ui.btn}>
+            <PlusIcon className="h-5 w-5" /> Add product
+          </Link>
+        }
+      />
+
       {searchParams.saved && (
-        <p className={ui.success} role="status">
-          Saved. Your website will show the change within a minute.
-        </p>
+        <div className={`${ui.success} mb-5 flex flex-wrap items-center justify-between gap-3`} role="status">
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <CheckIcon className="h-5 w-5 shrink-0" /> Saved. It can take up to a minute to show on the live website.
+          </span>
+          <a href="/products" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-2">
+            See the Products page <ExternalIcon className="h-4 w-4" />
+          </a>
+        </div>
       )}
 
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-3xl">Products</h1>
-        <Link href="/admin/products/new" className={ui.btn}>
-          ＋ Add product
-        </Link>
-      </div>
-
-      <form action="/admin" className="flex gap-2">
-        <input name="q" defaultValue={q} placeholder="Search by name or code" className={ui.input} aria-label="Search products" />
+      <form action="/admin" className="relative mb-4 flex gap-2">
+        <div className="relative flex-1">
+          <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-fg/45" />
+          <input name="q" defaultValue={q} placeholder="Search by name or code" className={`${ui.input} !pl-12`} aria-label="Search products" />
+        </div>
         <button type="submit" className={ui.btn2}>
           Search
         </button>
       </form>
 
-      <p className="text-sm text-fg/65">
+      <p className="mb-3 text-sm text-fg/65">
         {q ? `${data.total} found for “${q}”` : `${data.total} product${data.total === 1 ? "" : "s"}`}
         {q && (
           <>
@@ -64,33 +81,37 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
       {data.items.length === 0 ? (
         <p className={ui.card}>{q ? "No products match your search." : "No products yet. Press “Add product” to add the first one."}</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="overflow-hidden rounded-2xl border border-fg/10 bg-white shadow-[0_1px_3px_rgba(80,30,30,0.06)]">
           {data.items.map((p) => {
             const hidden = p.visible === false;
             const image = p.photo || p.fallbackImage;
             return (
-              <li key={p._id} className={`${ui.card} flex items-center gap-3 !p-3 ${hidden ? "opacity-70" : ""}`}>
-                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-canvas-alt sm:h-20 sm:w-20">
-                  {image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={thumb(image, 160)} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <li key={p._id} className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-fg/10 p-3 last:border-b-0 sm:p-4">
+                <Link href={`/admin/products/${p._id}`} className={`flex min-w-0 flex-1 basis-64 items-center gap-3.5 ${hidden ? "opacity-60" : ""}`}>
+                  <span className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-canvas-alt sm:h-[4.5rem] sm:w-[4.5rem]">
+                    {image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumb(image, 160)} alt="" className="h-full w-full object-cover" loading="lazy" />
+                    )}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 block text-base font-semibold leading-snug text-fg">{p.name}</span>
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg/60">
+                      {p.category ? <span className="rounded-full bg-burgundy/[0.08] px-2.5 py-0.5 text-xs font-semibold text-burgundy">{p.category}</span> : <span>No category</span>}
+                      {p.sku && <span className="truncate">{p.sku}</span>}
+                      {hidden && <span className="rounded-full bg-fg/10 px-2 py-0.5 text-xs font-semibold text-fg/70">Hidden from website</span>}
+                      {p.inStock === false && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">Out of stock</span>}
+                    </span>
+                  </span>
+                </Link>
+                <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                  {!hidden && (
+                    <a href={productPath(p)} target="_blank" rel="noreferrer" className={`${ui.btn2} !min-h-[40px] !px-3 !py-1.5 !text-sm`} aria-label={`View ${p.name} on the website`}>
+                      <ExternalIcon className="h-4 w-4" /> <span className="max-sm:sr-only">View</span>
+                    </a>
                   )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <Link href={`/admin/products/${p._id}`} className="line-clamp-2 text-base font-semibold text-fg hover:text-burgundy">
-                    {p.name}
-                  </Link>
-                  <p className="truncate text-sm text-fg/60">{[p.sku, p.category].filter(Boolean).join(" · ") || "No category"}</p>
-                  {(hidden || p.inStock === false) && (
-                    <p className="mt-1 flex gap-1.5 text-xs font-semibold">
-                      {hidden && <span className="rounded-full bg-fg/10 px-2 py-0.5">Hidden from website</span>}
-                      {p.inStock === false && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900">Out of stock</span>}
-                    </p>
-                  )}
-                </div>
-                <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-                  <Link href={`/admin/products/${p._id}`} className={ui.btn2}>
-                    Edit
+                  <Link href={`/admin/products/${p._id}`} className={`${ui.btn2} !min-h-[40px] !px-3 !py-1.5 !text-sm`}>
+                    <PencilIcon className="h-4 w-4" /> Edit
                   </Link>
                   <ToggleVisible id={p._id} visible={!hidden} />
                 </div>
@@ -101,7 +122,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
       )}
 
       {pages > 1 && (
-        <nav className="flex items-center justify-between gap-3" aria-label="Pages">
+        <nav className="mt-5 flex items-center justify-between gap-3" aria-label="Pages">
           {page > 1 ? (
             <Link href={link(page - 1)} className={ui.btn2}>
               ← Previous

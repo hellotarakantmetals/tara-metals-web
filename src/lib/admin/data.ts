@@ -11,9 +11,14 @@ export function requireAdmin() {
 
 export const PAGE_SIZE = 30;
 
+/** The website address of a product, built the same way the public site builds it. */
+export const productPath = (p: { _id: string; name: string; slug?: string | null }) =>
+  `/products/${p.slug || `${(p.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "product"}-${p._id.slice(0, 6).toLowerCase()}`}`;
+
 export type ProductRow = {
   _id: string;
   name: string;
+  slug: string | null;
   sku: string | null;
   visible: boolean | null;
   inStock: boolean | null;
@@ -32,7 +37,7 @@ export async function listProducts(q: string, page: number) {
     `{
       "total": count(*[${filter}]),
       "items": *[${filter}] | order(coalesce(order, 0) asc, _createdAt desc) [$from...$to] {
-        _id, name, sku, visible, inStock, fallbackImage,
+        _id, name, "slug": slug.current, sku, visible, inStock, fallbackImage,
         "photo": photos[0].asset->url,
         "category": category->name
       }
@@ -44,6 +49,7 @@ export async function listProducts(q: string, page: number) {
 export type ProductDetail = {
   _id: string;
   name: string;
+  slug: string | null;
   sku: string | null;
   metal: string | null;
   sizes: string | null;
@@ -60,7 +66,7 @@ export type ProductDetail = {
 export const getProduct = (id: string) =>
   writeClient().fetch<ProductDetail | null>(
     `*[_id == $id && _type == "product"][0] {
-      _id, name, sku, metal, sizes, finish, description, uses, visible, inStock, featured,
+      _id, name, "slug": slug.current, sku, metal, sizes, finish, description, uses, visible, inStock, featured,
       "categoryId": category._ref,
       "photos": photos[defined(asset)] { _key, "assetId": asset._ref, "url": asset->url }
     }`,

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { EyeIcon, EyeOffIcon } from "./AdminIcons";
 import { api } from "./client";
 import { ui } from "./ui";
 
@@ -19,7 +20,8 @@ export default function ToggleVisible({ id, visible }: { id: string; visible: bo
   }
 
   return (
-    <button type="button" onClick={toggle} disabled={busy} className={ui.btn2}>
+    <button type="button" onClick={toggle} disabled={busy} className={`${ui.btn2} !min-h-[40px] !px-3 !py-1.5 !text-sm`}>
+      {visible ? <EyeOffIcon className="h-4 w-4" /> : <EyeIcon className="h-4 w-4" />}
       {busy ? "…" : visible ? "Hide" : "Show"}
     </button>
   );

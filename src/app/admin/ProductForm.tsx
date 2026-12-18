@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api, type PhotoRef } from "./client";
+import { ExternalIcon, ImageIcon } from "./AdminIcons";
+import { api, thumb, type PhotoRef } from "./client";
 import PhotoPicker from "./PhotoPicker";
 import { ui } from "./ui";
 
@@ -39,13 +40,77 @@ export const emptyProduct: ProductFormValues = {
 
 const NEW_CATEGORY = "__new__";
 
+/** Shows the product the way a customer will see it, and where on the website it will appear. */
+function ProductPreview({ v, categoryName, viewHref }: { v: ProductFormValues; categoryName?: string; viewHref?: string }) {
+  const photo = v.photos[0];
+  return (
+    <aside className="lg:sticky lg:top-6" aria-label="Preview">
+      <p className="mb-2 text-sm font-semibold text-fg/70">How it will look on your website</p>
+      <div className="overflow-hidden rounded-2xl border border-fg/15 bg-canvas shadow-sm">
+        <div className="p-4">
+          <div className="relative aspect-square overflow-hidden rounded-2xl bg-canvas-alt">
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={thumb(photo.url, 600)} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-fg/40">
+                <ImageIcon className="h-10 w-10" />
+                <span className="text-sm">Your photo appears here</span>
+              </div>
+            )}
+            {!v.inStock && <span className="absolute left-2 top-2 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Out of stock</span>}
+          </div>
+          <p className={`mt-3 text-center text-[15px] ${v.name.trim() ? "text-fg/90" : "text-fg/35"}`}>{v.name.trim() || "Product name"}</p>
+          <p className="mt-0.5 text-center text-sm text-fg/60">{v.metal.trim() || "Metal"}</p>
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2 rounded-2xl border border-fg/10 bg-white p-4 text-sm text-fg/75">
+        <p className="font-semibold text-fg">Where customers will find it</p>
+        {v.visible ? (
+          <ul className="space-y-1.5">
+            <li className="flex gap-2">
+              <span aria-hidden>📍</span>
+              <span>
+                <b>Products page</b>, under <b>{categoryName ? `“${categoryName}”` : "the category you choose"}</b>
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <span aria-hidden>📍</span>
+              <span>
+                <b>Home page</b>, in the <b>{categoryName ? `“${categoryName}”` : "category"}</b> and <b>All</b> lists
+              </span>
+            </li>
+            {v.featured && (
+              <li className="flex gap-2">
+                <span aria-hidden>⭐</span>
+                <span>Featured, so it is shown early on the home page</span>
+              </li>
+            )}
+          </ul>
+        ) : (
+          <p className="rounded-lg bg-fg/[0.06] px-3 py-2 font-semibold text-fg/70">Hidden: customers will not see this product anywhere.</p>
+        )}
+        {viewHref && v.visible && (
+          <a href={viewHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 pt-1 font-semibold text-burgundy underline underline-offset-2">
+            Open its page on the website <ExternalIcon className="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    </aside>
+  );
+}
+
 export default function ProductForm({
   id,
   initial,
   categories: initialCategories,
   metals,
+  viewHref,
 }: {
   id?: string;
+  /** The product's own page on the website (editing only). */
+  viewHref?: string;
   initial: ProductFormValues;
   categories: { id: string; name: string }[];
   metals: string[];
@@ -92,14 +157,16 @@ export default function ProductForm({
   }
 
   return (
-    <form onSubmit={save} className="space-y-6" noValidate>
-      <div>
+    <form onSubmit={save} noValidate>
+      <div className="mb-6">
         <Link href="/admin" className="text-[15px] font-semibold text-burgundy">
           ← All products
         </Link>
-        <h1 className="mt-2 text-3xl">{id ? "Edit product" : "Add a product"}</h1>
+        <h1 className="mt-2 text-[1.9rem] leading-tight sm:text-4xl">{id ? "Edit product" : "Add a product"}</h1>
       </div>
 
+      <div className="grid items-start gap-8 lg:grid-cols-[1fr_21rem]">
+      <div className="min-w-0 space-y-6">
       <section className={ui.card}>
         <h2 className="mb-1 text-lg font-semibold text-fg">Photos</h2>
         <p className={`${ui.hint} mb-3 !mt-0`}>The first photo is the one customers see first.</p>
@@ -221,9 +288,17 @@ export default function ProductForm({
           </label>
         ))}
       </section>
+      </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-fg/15 bg-canvas/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto max-w-3xl space-y-2">
+      <ProductPreview
+        v={v}
+        categoryName={categories.find((c) => c.id === v.categoryId)?.name}
+        viewHref={viewHref}
+      />
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-fg/10 bg-white/95 px-4 py-3 backdrop-blur lg:left-64">
+        <div className="mx-auto max-w-5xl space-y-2 lg:px-6">
           {error && (
             <p className={ui.error} role="alert">
               {error}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { CameraIcon } from "./AdminIcons";
 import { thumb, uploadPhoto, type PhotoRef } from "./client";
 import { ui } from "./ui";
 
@@ -85,14 +86,22 @@ export default function PhotoPicker({
       )}
 
       <input ref={input} type="file" accept="image/*" multiple={multiple} className="sr-only" id="photo-input" onChange={(e) => add(e.target.files)} />
-      <label
-        htmlFor="photo-input"
-        className={`${ui.btn2} w-full cursor-pointer border-dashed py-4 ${uploading ? "pointer-events-none opacity-60" : ""}`}
-      >
-        {uploading
-          ? `Uploading ${uploading} photo${uploading > 1 ? "s" : ""}…`
-          : addLabel ?? (hasPhotos ? (multiple ? "＋ Add more photos" : "Change photo") : multiple ? "📷  Add photos" : "📷  Add photo")}
-      </label>
+      {hasPhotos ? (
+        <label htmlFor="photo-input" className={`${ui.btn2} w-full cursor-pointer border-dashed py-4 ${uploading ? "pointer-events-none opacity-60" : ""}`}>
+          {uploading ? `Uploading ${uploading} photo${uploading > 1 ? "s" : ""}…` : addLabel ?? (multiple ? "Add more photos" : "Change photo")}
+        </label>
+      ) : (
+        <label
+          htmlFor="photo-input"
+          className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-burgundy/30 bg-burgundy/[0.03] px-4 py-10 text-center text-burgundy transition hover:border-burgundy/60 hover:bg-burgundy/[0.06] ${uploading ? "pointer-events-none opacity-60" : ""}`}
+        >
+          <CameraIcon className="h-9 w-9" />
+          <span className="text-base font-semibold">
+            {uploading ? `Uploading ${uploading} photo${uploading > 1 ? "s" : ""}…` : addLabel ?? (multiple ? "Tap to add photos" : "Tap to add a photo")}
+          </span>
+          {!uploading && <span className="text-sm text-fg/55">From your phone or computer. Big photos are made smaller automatically.</span>}
+        </label>
+      )}
       {errors.map((e, i) => (
         <p key={i} className={`${ui.error} mt-2`}>
           {e}

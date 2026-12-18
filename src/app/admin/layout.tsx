@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { isAdmin } from "@/lib/admin/auth";
-import AdminNav from "./AdminNav";
+import AdminShell from "./AdminNav";
 
 export const metadata: Metadata = {
   title: { absolute: "TARA METAL Admin" },
@@ -11,9 +11,8 @@ export const dynamic = "force-dynamic";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-canvas text-fg">
-      {isAdmin() && <AdminNav />}
-      <div className="mx-auto max-w-3xl px-4 pb-28 pt-6 sm:px-6">{children}</div>
+    <div className="min-h-screen bg-canvas-alt/60 text-fg">
+      {isAdmin() ? <AdminShell>{children}</AdminShell> : <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">{children}</div>}
     </div>
   );
 }

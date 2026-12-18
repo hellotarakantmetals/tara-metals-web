@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getCategories, getMetals, getProduct, requireAdmin } from "@/lib/admin/data";
+import { getCategories, getMetals, getProduct, productPath, requireAdmin } from "@/lib/admin/data";
 import { idMatchesKind } from "@/lib/admin/kinds";
 import ProductForm from "../../ProductForm";
 
@@ -14,6 +14,7 @@ export default async function EditProductPage({ params }: { params: { id: string
       id={product._id}
       categories={categories}
       metals={metals}
+      viewHref={productPath(product)}
       initial={{
         name: product.name ?? "",
         categoryId: product.categoryId ?? "",
