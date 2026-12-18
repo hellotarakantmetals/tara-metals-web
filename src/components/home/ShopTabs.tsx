@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import type { StoreProduct } from "@/lib/shopify/types";
 import { productEnquiry } from "@/lib/whatsapp";
+import CategoryBubble from "../CategoryBubble";
 import EnquireButton from "../EnquireButton";
 import SmartImage from "../SmartImage";
 import Carousel from "./Carousel";
 
-export type ShopTab = { slug: string; name: string; products: StoreProduct[] };
+export type ShopTab = { slug: string; name: string; photo?: string; image: string; products: StoreProduct[] };
 
 export default function ShopTabs({ tabs }: { tabs: ShopTab[] }) {
   const [active, setActive] = useState(tabs[0]?.slug);
@@ -20,25 +21,18 @@ export default function ShopTabs({ tabs }: { tabs: ShopTab[] }) {
       <div
         role="tablist"
         aria-label="Product categories"
-        className="-mx-5 mt-8 flex gap-3 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 mt-10 flex items-start gap-x-3 gap-y-6 overflow-x-auto px-5 pb-2 pt-1 [scrollbar-width:none] sm:mx-auto sm:max-w-5xl sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
-        {tabs.map((t) => {
-          const selected = t.slug === current.slug;
-          return (
-            <button
-              key={t.slug}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setActive(t.slug)}
-              className={`shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-sm transition ${
-                selected ? "border-cta bg-cta text-cta-fg" : "border-fg/20 text-fg/80 hover:border-fg/40 hover:text-fg"
-              }`}
-            >
-              {t.name}
-            </button>
-          );
-        })}
+        {tabs.map((t) => (
+          <CategoryBubble
+            key={t.slug}
+            name={t.name}
+            photo={t.photo}
+            fallback={t.image}
+            selected={t.slug === current.slug}
+            onClick={() => setActive(t.slug)}
+          />
+        ))}
       </div>
 
       <Carousel

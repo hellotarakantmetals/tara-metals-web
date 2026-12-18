@@ -1,0 +1,182 @@
+/**
+ * Website content. Comes from Sanity (edited at /admin) once the one-time import has been run;
+ * until then, or if Sanity can't be reached, it comes from the JSON files in src/data.
+ */
+import faqsJson from "@/data/faqs.json";
+import galleryJson from "@/data/gallery.json";
+import reviewsJson from "@/data/reviews.json";
+import { dataset, apiVersion, IMPORT_MARKER_ID, projectId } from "@/sanity/env";
+import {
+  mapFallbackCategory,
+  mapFallbackProduct,
+} from "./shopify/mappers";
+import type { StoreCollection, StoreProduct } from "./shopify/types";
+
+const endpoint =
+  process.env.SANITY_QUERY_URL || `https://${projectId}.apicdn.sanity.io/v${apiVersion}/data/query/${dataset}`;
+
+/** Returns null when the admin content isn't live yet or can't be loaded, so callers use the JSON files. */
+async function query<T>(groq: string): Promise<T | null> {
+  try {
+    const q = `{"ready": defined(*[_id == "${IMPORT_MARKER_ID}"][0]._id), "items": ${groq}}`;
+    const res = await fetch(`${endpoint}?query=${encodeURIComponent(q)}`, {
+      next: { revalidate: 60, tags: ["sanity"] },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { result } = (await res.json()) as { result: { ready: boolean; items: T } };
+    return result.ready ? result.items : null;
+  } catch (error) {
+    console.error("[content] Could not load from Sanity, using local data:", error);
+    return null;
+  }
+}
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/** Sanity's image CDN resizes and converts on the fly; SVGs are served as they are. */
+const sized = (url: string) => (url.endsWith(".svg") ? url : `${url}?w=1200&fit=max&auto=format`);
+
+const FALLBACK_IMAGE = "/images/products/brass-thali.svg";
+
+type RawCategory = {
+  name: string | null;
+  slug: string | null;
+  metals: string | null;
+  blurb: string | null;
+  photo: string | null;
+  fallbackImage: string | null;
+};
+
+export async function getSanityCategories(): Promise<StoreCollection[] | null> {
+  const rows = await query<RawCategory[]>(
+    `*[_type == "category" && defined(name)] | order(coalesce(order, 0) asc, name asc) {
+      name, "slug": slug.current, metals, blurb, "photo": photo.asset->url, fallbackImage
+    }`,
+  );
+  return (
+    rows?.map((c) => ({
+      ...mapFallbackCategory({
+        slug: c.slug || slugify(c.name!),
+        name: c.name!,
+        metals: c.metals ?? "",
+        blurb: c.blurb ?? "",
+        image: c.fallbackImage || FALLBACK_IMAGE,
+      }),
+      photo: c.photo ? sized(c.photo) : undefined,
+    })) ?? null
+  );
+}
+
+type RawProduct = {
+  _id: string;
+  name: string;
+  slug: string | null;
+  sku: string | null;
+  metal: string | null;
+  sizes: string | null;
+  finish: string | null;
+  description: string | null;
+  uses: string[] | null;
+  featured: boolean | null;
+  inStock: boolean | null;
+  fallbackImage: string | null;
+  photos: (string | null)[] | null;
+  category: { name: string | null; slug: string | null } | null;
+};
+
+export async function getSanityProducts(): Promise<StoreProduct[] | null> {
+  const rows = await query<RawProduct[]>(
+    `*[_type == "product" && defined(name) && visible != false] | order(coalesce(order, 0) asc, _createdAt desc) {
+      _id, name, "slug": slug.current, sku, metal, sizes, finish, description, uses, featured, inStock, fallbackImage,
+      "photos": photos[].asset->url,
+      "category": category->{ name, "slug": slug.current }
+    }`,
+  );
+  return (
+    rows?.map((p, index) => {
+      const photos = (p.photos ?? []).filter((u): u is string => !!u).map(sized);
+      const metal = p.metal ?? "";
+      const mapped = mapFallbackProduct(
+        {
+          // Products added in the admin have no stored slug: build a readable URL from the name.
+          slug: p.slug || `${slugify(p.name) || "product"}-${p._id.slice(0, 6).toLowerCase()}`,
+          sku: p.sku ?? "",
+          name: p.name,
+          category: p.category?.slug || slugify(p.category?.name ?? "") || "products",
+          metal,
+          sizes: p.sizes || "On request",
+          finish: p.finish ?? "",
+          description: p.description ?? "",
+          uses: p.uses ?? [],
+          image: p.fallbackImage || FALLBACK_IMAGE,
+          photo: photos[0],
+          featured: p.featured ?? false,
+        },
+        index,
+      );
+      const available = p.inStock !== false;
+      return {
+        ...mapped,
+        categoryName: p.category?.name ?? undefined,
+        availableForSale: available,
+        images: photos.length
+          ? photos.map((url) => ({ url, altText: metal ? `${p.name} — ${metal}` : p.name }))
+          : mapped.images,
+        // No per-size photos, so the photo thumbnails on the product page control the main image.
+        variants: mapped.variants.map((v) => ({ ...v, image: null, availableForSale: available })),
+      };
+    }) ?? null
+  );
+}
+
+export type GalleryEntry = { src: string; photo?: string; square?: boolean; alt: string; caption: string; tag: string };
+
+export async function getGallery(): Promise<GalleryEntry[]> {
+  const rows = await query<
+    { photo: string | null; caption: string; alt: string | null; tag: string; square: boolean | null; fallbackImage: string | null }[]
+  >(
+    `*[_type == "galleryPhoto" && defined(photo.asset)] | order(coalesce(order, 0) asc, _createdAt desc) {
+      "photo": photo.asset->url, caption, alt, tag, square, fallbackImage
+    }`,
+  );
+  if (!rows) return galleryJson as GalleryEntry[];
+  return rows.map((g) => ({
+    src: g.fallbackImage || "/images/gallery/showroom.svg",
+    photo: g.photo ? sized(g.photo) : undefined,
+    square: g.square ?? false,
+    alt: g.alt || g.caption,
+    caption: g.caption,
+    tag: g.tag,
+  }));
+}
+
+export type Faq = { group: string; q: string; a: string };
+
+export async function getFaqs(): Promise<Faq[]> {
+  const rows = await query<Faq[]>(
+    `*[_type == "faq" && defined(question) && defined(answer)] | order(coalesce(order, 0) asc, _createdAt desc) {
+      "q": question, "a": answer, "group": coalesce(group, "General")
+    }`,
+  );
+  return rows ?? faqsJson;
+}
+
+export type Review = { name: string; product: string; rating: number; text: string };
+
+export async function getReviews(): Promise<Review[]> {
+  const rows = await query<{ name: string; text: string; rating: number | null; product: { name: string | null; slug: string | null } | null }[]>(
+    `*[_type == "review" && defined(name) && defined(text)] | order(_createdAt desc) {
+      name, text, rating, "product": product->{ name, "slug": slug.current, _id }
+    }`,
+  );
+  if (!rows) return reviewsJson;
+  return rows.map((r) => {
+    const p = r.product as { name: string | null; slug: string | null; _id?: string } | null;
+    return {
+      name: r.name,
+      text: r.text,
+      rating: r.rating ?? 5,
+      product: p?.slug || (p?.name && p._id ? `${slugify(p.name) || "product"}-${p._id.slice(0, 6).toLowerCase()}` : ""),
+    };
+  });
+}

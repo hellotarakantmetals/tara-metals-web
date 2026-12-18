@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
-import faqs from "@/data/faqs.json";
+import { getFaqs } from "@/lib/content";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,7 +14,8 @@ export const metadata: Metadata = pageMetadata({
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export default function FaqsPage() {
+export default async function FaqsPage() {
+  const faqs = await getFaqs();
   const groups = Array.from(new Set(faqs.map((f) => f.group)));
   return (
     <>

@@ -4,7 +4,6 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
-import { stock } from "@/lib/images";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,6 +21,34 @@ const values = [
   { title: "Respect for the craft", text: "Handmade metalware carries the marks of the artisan. We source from experienced makers and pack every piece with care." },
 ];
 
+const legacy = [
+  { value: "2000", label: "Year we started", text: "Trading in copper, brass and bronze metalware from Guruwar Peth, Pune." },
+  { value: "25+", label: "Years in the trade", text: "More than two decades of buying, making and supplying metalware." },
+  { value: "1000+", label: "Clients served", text: "Shops, temples, caterers, hotels and gifting companies." },
+];
+
+const roles = [
+  { title: "Manufacturer", text: "We work with professional artisans to make brass, copper and bronze pieces, and can add engraving or your logo on larger orders." },
+  { title: "Supplier", text: "We supply ready stock from Pune in bulk to retailers, distributors and institutions, with GST invoices and pan-India dispatch." },
+  { title: "Trader", text: "We also trade metalware from trusted makers, so you can buy cookware, tableware, idols and pooja items from one place." },
+];
+
+const craft = [
+  { title: "The right metal", text: "Brass is copper and zinc, bronze and kansa are copper and tin, and copper is used pure. Each suits a different job, from cooking to serving to pooja." },
+  { title: "Shaped by hand", text: "Artisans shape and hammer the metal. Hand-hammered pieces keep small marks that show they were made by hand." },
+  { title: "Kalai for cooking", text: "Brass and copper cooking vessels are lined with food-safe tin (kalai) on the inside, as is traditional, and can be re-lined after long use." },
+  { title: "Finished with care", text: "Pieces are polished, finished and, if you ask, engraved with a name or logo. Every item is checked and cushioned for transit." },
+];
+
+const buyers = [
+  "Retailers and utensil shops",
+  "Distributors and wholesalers",
+  "Temples and trusts",
+  "Hotels, restaurants and caterers",
+  "Corporate gifting companies",
+  "Wedding and event planners",
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -37,9 +64,9 @@ export default function AboutPage() {
             <h2 className="text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-fg/80">
               <p>
-                TARA METAL is run by {site.owner} from {site.address.street}, in the heart of Pune&apos;s traditional
-                utensil and metalware market. We work as a wholesale supplier to shops, gifting companies,
-                temples, caterers and hotels, and we also welcome walk-in buyers at our shop.
+                TARA METAL has been trading in metalware since 2000. It is run by {site.owner} from {site.address.street},
+                in the heart of Pune&apos;s traditional utensil and metalware market. We work as a manufacturer, supplier and
+                trader for shops, gifting companies, temples, caterers and hotels, and we also welcome walk-in buyers at our shop.
               </p>
               <p>
                 Our range covers everything a traditional Indian home and temple uses in metal: brass kadhais and handis,
@@ -51,19 +78,80 @@ export default function AboutPage() {
                 directly from our store.
               </p>
             </div>
-            {/* VERIFY with Tarakant: founding year, family history, team size — add them here once confirmed. */}
+            {/* VERIFY with Tarakant: who founded the business and whether it is family-run across generations. Add that story here once confirmed. */}
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl border border-accent/30">
-              <SmartImage src={stock.artisan.src} fallback={stock.artisan.fallback} alt={stock.artisan.alt} sizes="(max-width: 1024px) 100vw, 50vw" />
+              {/* The photo has the logo in its top-right corner; anchoring the crop left keeps it out of frame. */}
+              <SmartImage src="/images/real/brass-cow-calf-idols.jpg" fallback="/images/real/brass-cow-calf-idols.jpg" alt="Brass cow and calf idols in three sizes, lit by diyas" sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-left" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30">
-              <SmartImage src={stock.brassLamp.src} fallback={stock.brassLamp.fallback} alt={stock.brassLamp.alt} sizes="25vw" />
+              <SmartImage src="/images/real/antique-copper-vase.jpg" fallback="/images/real/antique-copper-vase.jpg" alt="Antique-finish copper vase with a hand-engraved floral band" sizes="25vw" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30">
-              <SmartImage src={stock.copperJugs.src} fallback={stock.copperJugs.fallback} alt={stock.copperJugs.alt} sizes="25vw" />
+              <SmartImage src="/images/real/copper-glasses-pair.jpg" fallback="/images/real/copper-glasses-pair.jpg" alt="Hammered copper drinking glasses with brass bases" sizes="25vw" />
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section bg-canvas-alt" aria-labelledby="legacy-heading">
+        <div className="container">
+          <SectionHeading
+            title="Our legacy"
+            intro="A legacy is what a business has built and carried forward. Ours is more than 25 years of trade in copper, brass and bronze, and the clients who have trusted us with their orders."
+          />
+          <dl className="mx-auto mt-12 grid max-w-4xl gap-8 text-center sm:grid-cols-3">
+            {legacy.map((l) => (
+              <div key={l.label} className="border-accent/30 sm:border-l sm:first:border-l-0">
+                <dt className="font-display text-[3rem] font-medium leading-none text-heading md:text-[3.5rem]">{l.value}</dt>
+                <dd className="mt-3 font-display text-xl text-heading">{l.label}</dd>
+                <dd className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-fg/65">{l.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading title="Manufacturer, Supplier & Trader" intro="Three ways we work, so you can buy the way that suits your business." />
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {roles.map((r) => (
+              <div key={r.title} className="card p-7">
+                <h3 className="text-2xl text-accent">{r.title}</h3>
+                <p className="mt-3 leading-relaxed text-fg/70">{r.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-canvas-alt">
+        <div className="container">
+          <SectionHeading title="How a piece is made" intro="Metalware is a craft. This is what goes into the pieces we supply." />
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {craft.map((c, i) => (
+              <li key={c.title} className="card p-7">
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-xl text-accent">{c.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-fg/70">{c.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading title="Who we work with" />
+          <ul className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
+            {buyers.map((b) => (
+              <li key={b} className="flex items-center gap-3 rounded-xl border border-fg/[0.14] bg-surface/50 px-4 py-3 text-fg/80">
+                <CheckIcon className="h-4 w-4 shrink-0 text-accent" /> {b}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -109,6 +197,16 @@ export default function AboutPage() {
               <div><dt className="text-fg/55">Contact</dt><dd className="mt-1 text-fg/90">{site.phoneDisplay} · {site.email}</dd></div>
             </dl>
             <Link href="/products" className="btn-gold mt-8">Shop the Store <ArrowRightIcon className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-fg/[0.14] bg-canvas-alt">
+        <div className="container text-center">
+          <SectionHeading title="Visit our shop in Pune" intro={`${fullAddress}. ${site.hours.map((h) => `${h.days}: ${h.time}`).join(" · ")}.`} />
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Get Directions</a>
+            <Link href="/contact" className="btn-outline">Contact Us</Link>
           </div>
         </div>
       </section>

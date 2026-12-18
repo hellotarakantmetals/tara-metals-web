@@ -1,30 +1,156 @@
 [
   {
-    "slug": "cookware",
-    "name": "Cookware",
-    "metals": "Brass · Copper · Kansa",
-    "blurb": "Kadhai, handi, patila, lagan, tawa and saucepans in heavy-gauge brass, copper and kansa — with or without kalai (tin coating).",
-    "image": "/images/products/kadhai.svg"
+    "slug": "brass-samai",
+    "name": "Brass Samai",
+    "metals": "Brass",
+    "blurb": "Traditional brass samai oil lamps for daily pooja, festivals and gifting.",
+    "image": "/images/products/samai.svg"
   },
   {
-    "slug": "kitchenware",
-    "name": "Kitchenware & Tableware",
-    "metals": "Kansa · Brass · Copper",
-    "blurb": "Thalis, katoris, glasses, copper bottles and jugs, lotas, masala dabbas, ladles and serving sets for homes, hotels and caterers.",
-    "image": "/images/products/thali.svg"
+    "slug": "brass-diya",
+    "name": "Brass Diya",
+    "metals": "Brass",
+    "blurb": "Brass diyas for aarti, festivals and mandir décor.",
+    "image": "/images/products/diya.svg"
   },
   {
-    "slug": "idols",
-    "name": "Idols & Statues",
+    "slug": "brass-decor",
+    "name": "Brass Decor",
+    "metals": "Brass",
+    "blurb": "Brass décor pieces for the home, mandir and gifting.",
+    "image": "/images/products/idol-bronze.svg"
+  },
+  {
+    "slug": "brass-utensils",
+    "name": "Brass Utensils",
+    "metals": "Brass",
+    "blurb": "Everyday brass utensils for the kitchen and table.",
+    "image": "/images/products/ladle.svg"
+  },
+  {
+    "slug": "copper-matka-drum",
+    "name": "Copper Matka / Drum",
+    "metals": "Copper",
+    "blurb": "Copper matkas and water drums for storing and serving drinking water.",
+    "image": "/images/products/jar.svg"
+  },
+  {
+    "slug": "copper-bottles",
+    "name": "Copper Bottles",
+    "metals": "Copper",
+    "blurb": "Copper water bottles, plain and hand-engraved.",
+    "image": "/images/products/bottle.svg"
+  },
+  {
+    "slug": "copper-storage-jars",
+    "name": "Copper Storage Jars",
+    "metals": "Copper",
+    "blurb": "Copper storage jars for the kitchen.",
+    "image": "/images/products/jar.svg"
+  },
+  {
+    "slug": "all-in-kansa",
+    "name": "All in Kansa",
+    "metals": "Kansa",
+    "blurb": "Kansa (bell metal) thalis, katoris and cookware.",
+    "image": "/images/products/kansa-kadhai.svg"
+  },
+  {
+    "slug": "copper-utensils",
+    "name": "Copper Utensils",
+    "metals": "Copper",
+    "blurb": "Copper glasses, lotas, panchpatra and kalash for everyday and pooja use.",
+    "image": "/images/products/lota.svg"
+  },
+  {
+    "slug": "brass-agardan",
+    "name": "Brass Agardan",
+    "metals": "Brass",
+    "blurb": "Brass agardans (incense holders) for pooja.",
+    "image": "/images/products/pooja-thali.svg"
+  },
+  {
+    "slug": "brass-pancharti-dhooparti-bell",
+    "name": "Brass Pancharti / Dhooparti / Bell",
+    "metals": "Brass",
+    "blurb": "Brass pancharti, dhooparti and pooja bells.",
+    "image": "/images/products/bell.svg"
+  },
+  {
+    "slug": "brass-glass-pooja-articles",
+    "name": "Brass Glass Pooja Articles",
+    "metals": "Brass · Glass",
+    "blurb": "Brass and glass pooja articles for the mandir.",
+    "image": "/images/products/panchpatra.svg"
+  },
+  {
+    "slug": "brass-premium-housewares",
+    "name": "Brass Premium Housewares",
+    "metals": "Brass",
+    "blurb": "Premium brass housewares for the home.",
+    "image": "/images/products/ghee-pot.svg"
+  },
+  {
+    "slug": "brass-murti-and-handicrafts",
+    "name": "Brass Murti and Handicrafts",
     "metals": "Brass · Bronze",
-    "blurb": "Ganesha, Lakshmi, Krishna, Balaji, Hanuman, Nandi and more in brass and bronze — sizes for home mandirs, temples, showrooms and gifting.",
+    "blurb": "Brass murtis (idols) and handicrafts.",
     "image": "/images/products/idol-ganesha.svg"
   },
   {
-    "slug": "pooja",
-    "name": "Pooja Essentials & Lamps",
+    "slug": "dinner-sets",
+    "name": "Dinner Sets",
+    "metals": "Brass · Kansa · Copper",
+    "blurb": "Dinner sets for family meals and gifting.",
+    "image": "/images/products/thali.svg"
+  },
+  {
+    "slug": "cutlery",
+    "name": "Cutlery",
     "metals": "Brass · Copper",
-    "blurb": "Samai, diyas, kalash, pooja thali sets, ghanti, panchpatra and aarti items — traditional Maharashtrian and South Indian designs.",
-    "image": "/images/products/samai.svg"
+    "blurb": "Spoons, ladles and serving cutlery.",
+    "image": "/images/products/ladle.svg"
+  },
+  {
+    "slug": "brass-glass",
+    "name": "Brass Glass",
+    "metals": "Brass",
+    "blurb": "Brass drinking glasses and tumblers.",
+    "image": "/images/products/glass.svg"
+  },
+  {
+    "slug": "brass-thalis",
+    "name": "Brass Thalis",
+    "metals": "Brass",
+    "blurb": "Brass thalis for meals and pooja.",
+    "image": "/images/products/brass-thali.svg"
+  },
+  {
+    "slug": "brass-premium-cookwares",
+    "name": "Brass Premium Cookwares",
+    "metals": "Brass (tin-lined)",
+    "blurb": "Premium brass cookware, tin-lined (kalai) for everyday cooking.",
+    "image": "/images/products/kadhai.svg"
+  },
+  {
+    "slug": "copper-premium-cookwares",
+    "name": "Copper Premium Cookwares",
+    "metals": "Copper (tin-lined)",
+    "blurb": "Premium copper cookware, tin-lined (kalai) for everyday cooking.",
+    "image": "/images/products/copper-handi.svg"
+  },
+  {
+    "slug": "copper-jug-bottle-sets",
+    "name": "Copper Jug / Bottle Sets",
+    "metals": "Copper",
+    "blurb": "Copper jug and bottle sets with matching glasses.",
+    "image": "/images/products/jug.svg"
+  },
+  {
+    "slug": "brass-jug-glass-sets",
+    "name": "Brass Jug Glass Sets",
+    "metals": "Brass",
+    "blurb": "Brass jug and glass sets for the table.",
+    "image": "/images/products/jug.svg"
   }
 ]

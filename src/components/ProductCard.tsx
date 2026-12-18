@@ -19,7 +19,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded-full border border-fg/10 bg-canvas/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-fg/90 backdrop-blur">
+        <span className="absolute left-4 top-4 rounded-full border border-fg/10 bg-canvas/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-fg/90 backdrop-blur">
           {product.categoryName ?? cat?.name ?? product.category}
         </span>
         {!product.availableForSale && (

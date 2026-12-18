@@ -1,11 +1,12 @@
 import Link from "next/link";
-import categories from "@/data/categories.json";
+import { getShopCategories } from "@/lib/catalog";
 import { fullAddress, legalNav, mainNav, site } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import Logo from "./Logo";
 import { ClockIcon, FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, StoreIcon, WhatsAppIcon, YoutubeIcon } from "./Icons";
 
-export default function Footer() {
+export default async function Footer() {
+  const categories = await getShopCategories();
   const socials = [
     { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
     { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },

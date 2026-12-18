@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import GalleryGrid, { type GalleryItem } from "@/components/GalleryGrid";
 import { ArrowRightIcon } from "@/components/Icons";
-import gallery from "@/data/gallery.json";
+import { getGallery } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,10 +12,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/gallery",
 });
 
-type Raw = { src: string; photo?: string; square?: boolean; alt: string; caption: string; tag: string };
-
-export default function GalleryPage() {
-  const items: GalleryItem[] = (gallery as Raw[]).map((g) => ({
+export default async function GalleryPage() {
+  const items: GalleryItem[] = (await getGallery()).map((g) => ({
     src: g.photo ?? g.src,
     fallback: g.src,
     alt: g.alt,

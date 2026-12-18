@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
+import { getCategories } from "@/lib/catalog";
 import EnquireButton from "@/components/EnquireButton";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { fullAddress, site } from "@/lib/site";
@@ -13,7 +14,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const categories = (await getCategories()).map(({ slug, name }) => ({ slug, name }));
   const rows = [
     { Icon: WhatsAppIcon, label: "WhatsApp (quotes)", value: site.whatsappDisplay, href: whatsappLink() },
     { Icon: PhoneIcon, label: "Phone", value: site.phoneDisplay, href: `tel:${site.phoneE164}` },
@@ -56,7 +58,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <h2 className="text-3xl">Send an enquiry</h2>
             <p className="mt-2 text-fg/70">Fill this in and it opens your email client with everything pre-filled.</p>
-            <div className="mt-6"><ContactForm /></div>
+            <div className="mt-6"><ContactForm categories={categories} /></div>
           </div>
         </div>
 

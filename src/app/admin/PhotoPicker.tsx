@@ -1,0 +1,103 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { thumb, uploadPhoto, type PhotoRef } from "./client";
+import { ui } from "./ui";
+
+/** Add, remove and reorder photos. The first photo is the main one. */
+export default function PhotoPicker({
+  photos,
+  onChange,
+  onBusyChange,
+  multiple = true,
+  addLabel,
+}: {
+  photos: PhotoRef[];
+  onChange: (photos: PhotoRef[]) => void;
+  onBusyChange?: (busy: boolean) => void;
+  multiple?: boolean;
+  addLabel?: string;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(0);
+  const [errors, setErrors] = useState<string[]>([]);
+  // The latest list, so photos that finish uploading one after another don't overwrite each other.
+  const latest = useRef(photos);
+  latest.current = photos;
+
+  async function add(files: FileList | null) {
+    if (!files?.length) return;
+    const list = Array.from(files).slice(0, multiple ? 12 : 1);
+    setErrors([]);
+    setUploading((n) => n + list.length);
+    onBusyChange?.(true);
+    let pending = list.length;
+    await Promise.all(
+      list.map(async (file) => {
+        try {
+          const photo = await uploadPhoto(file);
+          if (multiple && latest.current.some((x) => x.assetId === photo.assetId)) return; // the same photo twice
+          const next = multiple ? [...latest.current, photo] : [photo];
+          latest.current = next;
+          onChange(next);
+        } catch (e) {
+          setErrors((all) => [...all, e instanceof Error ? e.message : "The photo could not be uploaded."]);
+        } finally {
+          pending--;
+          setUploading((n) => n - 1);
+          if (pending === 0) onBusyChange?.(false);
+        }
+      }),
+    );
+    if (input.current) input.current.value = "";
+  }
+
+  const makeMain = (i: number) => onChange([photos[i], ...photos.filter((_, j) => j !== i)]);
+  const remove = (i: number) => onChange(photos.filter((_, j) => j !== i));
+  const hasPhotos = photos.length > 0;
+
+  return (
+    <div>
+      {hasPhotos && (
+        <ul className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {photos.map((p, i) => (
+            <li key={p.assetId} className="overflow-hidden rounded-xl border border-fg/15 bg-white">
+              <div className="relative aspect-square bg-canvas-alt">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={thumb(p.url, 400)} alt="" className="h-full w-full object-cover" />
+                {i === 0 && multiple && (
+                  <span className="absolute left-2 top-2 rounded-full bg-burgundy px-2.5 py-1 text-xs font-semibold text-white">Main photo</span>
+                )}
+              </div>
+              <div className="flex gap-1 p-1.5">
+                {multiple && i !== 0 && (
+                  <button type="button" onClick={() => makeMain(i)} className="min-h-[40px] flex-1 rounded-lg text-sm font-semibold text-burgundy hover:bg-burgundy/10">
+                    Make main
+                  </button>
+                )}
+                <button type="button" onClick={() => remove(i)} className="min-h-[40px] flex-1 rounded-lg text-sm font-semibold text-red-800 hover:bg-red-50">
+                  Remove
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <input ref={input} type="file" accept="image/*" multiple={multiple} className="sr-only" id="photo-input" onChange={(e) => add(e.target.files)} />
+      <label
+        htmlFor="photo-input"
+        className={`${ui.btn2} w-full cursor-pointer border-dashed py-4 ${uploading ? "pointer-events-none opacity-60" : ""}`}
+      >
+        {uploading
+          ? `Uploading ${uploading} photo${uploading > 1 ? "s" : ""}…`
+          : addLabel ?? (hasPhotos ? (multiple ? "＋ Add more photos" : "Change photo") : multiple ? "📷  Add photos" : "📷  Add photo")}
+      </label>
+      {errors.map((e, i) => (
+        <p key={i} className={`${ui.error} mt-2`}>
+          {e}
+        </p>
+      ))}
+    </div>
+  );
+}

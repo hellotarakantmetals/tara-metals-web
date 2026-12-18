@@ -13,6 +13,7 @@ import {
   type FallbackProductJson,
 } from "./shopify/mappers";
 import type { StoreCollection, StoreProduct } from "./shopify/types";
+import { getSanityCategories, getSanityProducts } from "./content";
 
 export type Category = StoreCollection;
 export type Product = StoreProduct;
@@ -29,7 +30,23 @@ export async function getCategories(): Promise<StoreCollection[]> {
       console.error("[catalog] Failed to load Shopify collections, using fallback data:", error);
     }
   }
-  return fallbackCategories;
+  return (await getSanityCategories()) ?? fallbackCategories;
+}
+
+/**
+ * Categories that have at least one product. Empty ones stay in the admin but are hidden from visitors until a product is added.
+ * Each one gets a photo of one of its own products (the client's real photos first) for the round category icons.
+ */
+export async function getShopCategories(): Promise<StoreCollection[]> {
+  const [cats, prods] = await Promise.all([getCategories(), getProducts()]);
+  return cats
+    .filter((c) => prods.some((p) => p.category === c.slug))
+    .map((c) => {
+      const withPhoto = prods.filter((p) => p.category === c.slug && p.photo);
+      const best =
+        withPhoto.find((p) => p.photo?.startsWith("/images/real")) ?? withPhoto.find((p) => !p.photo?.startsWith("http")) ?? withPhoto[0];
+      return { ...c, photo: c.photo ?? best?.photo };
+    });
 }
 
 export async function getProducts(): Promise<StoreProduct[]> {
@@ -41,7 +58,7 @@ export async function getProducts(): Promise<StoreProduct[]> {
       console.error("[catalog] Failed to load Shopify products, using fallback data:", error);
     }
   }
-  return fallbackProducts;
+  return (await getSanityProducts()) ?? fallbackProducts;
 }
 
 export async function getProduct(slug: string): Promise<StoreProduct | undefined> {
@@ -53,7 +70,8 @@ export async function getProduct(slug: string): Promise<StoreProduct | undefined
       console.error(`[catalog] Failed to load Shopify product "${slug}", checking fallback:`, error);
     }
   }
-  return fallbackProducts.find((p) => p.slug === slug);
+  const sanityProducts = await getSanityProducts();
+  return (sanityProducts ?? fallbackProducts).find((p) => p.slug === slug);
 }
 
 export async function getFeaturedProducts(limit = 8): Promise<StoreProduct[]> {

@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { categories } from "@/lib/catalog";
 import { site } from "@/lib/site";
 import { MailIcon } from "./Icons";
 
 const buyerTypes = ["Individual shopper", "Retailer / shop", "Corporate gifting", "Temple / trust", "Hotel / restaurant / caterer", "Event / wedding planner", "Other"];
 
-export default function ContactForm() {
+export default function ContactForm({ categories }: { categories: { slug: string; name: string }[] }) {
   const [form, setForm] = useState({ name: "", business: "", city: "", buyer: buyerTypes[0], interest: categories[0]?.name ?? "", quantity: "", message: "" });
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);

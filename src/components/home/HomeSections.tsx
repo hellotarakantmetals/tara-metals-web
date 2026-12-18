@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { stock } from "@/lib/images";
 import type { StoreCollection, StoreProduct } from "@/lib/shopify/types";
 import journal from "@/data/journal.json";
-import reviews from "@/data/reviews.json";
+import type { Review } from "@/lib/content";
 import { PlusIcon, ShieldIcon, TagIcon, TruckIcon, WhatsAppIcon } from "../Icons";
 import SmartImage from "../SmartImage";
 import Carousel from "./Carousel";
@@ -122,14 +121,6 @@ export function TrustBadges() {
   );
 }
 
-// The idols photo has the logo in its top-right corner; anchoring the crop left keeps it out of frame.
-const tilePhotos: Record<string, { src: string; alt: string; position?: string }> = {
-  cookware: { src: stock.copperWall.src, alt: stock.copperWall.alt },
-  kitchenware: { src: "/images/real/copper-glasses-pair.jpg", alt: "Hammered copper glasses" },
-  idols: { src: "/images/real/brass-cow-calf-idols.jpg", alt: "Brass cow and calf idols", position: "object-left" },
-  pooja: { src: stock.heroLamps.src, alt: stock.heroLamps.alt },
-};
-
 export function CategoryTiles({ categories }: { categories: StoreCollection[] }) {
   return (
     <section className="py-16 md:py-20">
@@ -137,19 +128,18 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
         <SectionTitle title="Everything TARA METAL Offers" />
         <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {categories.map((c) => {
-            const photo = tilePhotos[c.slug];
             return (
               <Link key={c.slug} href={`/products?category=${c.slug}`} className="group text-center">
                 <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-surface">
                   <SmartImage
-                    src={photo?.src ?? c.photo}
+                    src={c.photo}
                     fallback={c.image}
-                    alt={photo?.alt ?? c.name}
+                    alt={c.name}
                     sizes="(max-width: 1024px) 50vw, 25vw"
-                    className={`object-cover ${photo?.position ?? ""} transition duration-700 group-hover:scale-105`}
+                    className="object-cover transition duration-700 group-hover:scale-105"
                   />
                 </div>
-                <p className="mt-4 font-display text-lg text-accent/90 transition group-hover:text-accent">{c.name}</p>
+                <p className="mt-4 font-display text-lg font-semibold text-accent transition group-hover:text-accent">{c.name}</p>
               </Link>
             );
           })}
@@ -163,9 +153,9 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
 const spotlight = [
   { title: "Hammered Copper Glasses", src: "/images/real/copper-glasses-pair.jpg", href: "/products/copper-glass-tumbler" },
   { title: "Engraved Copper Bottle", src: "/images/real/copper-bottle-elephant-engraving.jpg", href: "/products/copper-water-bottle" },
-  { title: "Brass Cow & Calf", src: "/images/real/brass-cow-calf-idols.jpg", href: "/products?category=idols" },
+  { title: "Brass Cow & Calf", src: "/images/real/brass-cow-calf-idols.jpg", href: "/products?category=brass-murti-and-handicrafts" },
   { title: "Hammered Copper Jug", src: "/images/real/copper-jug-lid-side.jpg", href: "/products/copper-jug" },
-  { title: "Antique Copper Vase", src: "/images/real/antique-copper-vase.jpg", href: "/products?category=kitchenware" },
+  { title: "Antique Copper Vase", src: "/images/real/antique-copper-vase.jpg", href: "/products?category=copper-bottles" },
 ];
 
 export function Spotlight() {
@@ -232,7 +222,8 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-export function Reviews({ products }: { products: Map<string, StoreProduct> }) {
+export function Reviews({ reviews, products }: { reviews: Review[]; products: Map<string, StoreProduct> }) {
+  if (!reviews.length) return null;
   return (
     <section className="border-t border-fg/[0.14] py-16 md:py-20">
       <div className="container">
@@ -261,6 +252,56 @@ export function Reviews({ products }: { products: Map<string, StoreProduct> }) {
             );
           })}
         </Carousel>
+      </div>
+    </section>
+  );
+}
+
+const legacyStats = [
+  { value: "1000+", label: "Clients", text: "Retailers, temples, caterers and gifting businesses across India." },
+  { value: "25+", label: "Years", text: "Of craftsmanship in copper, brass and bronze, since 2000." },
+];
+
+/** "Makers of premium kitchen essentials": two big numbers either side of an arch-shaped photo (stacked on phones). */
+export function LegacyStats() {
+  return (
+    <section className="py-16 md:py-24" aria-labelledby="legacy-heading">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Copper, brass &amp; bronze by professional artisans</p>
+          <h2 id="legacy-heading" className="mt-4 text-[2rem] leading-tight md:text-[2.6rem]">
+            Makers of premium kitchen essentials
+          </h2>
+          <p className="mt-4 text-lg text-fg/70">A legacy of craftsmanship since 2000.</p>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 items-center gap-y-12 md:mt-16 md:grid-cols-[1fr_auto_1fr] md:gap-x-14">
+          {legacyStats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`px-3 text-center sm:px-6 ${i === 0 ? "order-1 border-r border-accent/40 md:order-1 md:border-r-0" : "order-2 md:order-3"}`}
+            >
+              <p className="font-display text-[3rem] font-medium leading-none text-heading sm:text-[3.75rem] md:text-[4.5rem]">{s.value}</p>
+              <p className="mt-3 font-display text-xl text-heading md:text-2xl">{s.label}</p>
+              <p className="mx-auto mt-3 max-w-[16rem] text-sm leading-relaxed text-fg/65">{s.text}</p>
+            </div>
+          ))}
+
+          <div className="order-3 col-span-2 md:order-2 md:col-span-1">
+            {/* Arch: the rounded top is the shape of a temple doorway */}
+            <div className="mx-auto aspect-[3/4] w-52 rounded-t-full border border-accent/50 p-2 sm:w-60 md:w-64">
+              <div className="relative h-full overflow-hidden rounded-t-full rounded-b-xl">
+                <SmartImage
+                  src="/images/real/antique-copper-vase.jpg"
+                  fallback="/images/real/antique-copper-vase.jpg"
+                  alt="Antique-finish copper vase with a hand-engraved floral band"
+                  sizes="(max-width: 768px) 240px, 256px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

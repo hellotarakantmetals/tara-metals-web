@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/catalog";
+import CategoryBubble from "./CategoryBubble";
 import ProductCard from "./ProductCard";
 
 type SortKey = "featured" | "name-asc";
@@ -15,6 +16,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
   const [active, setActive] = useState(categories.some((c) => c.slug === initial) ? initial : "all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("featured");
+  const allPhoto = (products.find((p) => p.photo?.startsWith("/images/real")) ?? products.find((p) => p.photo))?.photo;
 
   const select = (slug: string) => {
     setActive(slug);
@@ -36,33 +38,34 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
     return filtered;
   }, [products, active, query, sort]);
 
-  const tabs = [{ slug: "all", name: "All Products" }, ...categories];
+  const tabs = [{ slug: "all", name: "All Products", photo: allPhoto, image: "/images/gallery/showroom.svg" }, ...categories];
   const activeCat = categories.find((c) => c.slug === active);
 
   return (
     <div>
-      <div className="sticky top-[72px] z-30 -mx-4 border-b border-fg/15 bg-canvas/95 px-4 py-4 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
+      <div
+        role="tablist"
+        aria-label="Product categories"
+        className="-mx-4 flex items-start gap-x-3 gap-y-6 overflow-x-auto px-4 pb-2 pt-1 [scrollbar-width:none] sm:mx-auto sm:max-w-5xl sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {tabs.map((t) => (
+          <CategoryBubble
+            key={t.slug}
+            tab={t.slug}
+            name={t.name}
+            photo={t.photo}
+            fallback={t.image}
+            selected={active === t.slug}
+            onClick={() => select(t.slug)}
+          />
+        ))}
+      </div>
+
+      <div className="mt-8 border-y border-fg/15 py-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="tablist" aria-label="Product categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible">
-            {tabs.map((t) => {
-              const count = t.slug === "all" ? products.length : products.filter((p) => p.category === t.slug).length;
-              const on = active === t.slug;
-              return (
-                <button
-                  key={t.slug}
-                  role="tab"
-                  data-tab={t.slug}
-                  aria-selected={on}
-                  onClick={() => select(t.slug)}
-                  className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm transition ${
-                    on ? "border-cta bg-cta text-cta-fg" : "border-fg/15 text-fg/80 hover:border-accent/60 hover:text-accent"
-                  }`}
-                >
-                  {t.name} <span className={on ? "text-cta-fg/70" : "text-fg/55"}>({count})</span>
-                </button>
-              );
-            })}
-          </div>
+          <p className="text-sm font-semibold text-fg/80">
+            {activeCat ? activeCat.name : "All Products"} <span className="font-normal text-fg/55">({list.length})</span>
+          </p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <label className="relative block shrink-0 sm:w-56">
               <span className="sr-only">Search products</span>

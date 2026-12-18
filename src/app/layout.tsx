@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
+import HideOnAdmin from "@/components/HideOnAdmin";
 import { site } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -47,10 +48,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
       <body>
-        <Header />
+        <HideOnAdmin>
+          <Header />
+        </HideOnAdmin>
         <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <HideOnAdmin>
+          <Footer />
+          <WhatsAppFloat />
+        </HideOnAdmin>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
 
         {site.gaId && (

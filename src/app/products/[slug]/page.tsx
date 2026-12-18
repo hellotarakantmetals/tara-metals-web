@@ -18,7 +18,8 @@ export const revalidate = 60;
 
 export async function generateStaticParams() {
   const products = await getProducts();
-  return products.map((p) => ({ slug: p.slug }));
+  // Pre-build the first 100; the rest are built on their first visit, so a large catalogue doesn't slow down deploys.
+  return products.slice(0, 100).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

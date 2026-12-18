@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 import SmartImage from "@/components/SmartImage";
 import { Endless } from "@/components/ui/endless";
 import ShopTabs from "@/components/home/ShopTabs";
-import { BrandStatement, CategoryTiles, Journal, MostLovedSets, Reviews, SectionTitle, Spotlight, TrustBadges } from "@/components/home/HomeSections";
+import { BrandStatement, CategoryTiles, Journal, LegacyStats, MostLovedSets, Reviews, SectionTitle, Spotlight, TrustBadges } from "@/components/home/HomeSections";
 import { ArrowRightIcon, CheckIcon, PinIcon } from "@/components/Icons";
-import { getCategories, getProducts } from "@/lib/catalog";
+import { getProducts, getShopCategories } from "@/lib/catalog";
 import { corridorPhotos, metalsGuidePhoto } from "@/lib/real-photos";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
-import faqs from "@/data/faqs.json";
+import { getFaqs, getReviews } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -41,15 +41,29 @@ const steps = [
 ];
 
 export default async function HomePage() {
-  const [allCategories, allProducts] = await Promise.all([getCategories(), getProducts()]);
+  // Only categories that have products are shown, each with a photo of one of its products.
+  const [allCategories, allProducts, faqs, reviews] = await Promise.all([getShopCategories(), getProducts(), getFaqs(), getReviews()]);
   const homeFaqs = faqs.slice(0, 5);
   const productsBySlug = new Map(allProducts.map((p) => [p.slug, p]));
   // Products with real photography lead each tab; the rest still use drawings.
-  const shopTabs = allCategories.map((c) => ({
-    slug: c.slug,
-    name: c.name,
-    products: allProducts.filter((p) => p.category === c.slug).sort((a, b) => Number(!!b.photo) - Number(!!a.photo)),
-  }));
+  const withPhotosFirst = (list: typeof allProducts) => [...list].sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
+  const shopTabs = [
+    // "All" comes first and is what visitors see by default.
+    {
+      slug: "all",
+      name: "All",
+      photo: (allProducts.find((p) => p.photo?.startsWith("/images/real")) ?? allProducts.find((p) => p.photo))?.photo,
+      image: "/images/gallery/showroom.svg",
+      products: withPhotosFirst(allProducts),
+    },
+    ...allCategories.map((c) => ({
+      slug: c.slug,
+      name: c.name,
+      photo: c.photo,
+      image: c.image,
+      products: withPhotosFirst(allProducts.filter((p) => p.category === c.slug)),
+    })),
+  ];
 
   return (
     <>
@@ -81,7 +95,8 @@ export default async function HomePage() {
       <CategoryTiles categories={allCategories} />
       <Spotlight />
       <Journal />
-      <Reviews products={productsBySlug} />
+      <LegacyStats />
+      <Reviews reviews={reviews} products={productsBySlug} />
 
       {/* ───────── METALS GUIDE — editorial burgundy panel ───────── */}
       <section className="panel-burgundy relative overflow-hidden" aria-labelledby="metals-heading">
