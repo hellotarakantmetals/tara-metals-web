@@ -38,12 +38,15 @@ export function pageMetadata({ title, absolute, description, path, image, keywor
 
 /* ───────────── JSON-LD structured data ───────────── */
 
-export const organizationSchema = () => ({
+export const organizationSchema = (categories: { slug: string; name: string }[] = []) => ({
   "@context": "https://schema.org",
   "@type": ["Store", "WholesaleStore"],
   "@id": `${site.url}/#business`,
   name: site.name,
+  alternateName: site.alternateNames,
   legalName: site.legalName,
+  foundingDate: site.foundingYear,
+  slogan: site.tagline,
   description: site.shortDescription,
   url: site.url,
   logo: `${site.url}/images/brand/tarakant-logo.svg`,
@@ -65,9 +68,31 @@ export const organizationSchema = () => ({
   hasMap: site.mapsUrl,
   openingHours: site.hours.map((h) => h.schema).filter(Boolean),
   areaServed: [{ "@type": "City", name: "Pune" }, { "@type": "State", name: "Maharashtra" }, { "@type": "Country", name: "India" }],
-  knowsAbout: ["Brass utensils", "Copper utensils", "Kansa (bronze) utensils", "Brass idols", "Pooja items", "Corporate gifting"],
+  knowsAbout: [
+    "Brass utensils (pital bartan)",
+    "Copper utensils (tamba)",
+    "Kansa (bronze, bell metal) utensils",
+    "Tin lining (kalai) for brass and copper cookware",
+    "Brass idols (murti)",
+    "Brass samai and diyas",
+    "Pooja items",
+    "Corporate and festive gifting",
+  ],
   taxID: site.gstin,
-  sameAs: Object.values(site.social).filter(Boolean),
+  sameAs: [...Object.values(site.social).filter(Boolean), site.mapsUrl],
+  ...(categories.length
+    ? {
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Brass, copper and kansa products",
+          itemListElement: categories.map((c) => ({
+            "@type": "OfferCatalog",
+            name: c.name,
+            url: `${site.url}/category/${c.slug}`,
+          })),
+        },
+      }
+    : {}),
   contactPoint: {
     "@type": "ContactPoint",
     telephone: site.phoneE164,

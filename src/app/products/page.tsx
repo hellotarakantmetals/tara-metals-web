@@ -15,9 +15,9 @@ const SHOP_FAQ_GROUPS = ["Products & Metals", "Care & Maintenance"];
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Brass, Copper & Kansa Products Store",
+  title: "Brass, Copper & Kansa Utensils Wholesale — All Products",
   description:
-    "Shop brass kadhai & handi, kansa thali sets, copper bottles, brass Ganesha & Lakshmi idols, samai, diyas & pooja thalis online from TARA METAL, Pune.",
+    "Brass utensils (pital), copper utensils (tamba) and kansa thalis, plus brass samai, diyas, idols and pooja items. Wholesale from TARA METAL, Guruwar Peth, Pune.",
   path: "/products",
   keywords: [
     "brass kadhai online",
@@ -37,7 +37,7 @@ export default async function ProductsPage() {
     <>
       <PageHero
         title="Our Products"
-        intro="Cookware, kitchenware, idols and pooja essentials in brass, copper and kansa. Pick a product and size, then get a quote on WhatsApp."
+        intro="Brass, copper and kansa utensils, cookware with kalai, samai and diyas, murtis and pooja items. Pick a product and size, then get a wholesale quote on WhatsApp."
         crumbs={[{ name: "Our Products", path: "/products" }]}
       />
 

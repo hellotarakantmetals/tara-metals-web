@@ -28,11 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: `${p.name} — Wholesale | TARA METAL Pune`,
     description: clamp(
-      `${p.name} in ${p.metal} (${p.sizes}). Wholesale supply from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
+      `${p.name} in ${p.metal}${p.sizes ? ` (${p.sizes})` : ""}. Wholesale supply from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
     ),
     path: `/products/${p.slug}`,
     image: p.photo,
-    keywords: [`${p.name} online`, `${p.name} Pune`, `${p.metal} ${p.category}`],
+    keywords: [`${p.name} wholesale`, `${p.name} Pune`, `${p.metal} ${p.categoryName ?? p.category}`],
   });
 }
 
@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: Props) {
         title={p.name}
         crumbs={[
           { name: "Our Products", path: "/products" },
-          { name: p.categoryName ?? cat?.name ?? p.category, path: `/products?category=${p.category}` },
+          { name: p.categoryName ?? cat?.name ?? p.category, path: `/category/${p.category}` },
           { name: p.name, path: `/products/${p.slug}` },
         ]}
       />
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="container">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-3xl">More in {p.categoryName ?? cat?.name ?? "this collection"}</h2>
-              <Link href={`/products?category=${p.category}`} className="text-sm text-accent hover:underline">
+              <Link href={`/category/${p.category}`} className="text-sm text-accent hover:underline">
                 View all
               </Link>
             </div>

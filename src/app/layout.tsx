@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import HideOnAdmin from "@/components/HideOnAdmin";
 import { site } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
+import { getShopCategories } from "@/lib/catalog";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -44,7 +45,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const categories = await getShopCategories();
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
       <body>
@@ -56,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <WhatsAppFloat />
         </HideOnAdmin>
-        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <JsonLd data={[organizationSchema(categories), websiteSchema()]} />
 
         {site.gaId && (
           <>

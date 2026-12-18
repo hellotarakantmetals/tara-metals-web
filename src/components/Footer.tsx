@@ -47,7 +47,7 @@ export default async function Footer() {
           <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-fg/90">Products</h3>
           <ul className="mt-4 space-y-2.5 text-sm">
             {categories.map((c) => (
-              <li key={c.slug}><Link href={`/products?category=${c.slug}`} className="text-fg/70 hover:text-fg">{c.name}</Link></li>
+              <li key={c.slug}><Link href={`/category/${c.slug}`} className="text-fg/70 hover:text-fg">{c.name}</Link></li>
             ))}
             <li><Link href="/bulk-orders" className="text-fg/70 hover:text-fg">Corporate &amp; Festive Gifting</Link></li>
           </ul>

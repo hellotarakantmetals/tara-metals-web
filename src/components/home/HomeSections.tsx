@@ -129,7 +129,7 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
         <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {categories.map((c) => {
             return (
-              <Link key={c.slug} href={`/products?category=${c.slug}`} className="group text-center">
+              <Link key={c.slug} href={`/category/${c.slug}`} className="group text-center">
                 <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-surface">
                   <SmartImage
                     src={c.photo}
@@ -153,9 +153,9 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
 const spotlight = [
   { title: "Hammered Copper Glasses", src: "/images/real/copper-glasses-pair.jpg", href: "/products/copper-glass-tumbler" },
   { title: "Engraved Copper Bottle", src: "/images/real/copper-bottle-elephant-engraving.jpg", href: "/products/copper-water-bottle" },
-  { title: "Brass Cow & Calf", src: "/images/real/brass-cow-calf-idols.jpg", href: "/products?category=brass-murti-and-handicrafts" },
+  { title: "Brass Cow & Calf", src: "/images/real/brass-cow-calf-idols.jpg", href: "/category/brass-murti-and-handicrafts" },
   { title: "Hammered Copper Jug", src: "/images/real/copper-jug-lid-side.jpg", href: "/products/copper-jug" },
-  { title: "Antique Copper Vase", src: "/images/real/antique-copper-vase.jpg", href: "/products?category=copper-bottles" },
+  { title: "Antique Copper Vase", src: "/images/real/antique-copper-vase.jpg", href: "/category/copper-bottles" },
 ];
 
 export function Spotlight() {

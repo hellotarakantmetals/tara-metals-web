@@ -19,7 +19,19 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Wholesale brass, copper & kansa cookware, kansa thalis, copper bottles, brass idols, samai and pooja items from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp.",
   path: "/",
-  keywords: ["brass utensils wholesale Pune", "copper utensils wholesaler Pune", "kansa thali set wholesale", "brass idols supplier Pune", "pooja items wholesale", "Guruwar Peth brass shop"],
+  keywords: [
+    "brass utensils wholesaler Pune",
+    "copper utensils wholesaler Pune",
+    "brass utensils shop Pune",
+    "kansa thali set wholesale",
+    "brass samai Pune",
+    "brass idols supplier Pune",
+    "pooja items wholesale Pune",
+    "Guruwar Peth brass market",
+    "pital bartan",
+    "tambyachi bhandi",
+    "Tarakant Pune",
+  ],
 });
 
 const buyers = [
@@ -34,7 +46,7 @@ const buyers = [
 ];
 
 const steps = [
-  { n: "01", title: "Browse & shortlist", text: "Explore cookware, tableware, idols and pooja essentials, and note the sizes and quantities you need." },
+  { n: "01", title: "Browse & shortlist", text: "Explore brass, copper and kansa utensils, cookware, murtis and pooja items, and note the sizes and quantities you need." },
   { n: "02", title: "Get a quote on WhatsApp", text: "Tap Get a Quote on any product. Your enquiry opens in WhatsApp with the product details filled in." },
   { n: "03", title: "Confirm your order", text: "We reply with wholesale price, MOQ and dispatch time. Confirm by bank transfer or UPI, with a GST invoice." },
   { n: "04", title: "Packed & dispatched", text: "Every piece is inspected, cushioned for transit and dispatched across India from our Pune warehouse." },
@@ -72,6 +84,9 @@ export default async function HomePage() {
         <Endless items={corridorPhotos}>
           <h1 className="max-w-[16rem] text-[1.15rem] leading-[1.2] tracking-tight sm:max-w-md sm:text-[2.1rem] lg:max-w-lg lg:text-[2.6rem]">
             <span className="text-accent [text-shadow:0_1px_3px_rgba(0,0,0,0.55),0_0_18px_rgba(0,0,0,0.45)]">Brass, Copper &amp; Kansa</span>
+            <span className="mt-2 block font-sans text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] sm:text-sm">
+              Utensils, idols &amp; pooja items · Wholesale from Pune
+            </span>
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-4">
             <Link href="/products" className="btn-primary">
