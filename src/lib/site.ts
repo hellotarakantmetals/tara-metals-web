@@ -19,10 +19,10 @@ export const site = {
   shortDescription:
     "TARA METAL is a Pune-based B2B wholesaler and supplier of brass, copper and kansa cookware, kitchenware, idols, lamps and pooja essentials for retailers, gifting companies, temples, caterers and hotels.",
   owner: "Tarakant", // VERIFY: full name and title for About page
-  /** Other names people search for: the logo says Tarakant and the domain is tarakant.in. */
+  /** Other names people search for: the logo says Tarakant and the domain is tarakant.com. */
   alternateNames: ["Tarakant", "Tarakant Metal", "Tara Metals", "Tarakant Metals Pune"],
   foundingYear: "2000",
-  url: env("NEXT_PUBLIC_SITE_URL", "https://www.tarakant.in").replace(/\/$/, ""),
+  url: env("NEXT_PUBLIC_SITE_URL", "https://www.tarakant.com").replace(/\/$/, ""),
 
   // One number for both WhatsApp (quotes & enquiries) and calls, as requested by the client.
   whatsappNumber: env("NEXT_PUBLIC_WHATSAPP_NUMBER", "919225526877"),
