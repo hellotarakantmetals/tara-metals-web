@@ -144,3 +144,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ───────── Google page translator (Marathi / Hindi) ─────────
+   Our own switcher in the header replaces Google's toolbar, tooltips and highlight, so hide all of them
+   and stop Google from pushing the page down. */
+body {
+  top: 0 !important;
+}
+.goog-te-banner-frame,
+iframe.skiptranslate,
+body > .skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+}
+.goog-text-highlight,
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  background: none !important;
+  box-shadow: none !important;
+}

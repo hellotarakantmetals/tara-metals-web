@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { mainNav, site } from "@/lib/site";
 import EnquireButton from "./EnquireButton";
+import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
 import { CloseIcon, MenuIcon, PhoneIcon } from "./Icons";
 
@@ -64,7 +65,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <EnquireButton className="whitespace-nowrap !px-4 !py-2.5 max-sm:hidden sm:!px-5" />
+            <LanguageSwitcher />
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
