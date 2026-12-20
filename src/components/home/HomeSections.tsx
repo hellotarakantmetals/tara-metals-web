@@ -52,7 +52,7 @@ export function MostLovedSets({ products }: { products: Map<string, StoreProduct
                           <PlusIcon className="h-3.5 w-3.5" />
                         </span>
                       )}
-                      <Link href={`/products/${p.slug}`} className="relative block aspect-square flex-1 overflow-hidden rounded-2xl bg-canvas" aria-label={p.name}>
+                      <Link href={`/products/${p.slug}`} className="relative block aspect-square flex-1 overflow-hidden bg-canvas" aria-label={p.name}>
                         <SmartImage src={p.photo} fallback={p.image} alt={p.name} sizes="(max-width: 640px) 40vw, 15vw" className="object-cover" />
                       </Link>
                     </div>
@@ -130,7 +130,7 @@ export function CategoryTiles({ categories }: { categories: StoreCollection[] })
           {categories.map((c) => {
             return (
               <Link key={c.slug} href={`/category/${c.slug}`} className="group text-center">
-                <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-surface">
+                <div className="relative aspect-square overflow-hidden bg-surface">
                   <SmartImage
                     src={c.photo}
                     fallback={c.image}
@@ -165,7 +165,7 @@ export function Spotlight() {
         <SectionTitle title="Products in Spotlight" />
         <div className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:px-0 [&::-webkit-scrollbar]:hidden">
           {spotlight.map((s) => (
-            <Link key={s.title} href={s.href} className="group relative block aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface sm:w-[30%] lg:w-auto">
+            <Link key={s.title} href={s.href} className="group relative block aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden bg-surface sm:w-[30%] lg:w-auto">
               <SmartImage src={s.src} fallback="/images/gallery/showroom.svg" alt={s.title} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/70 to-transparent" />
               <span className="absolute inset-x-3 top-6 text-center font-display text-lg leading-tight text-white">{s.title}</span>
@@ -187,7 +187,7 @@ export function Journal() {
           {journal.map((post) => {
             const body = (
               <>
-                <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface">
+                <div className="relative aspect-square overflow-hidden bg-surface">
                   <SmartImage src={post.image} fallback="/images/gallery/showroom.svg" alt="" sizes="(max-width: 640px) 75vw, (max-width: 768px) 45vw, 33vw" className={`object-cover ${"position" in post ? post.position : ""}`} />
                   {!post.href && (
                     <span className="absolute left-4 top-4 rounded-full bg-canvas/80 px-3 py-1 text-xs text-fg/90 backdrop-blur">Coming soon</span>
@@ -236,7 +236,7 @@ export function Reviews({ reviews, products }: { reviews: Review[]; products: Ma
           {reviews.map((r, i) => {
             const p = products.get(r.product);
             return (
-              <article key={i} className="flex h-full flex-col overflow-hidden rounded-2xl bg-surface text-center">
+              <article key={i} className="flex h-full flex-col overflow-hidden bg-surface text-center">
                 <div className="relative aspect-[4/3] bg-canvas-alt">
                   {p && <SmartImage src={p.photo} fallback={p.image} alt={p.name} sizes="(max-width: 640px) 80vw, 25vw" className="object-cover" />}
                 </div>
@@ -288,9 +288,8 @@ export function LegacyStats() {
           ))}
 
           <div className="order-3 col-span-2 md:order-2 md:col-span-1">
-            {/* Arch: the rounded top is the shape of a temple doorway */}
-            <div className="mx-auto aspect-[3/4] w-52 rounded-t-full border border-accent/50 p-2 sm:w-60 md:w-64">
-              <div className="relative h-full overflow-hidden rounded-t-full rounded-b-xl">
+            <div className="mx-auto aspect-[3/4] w-52 border border-accent/50 p-2 sm:w-60 md:w-64">
+              <div className="relative h-full overflow-hidden">
                 <SmartImage
                   src="/images/real/antique-copper-vase.jpg"
                   fallback="/images/real/antique-copper-vase.jpg"

@@ -16,7 +16,7 @@ export default function HeroImageMarquee({ images }: { images: RealPhoto[] }) {
         {loop.map((img, i) => (
           <div
             key={`${img.src}-${i}`}
-            className="relative aspect-square w-56 shrink-0 overflow-hidden rounded-2xl border border-fg/10 sm:w-64 lg:w-72"
+            className="relative aspect-square w-56 shrink-0 overflow-hidden border border-fg/10 sm:w-64 lg:w-72"
           >
             <Image
               src={img.src}

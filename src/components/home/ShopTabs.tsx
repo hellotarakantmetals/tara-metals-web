@@ -51,7 +51,7 @@ function ShopCard({ product }: { product: StoreProduct }) {
 
   return (
     <article className="flex h-full flex-col text-center">
-      <Link href={href} className="group relative block aspect-square overflow-hidden rounded-2xl bg-surface">
+      <Link href={href} className="group relative block aspect-square overflow-hidden bg-surface">
         <SmartImage
           src={product.photo}
           fallback={product.image}

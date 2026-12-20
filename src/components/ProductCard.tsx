@@ -9,7 +9,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   const cat = getCategorySync(product.category);
 
   return (
-    <article className="card group flex h-full flex-col overflow-hidden" data-category={product.category}>
+    <article className="card rounded-none group flex h-full flex-col overflow-hidden" data-category={product.category}>
       <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-canvas-alt" aria-label={`View ${product.name}`}>
         <SmartImage
           src={product.photo}

@@ -81,14 +81,14 @@ export default function AboutPage() {
             {/* VERIFY with Tarakant: who founded the business and whether it is family-run across generations. Add that story here once confirmed. */}
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl border border-accent/30">
+            <div className="relative col-span-2 aspect-[16/10] overflow-hidden border border-accent/30">
               {/* The photo has the logo in its top-right corner; anchoring the crop left keeps it out of frame. */}
               <SmartImage src="/images/real/brass-cow-calf-idols.jpg" fallback="/images/real/brass-cow-calf-idols.jpg" alt="Brass cow and calf idols in three sizes, lit by diyas" sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-left" />
             </div>
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30">
+            <div className="relative aspect-square overflow-hidden border border-accent/30">
               <SmartImage src="/images/real/antique-copper-vase.jpg" fallback="/images/real/antique-copper-vase.jpg" alt="Antique-finish copper vase with a hand-engraved floral band" sizes="25vw" />
             </div>
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30">
+            <div className="relative aspect-square overflow-hidden border border-accent/30">
               <SmartImage src="/images/real/copper-glasses-pair.jpg" fallback="/images/real/copper-glasses-pair.jpg" alt="Hammered copper drinking glasses with brass bases" sizes="25vw" />
             </div>
           </div>

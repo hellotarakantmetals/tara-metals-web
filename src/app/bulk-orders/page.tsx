@@ -61,7 +61,7 @@ export default function BulkOrdersPage() {
 
       <section className="section bg-canvas-alt">
         <div className="container grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-accent/30">
+          <div className="relative aspect-[4/3] overflow-hidden border border-accent/30">
             <SmartImage src={stock.diyas.src} fallback="/images/gallery/gift-hamper.svg" alt="Brass diyas for festive gifting" sizes="(max-width: 1024px) 100vw, 50vw" />
           </div>
           <div>

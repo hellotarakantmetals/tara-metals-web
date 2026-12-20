@@ -48,7 +48,7 @@ function ProductPreview({ v, categoryName, viewHref }: { v: ProductFormValues; c
       <p className="mb-2 text-sm font-semibold text-fg/70">How it will look on your website</p>
       <div className="overflow-hidden rounded-2xl border border-fg/15 bg-canvas shadow-sm">
         <div className="p-4">
-          <div className="relative aspect-square overflow-hidden rounded-2xl bg-canvas-alt">
+          <div className="relative aspect-square overflow-hidden bg-canvas-alt">
             {photo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={thumb(photo.url, 600)} alt="" className="h-full w-full object-cover" />
@@ -298,7 +298,7 @@ export default function ProductForm({
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-fg/10 bg-white/95 px-4 py-3 backdrop-blur lg:left-64">
-        <div className="mx-auto max-w-5xl space-y-2 lg:px-6">
+        <div className="space-y-2 lg:px-6">
           {error && (
             <p className={ui.error} role="alert">
               {error}

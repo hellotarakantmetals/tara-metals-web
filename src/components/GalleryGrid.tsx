@@ -51,7 +51,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       <ul className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3">
         {shown.map((it, i) => (
           <li key={it.src + i} className="mb-5 break-inside-avoid">
-            <button onClick={() => setOpen(i)} className="card group block w-full overflow-hidden text-left" aria-label={`Open image: ${it.caption}`}>
+            <button onClick={() => setOpen(i)} className="card rounded-none group block w-full overflow-hidden text-left" aria-label={`Open image: ${it.caption}`}>
               <div className={`relative overflow-hidden ${i % 3 === 0 && !it.square ? "aspect-[4/5]" : "aspect-square"}`}>
                 <SmartImage src={it.src} fallback={it.fallback} alt={it.alt} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" />
               </div>
@@ -67,7 +67,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       {current && (
         <div role="dialog" aria-modal="true" aria-label={current.caption} className="theme-dark fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4" onClick={close}>
           <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-accent/30 bg-canvas">
+            <div className="relative aspect-[4/3] overflow-hidden border border-accent/30 bg-canvas">
               <SmartImage src={current.src} fallback={current.fallback} alt={current.alt} className="object-contain" sizes="90vw" />
             </div>
             <p className="mt-3 text-center text-fg/90">{current.caption}</p>

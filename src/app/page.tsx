@@ -116,7 +116,7 @@ export default async function HomePage() {
       {/* ───────── METALS GUIDE — editorial burgundy panel ───────── */}
       <section className="panel-burgundy relative overflow-hidden" aria-labelledby="metals-heading">
         <div className="container grid items-center gap-14 py-20 md:py-28 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
+          <div className="relative aspect-[4/3] overflow-hidden">
             {/* The photo has a caption printed near the top; anchoring the crop low keeps it out of frame. */}
             <SmartImage src={metalsGuidePhoto.src} fallback={metalsGuidePhoto.src} alt={metalsGuidePhoto.alt} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_75%]" />
           </div>

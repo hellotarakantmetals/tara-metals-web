@@ -80,7 +80,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       </header>
 
       <main className={`lg:pl-64 ${editingProduct ? "pb-32" : "pb-28 lg:pb-10"}`}>
-        <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-10 lg:pt-10">{children}</div>
+        <div className="px-4 pt-6 sm:px-6 lg:px-10 lg:pt-10">{children}</div>
       </main>
 
       {/* Phone: bottom tabs */}

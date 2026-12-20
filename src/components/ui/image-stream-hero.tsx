@@ -79,7 +79,7 @@ const PATH: Required<CorridorPath> = {
   perspective: 30,
   cardWidth: 18,
   cardHeight: 25,
-  cardRadius: 0.4,
+  cardRadius: 0,
   birthHeight: 2.6,
   exitHeight: 46,
   railBirth: -11,

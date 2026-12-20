@@ -26,7 +26,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
   return (
     <div className="container grid gap-12 lg:grid-cols-2">
       <div>
-        <div className="relative aspect-square overflow-hidden rounded-3xl border border-accent/30 bg-canvas-alt">
+        <div className="relative aspect-square overflow-hidden border border-accent/30 bg-canvas-alt">
           <SmartImage
             src={selectedVariant?.image?.url || currentImg?.url}
             fallback={product.image}
@@ -42,7 +42,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
                 key={`${img.url}-${i}`}
                 type="button"
                 onClick={() => setActiveImageIdx(i)}
-                className={`relative aspect-square overflow-hidden rounded-xl border bg-canvas-alt transition ${
+                className={`relative aspect-square overflow-hidden border bg-canvas-alt transition ${
                   i === activeImageIdx ? "border-accent ring-1 ring-accent" : "border-fg/15 hover:border-accent/50"
                 }`}
               >
