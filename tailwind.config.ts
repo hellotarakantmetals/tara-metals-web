@@ -14,11 +14,10 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   content: ["./src/**/*.{ts,tsx,mdx}"],
   theme: {
-    container: {
-      center: true,
-      padding: { DEFAULT: "1.25rem", sm: "1.5rem", lg: "2rem" },
-      screens: { "2xl": "1280px" },
-    },
+    // Full-width layout (client's request, Dec 2026): no max-width cap, so sections
+    // run edge to edge on wide monitors with only side padding. Tailwind's own
+    // `container` can't do responsive padding without a max-width, so it is
+    // turned off below and defined in globals.css (@layer components).
     extend: {
       colors: {
         // Theme-aware colours: the values live in globals.css (:root = light, .theme-dark = dark zones
@@ -111,6 +110,7 @@ const config: Config = {
       },
     },
   },
+  corePlugins: { container: false },
   plugins: [],
 };
 

@@ -68,7 +68,7 @@ export default async function ContactPage() {
               <iframe
                 src={site.mapsEmbedSrc}
                 title={`Map — ${site.name}, ${site.address.street}, Pune`}
-                className="h-[420px] w-full grayscale invert-[.92] hue-rotate-180"
+                className="h-[420px] w-full"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

@@ -90,7 +90,7 @@ export default async function CategoryPage({ params }: Props) {
       {seo.faqs.length > 0 && (
         <section className="section bg-canvas-alt !pt-14" aria-labelledby="category-faqs">
           <div className="container">
-            <h2 id="category-faqs" className="mb-8 text-center text-3xl md:text-4xl">
+            <h2 id="category-faqs" className="mb-4 text-2xl">
               {category.name}: questions buyers ask
             </h2>
             <FaqList faqs={seo.faqs} />

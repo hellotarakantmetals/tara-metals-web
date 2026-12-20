@@ -47,11 +47,20 @@ function opacityForProgress(progress: number) {
  * regardless of scrollbars or where the corridor sits on the page. */
 function getLayout(root: HTMLElement) {
   const width = root.clientWidth || window.innerWidth;
-  const planeW = width < 768 ? Math.min(width * 0.43, 280) : Math.min(width * 0.24, 360);
+  const height = root.clientHeight || window.innerHeight;
+  if (width < 768) {
+    const planeW = Math.min(width * 0.43, 280);
+    return { planeW, planeH: planeW * (4 / 3), offsetX: width * 0.24, angle: 24 };
+  }
+  // Desktop: the photos grow with the screen width (no fixed px cap), so on wide
+  // monitors the corridor reaches the edges instead of leaving empty bands at the
+  // sides. Height is capped by the hero's own height so they never get too tall;
+  // on very wide screens they turn squarer rather than overflowing top and bottom.
+  const planeW = width * 0.24;
   return {
     planeW,
-    planeH: planeW * (4 / 3),
-    offsetX: width * 0.24,
+    planeH: Math.min(planeW * (4 / 3), height * 0.62),
+    offsetX: width * 0.33,
     angle: 24,
   };
 }
@@ -64,7 +73,7 @@ export function Endless({
   icon,
   children,
   duration = 16,
-  imageSizes = "(max-width: 767px) 280px, 440px",
+  imageSizes = "(max-width: 767px) 280px, 40vw",
   className,
 }: EndlessProps) {
   const rootRef = useRef<HTMLDivElement>(null);

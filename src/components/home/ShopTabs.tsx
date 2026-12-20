@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { StoreProduct } from "@/lib/shopify/types";
 import { productEnquiry } from "@/lib/whatsapp";
 import CategoryBubble from "../CategoryBubble";
+import CategoryStrip from "../CategoryStrip";
 import EnquireButton from "../EnquireButton";
 import SmartImage from "../SmartImage";
 import Carousel from "./Carousel";
@@ -18,11 +19,7 @@ export default function ShopTabs({ tabs }: { tabs: ShopTab[] }) {
 
   return (
     <>
-      <div
-        role="tablist"
-        aria-label="Product categories"
-        className="-mx-5 mt-10 flex items-start gap-x-3 gap-y-6 overflow-x-auto px-5 pb-2 pt-1 [scrollbar-width:none] sm:mx-auto sm:max-w-5xl sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
-      >
+      <CategoryStrip className="mt-10">
         {tabs.map((t) => (
           <CategoryBubble
             key={t.slug}
@@ -33,7 +30,7 @@ export default function ShopTabs({ tabs }: { tabs: ShopTab[] }) {
             onClick={() => setActive(t.slug)}
           />
         ))}
-      </div>
+      </CategoryStrip>
 
       <Carousel
         key={current.slug}

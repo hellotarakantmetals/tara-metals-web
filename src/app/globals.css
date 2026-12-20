@@ -67,6 +67,35 @@
 }
 
 @layer components {
+  /* Full width with side padding only: no max-width, see tailwind.config.ts. */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding-left: 2rem; padding-right: 2rem; }
+  }
+  @media (min-width: 1536px) {
+    .container { padding-left: 3rem; padding-right: 3rem; }
+  }
+
+  /* Category bubble row (CategoryStrip): swipe on touch screens with no
+     scrollbar; a thin maroon scrollbar for mouse users so they can scroll it. */
+  .category-strip { scrollbar-width: none; }
+  .category-strip::-webkit-scrollbar { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .category-strip { scrollbar-width: thin; scrollbar-color: rgb(var(--accent) / 0.45) transparent; }
+    .category-strip::-webkit-scrollbar { display: block; height: 6px; }
+    .category-strip::-webkit-scrollbar-thumb { background: rgb(var(--accent) / 0.45); border-radius: 9999px; }
+    .category-strip::-webkit-scrollbar-track { background: transparent; }
+  }
+
   .text-gold-sheen {
     background-image: linear-gradient(135deg, #F1E3C2 0%, #C6A058 35%, #876530 70%, #D4B06C 100%);
     @apply bg-clip-text text-transparent;

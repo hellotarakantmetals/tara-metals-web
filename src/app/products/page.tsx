@@ -64,7 +64,7 @@ export default async function ProductsPage() {
       {faqs.length > 0 && (
         <section className="section bg-canvas-alt !pt-14" aria-labelledby="shop-faqs">
           <div className="container">
-            <h2 id="shop-faqs" className="mb-8 text-center text-3xl md:text-4xl">
+            <h2 id="shop-faqs" className="mb-4 text-2xl">
               Frequently Asked Questions
             </h2>
             <FaqList faqs={faqs.map((f) => ({ q: f.q, a: f.a }))} />

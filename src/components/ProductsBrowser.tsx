@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/catalog";
 import CategoryBubble from "./CategoryBubble";
+import CategoryStrip from "./CategoryStrip";
 import ProductCard from "./ProductCard";
 
 type SortKey = "featured" | "name-asc";
@@ -43,11 +44,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Product categories"
-        className="-mx-4 flex items-start gap-x-3 gap-y-6 overflow-x-auto px-4 pb-2 pt-1 [scrollbar-width:none] sm:mx-auto sm:max-w-5xl sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
-      >
+      <CategoryStrip>
         {tabs.map((t) => (
           <CategoryBubble
             key={t.slug}
@@ -59,7 +56,7 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
             onClick={() => select(t.slug)}
           />
         ))}
-      </div>
+      </CategoryStrip>
 
       <div className="mt-8 border-y border-fg/15 py-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
