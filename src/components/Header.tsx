@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mainNav, site } from "@/lib/site";
+import { mainNav } from "@/lib/site";
 import EnquireButton from "./EnquireButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
-import { CloseIcon, MenuIcon, PhoneIcon } from "./Icons";
+import { CloseIcon, MenuIcon } from "./Icons";
 
 export default function Header() {
   const pathname = usePathname();
@@ -104,10 +104,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="mt-8 grid gap-3">
-          <EnquireButton label="Get a Quote on WhatsApp" className="w-full" />
-          <a href={`tel:${site.phoneE164}`} className="btn-outline w-full">
-            <PhoneIcon className="h-4 w-4" /> Call {site.phoneDisplay}
-          </a>
+          <EnquireButton label="Get a Quote" className="w-full" />
         </div>
       </div>
     </>

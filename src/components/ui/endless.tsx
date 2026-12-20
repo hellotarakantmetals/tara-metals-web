@@ -173,7 +173,7 @@ export function Endless({
           <div
             key={`${item.src}-${index}`}
             data-endless-plane
-            className="absolute left-1/2 top-1/2 origin-center overflow-hidden bg-canvas will-change-transform"
+            className="absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-3xl bg-canvas will-change-transform"
             style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
           >
             <Image
