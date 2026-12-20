@@ -62,7 +62,7 @@ export const site = {
     indiamart: env("NEXT_PUBLIC_INDIAMART_URL", "https://m.indiamart.com/tara-metal"),
   },
 
-  gaId: env("NEXT_PUBLIC_GA_ID"),
+  gaId: process.env.NEXT_PUBLIC_GA_ID?.trim() ?? (process.env.VERCEL_ENV === "production" ? "G-4KT8EMV4TK" : ""),
   googleVerification: env("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"),
 } as const;
 
