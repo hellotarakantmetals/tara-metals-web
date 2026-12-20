@@ -57,6 +57,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <HideOnAdmin>
           <Footer />
           <WhatsAppFloat />
+          {process.env.VERCEL_ENV === "production" && (
+            <Script id="microsoft-clarity" strategy="afterInteractive">
+              {`(function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "zw7nau2w9d");`}
+            </Script>
+          )}
         </HideOnAdmin>
         <JsonLd data={[organizationSchema(categories), websiteSchema()]} />
 

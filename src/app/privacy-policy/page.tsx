@@ -22,7 +22,8 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li><strong>No accounts, no online payments and no database.</strong> The website does not store the details you type into the enquiry form.</li>
         <li>When you use an &quot;Enquire Now&quot; button or the contact form, your details are placed into a WhatsApp message on your own device. They reach us only if you choose to send that message.</li>
-        <li>If analytics is enabled, we use Google Analytics to understand anonymous usage (pages visited, device type, approximate location, clicks on enquiry buttons). It uses cookies and does not tell us who you are.</li>
+        <li>We use Google Analytics to understand which pages visitors view and which devices they use.</li>
+        <li>We use Microsoft Clarity to see how visitors click, scroll and navigate through heatmaps and session recordings. These tools may use cookies and share usage data with Google and Microsoft. See the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</li>
         <li>Our hosting provider may keep standard server logs (IP address, browser, time of request) for security and performance.</li>
       </ul>
 
@@ -39,7 +40,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>5. Sharing</h2>
       <p>
-        We do not sell or rent your personal information. We share only what is needed with transport and courier partners (to deliver your order),
+        We do not sell or rent your personal information. In addition to the analytics described above, we share what is needed with transport and courier partners (to deliver your order),
         banks and payment providers (to receive payment), our accountants, and authorities where required by law.
         WhatsApp messages are handled under WhatsApp&apos;s own privacy policy.
       </p>
