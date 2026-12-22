@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { api } from "./client";
-import { BoxIcon, ExternalIcon, HelpIcon, ImageIcon, LogoutIcon, StarIcon } from "./AdminIcons";
+import { BoxIcon, ExternalIcon, HelpIcon, ImageIcon, LogoutIcon, OrdersIcon, StarIcon } from "./AdminIcons";
 
 const tabs = [
   { href: "/admin", label: "Products", hint: "What you sell", Icon: BoxIcon, match: (p: string) => p === "/admin" || p.startsWith("/admin/products") },
+  { href: "/admin/orders", label: "Orders", hint: "Customer orders", Icon: OrdersIcon, match: (p: string) => p.startsWith("/admin/orders") },
   { href: "/admin/gallery", label: "Gallery", hint: "Photos page", Icon: ImageIcon, match: (p: string) => p.startsWith("/admin/gallery") },
   { href: "/admin/faqs", label: "FAQs", hint: "Customer questions", Icon: HelpIcon, match: (p: string) => p.startsWith("/admin/faqs") },
   { href: "/admin/reviews", label: "Reviews", hint: "What customers say", Icon: StarIcon, match: (p: string) => p.startsWith("/admin/reviews") },
@@ -86,7 +87,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {/* Phone: bottom tabs */}
       {!editingProduct && (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-fg/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Admin sections">
-          <ul className="mx-auto grid max-w-md grid-cols-4">
+          <ul className="mx-auto grid max-w-lg grid-cols-5">
             {tabs.map(({ href, label, Icon, match }) => {
               const active = match(pathname);
               return (
@@ -96,7 +97,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                     aria-current={active ? "page" : undefined}
                     className={`flex flex-col items-center gap-0.5 px-2 py-2.5 text-[12px] font-semibold ${active ? "text-burgundy" : "text-fg/55"}`}
                   >
-                    <span className={`flex h-8 w-14 items-center justify-center rounded-full transition ${active ? "bg-burgundy/12" : ""}`}>
+                    <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${active ? "bg-burgundy/12" : ""}`}>
                       <Icon className="h-6 w-6" />
                     </span>
                     {label}

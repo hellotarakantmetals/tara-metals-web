@@ -1,27 +1,16 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState } from "react";
 import type { StoreProduct } from "@/lib/shopify/types";
 import { productEnquiry } from "@/lib/whatsapp";
+import AddToCartButton from "./AddToCartButton";
 import EnquireButton from "./EnquireButton";
 
 /**
- * The bottom of a product card: a size dropdown (when the product comes in more than one size) and the
- * Get a Quote button, whose WhatsApp message names the size the buyer picked.
+ * The bottom of a product card: a size dropdown (when the product comes in more than one size), Add to cart,
+ * and Get a Quote. Both buttons use the size the buyer picked.
  */
-export default function CardQuote({
-  product,
-  center = false,
-  buttonClassName = "",
-  children,
-}: {
-  product: StoreProduct;
-  /** Home page cards are centred. */
-  center?: boolean;
-  buttonClassName?: string;
-  /** Shown next to the button, e.g. a Details link. */
-  children?: ReactNode;
-}) {
+export default function CardQuote({ product, center = false }: { product: StoreProduct; /** Home page cards are centred. */ center?: boolean }) {
   const id = useId();
   const sizes = product.variants.length > 1 ? product.variants : [];
   const [size, setSize] = useState(sizes.find((v) => v.availableForSale)?.title ?? sizes[0]?.title ?? "");
@@ -48,9 +37,14 @@ export default function CardQuote({
           </select>
         </div>
       )}
-      <div className={`mt-auto flex flex-wrap items-center gap-4 ${center ? "justify-center pt-4" : "pt-5"}`}>
-        <EnquireButton message={productEnquiry({ ...product, size: size || undefined })} context={product.name} className={buttonClassName} />
-        {children}
+      <div className={`mt-auto grid gap-2.5 ${center ? "pt-4" : "pt-5"}`}>
+        <AddToCartButton product={product} size={size} className="w-full !px-4 !py-2.5" />
+        <EnquireButton
+          message={productEnquiry({ ...product, size: size || undefined })}
+          context={product.name}
+          variant="outline"
+          className="w-full !px-4 !py-2.5"
+        />
       </div>
     </>
   );

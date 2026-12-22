@@ -88,6 +88,15 @@ export async function getRelatedProducts(product: StoreProduct, n = 4): Promise<
   return [...sameCategory, ...others].slice(0, n);
 }
 
+/** Products like the ones in an order: same categories first, then any others, never the ordered ones. */
+export async function getProductsLike(slugs: string[], n = 4): Promise<StoreProduct[]> {
+  const all = await getProducts();
+  const ordered = new Set(slugs);
+  const cats = new Set(all.filter((p) => ordered.has(p.slug)).map((p) => p.category));
+  const rest = all.filter((p) => !ordered.has(p.slug));
+  return [...rest.filter((p) => cats.has(p.category)), ...rest.filter((p) => !cats.has(p.category))].slice(0, n);
+}
+
 /** Synchronous exports backed by local JSON for static components or fallback lookups. */
 export const categories = fallbackCategories;
 export const products = fallbackProducts;

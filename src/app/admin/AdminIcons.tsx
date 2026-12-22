@@ -84,3 +84,9 @@ export const EyeIcon = ({ className }: P) => (
     <circle cx="12" cy="12" r="3" />
   </svg>
 );
+export const OrdersIcon = ({ className }: P) => (
+  <svg {...base} className={className}>
+    <rect x="5" y="4" width="14" height="17" rx="2" />
+    <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" />
+  </svg>
+);

@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@sanity/icons": "~3.8.0",
+    "firebase": "~13.5.1",
+    "firebase-admin": "~14.7.0",
     "gsap": "^3.15.1",
     "next": "14.2.15",
     "next-sanity": "~9.12.3",

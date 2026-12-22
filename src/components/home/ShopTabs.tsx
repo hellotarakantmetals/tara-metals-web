@@ -63,7 +63,7 @@ function ShopCard({ product }: { product: StoreProduct }) {
         <Link href={href} className="hover:text-fg">{product.name}</Link>
       </h3>
       <p className="mt-1 text-sm text-fg/65">{product.metal}</p>
-      <CardQuote product={product} center buttonClassName="w-full" />
+      <CardQuote product={product} center />
     </article>
   );
 }

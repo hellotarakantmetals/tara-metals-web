@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
-const privatePaths = ["/admin", "/studio", "/api/"];
+const privatePaths = ["/admin", "/studio", "/api/", "/cart", "/checkout", "/account", "/login"];
 
 /**
  * AI assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot) are welcomed by name, so they can read the site and

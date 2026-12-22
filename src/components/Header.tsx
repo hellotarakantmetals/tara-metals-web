@@ -3,16 +3,37 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useCart } from "@/lib/cart";
 import { mainNav } from "@/lib/site";
+import { CART_ADDED_EVENT } from "./AddToCartButton";
 import EnquireButton from "./EnquireButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
-import { CloseIcon, MenuIcon } from "./Icons";
+import { CartIcon, CheckIcon, CloseIcon, MenuIcon, UserIcon } from "./Icons";
+
+const iconBtn = "relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-fg/15 text-fg transition hover:border-fg/40 sm:h-11 sm:w-11";
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const items = useCart();
+  const [added, setAdded] = useState("");
+
+  // "Added to cart" note under the cart icon for a few seconds.
+  useEffect(() => {
+    let timer: number | undefined;
+    const onAdded = (e: Event) => {
+      setAdded((e as CustomEvent<{ name: string }>).detail?.name ?? "Product");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setAdded(""), 3500);
+    };
+    window.addEventListener(CART_ADDED_EVENT, onAdded);
+    return () => {
+      window.removeEventListener(CART_ADDED_EVENT, onAdded);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -64,8 +85,32 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="relative flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
+            <Link href="/account" className={`${iconBtn} max-sm:hidden`} aria-label="My account and orders">
+              <UserIcon className="h-5 w-5" />
+            </Link>
+            <Link href="/cart" className={iconBtn} aria-label={`Cart, ${items.length} ${items.length === 1 ? "item" : "items"}`}>
+              <CartIcon className="h-5 w-5" />
+              {items.length > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-cta px-1 text-[11px] font-bold text-cta-fg">
+                  {items.length > 99 ? "99+" : items.length}
+                </span>
+              )}
+            </Link>
+            {added && (
+              <div role="status" className="absolute right-0 top-full z-50 mt-3 w-72 rounded-xl border border-fg/15 bg-canvas p-4 text-sm shadow-lift">
+                <p className="flex items-start gap-2 text-fg">
+                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  <span>
+                    <b className="font-semibold">Added to cart:</b> {added}
+                  </span>
+                </p>
+                <Link href="/cart" className="btn-primary mt-3 w-full !py-2.5">
+                  View cart
+                </Link>
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -104,6 +149,9 @@ export default function Header() {
           </ul>
         </nav>
         <div className="mt-8 grid gap-3">
+          <Link href="/account" onClick={() => setOpen(false)} className="btn-outline w-full">
+            <UserIcon className="h-4 w-4" /> My account &amp; orders
+          </Link>
           <EnquireButton label="Get a Quote" className="w-full" />
         </div>
       </div>

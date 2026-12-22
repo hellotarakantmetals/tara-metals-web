@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { StoreProduct } from "@/lib/shopify/types";
+import AddToCartButton from "./AddToCartButton";
 import EnquireButton from "./EnquireButton";
 import { CheckIcon, MinusIcon, PhoneIcon, PlusIcon } from "./Icons";
 import SmartImage from "./SmartImage";
@@ -131,6 +132,13 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             </button>
           </div>
 
+          <AddToCartButton
+            product={product}
+            size={hasMultipleVariants ? selectedVariant?.title : undefined}
+            qty={quantity}
+            className="min-h-[48px] flex-1 sm:flex-initial"
+          />
+
           <EnquireButton
             message={productEnquiry({
               ...product,
@@ -139,6 +147,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
               quantity,
             })}
             context={product.name}
+            variant="outline"
             className="min-h-[48px] flex-1 sm:flex-initial"
           />
 

@@ -1,0 +1,21 @@
+import { NextRequest, NextResponse } from "next/server";
+import { deny, fail } from "@/lib/admin/api";
+import { updateOrder } from "@/lib/orders-db";
+import { ORDER_STATUSES, type OrderStatus } from "@/lib/orders";
+
+/** The shop moves an order along (Confirm, Packed, Dispatched, Delivered, Cancel) and adds courier details. */
+export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+  const denied = deny();
+  if (denied) return denied;
+  const body = ((await req.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+  const status = typeof body.status === "string" && (ORDER_STATUSES as readonly string[]).includes(body.status) ? (body.status as OrderStatus) : undefined;
+  const text = (k: string) => (typeof body[k] === "string" ? (body[k] as string) : undefined);
+  try {
+    const done = await updateOrder(params.id, { status, courier: text("courier"), trackingNo: text("trackingNo"), note: text("note") });
+    if (!done) return fail("That order no longer exists. Please reload the page.", 404);
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("[orders] update failed:", error);
+    return fail("Something went wrong while saving. Please try again.", 502);
+  }
+}
