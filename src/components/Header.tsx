@@ -85,7 +85,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="relative flex items-center gap-2 sm:gap-3">
+          <div className="relative flex items-center gap-1.5 sm:gap-3">
             <LanguageSwitcher />
             <Link href="/account" className={`${iconBtn} max-sm:hidden`} aria-label="My account and orders">
               <UserIcon className="h-5 w-5" />
@@ -114,7 +114,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-fg/15 text-fg lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-fg/15 text-fg sm:h-11 sm:w-11 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}

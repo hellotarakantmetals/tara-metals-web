@@ -6,6 +6,7 @@ import type { StoreProduct } from "@/lib/shopify/types";
 import AddToCartButton from "./AddToCartButton";
 import EnquireButton from "./EnquireButton";
 import { CheckIcon, MinusIcon, PhoneIcon, PlusIcon } from "./Icons";
+import ProductImageZoom from "./ProductImageZoom";
 import SmartImage from "./SmartImage";
 import { pieces } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -22,7 +23,18 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
 
   const galleryImages = product.images.length > 0 ? product.images : [{ url: product.photo ?? product.image, altText: product.name }];
-  const currentImg = galleryImages[activeImageIdx] ?? galleryImages[0];
+  // The zoom view can page through every photo; a size with its own photo shows that one first.
+  const zoomImages = galleryImages.map((g) => ({ url: g.url, alt: g.altText || product.name }));
+  const variantUrl = selectedVariant?.image?.url;
+  let zoomIndex = Math.min(activeImageIdx, zoomImages.length - 1);
+  if (variantUrl) {
+    const k = zoomImages.findIndex((z) => z.url === variantUrl);
+    if (k >= 0) zoomIndex = k;
+    else {
+      zoomImages.unshift({ url: variantUrl, alt: `${product.name} — ${product.metal}` });
+      zoomIndex = 0;
+    }
+  }
   const hasMultipleVariants =
     product.variants.length > 1 ||
     (product.variants[0]?.title && product.variants[0].title !== "Default Title");
@@ -30,15 +42,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
   return (
     <div className="container grid gap-12 lg:grid-cols-2">
       <div>
-        <div className="relative aspect-square overflow-hidden border border-accent/30 bg-canvas-alt">
-          <SmartImage
-            src={selectedVariant?.image?.url || currentImg?.url}
-            fallback={product.image}
-            alt={currentImg?.altText || `${product.name} — ${product.metal}`}
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
+        <ProductImageZoom images={zoomImages} index={zoomIndex} fallback={product.image} />
         {galleryImages.length > 1 && (
           <div className="mt-4 grid grid-cols-5 gap-3">
             {galleryImages.slice(0, 5).map((img, i) => (

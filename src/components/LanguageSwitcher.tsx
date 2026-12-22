@@ -113,7 +113,7 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Language: ${current.label}. Change language`}
-        className="inline-flex h-11 items-center gap-2 rounded-full border border-fg/20 bg-canvas px-3.5 text-sm font-semibold text-fg transition hover:border-accent/60 sm:px-4"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-fg/20 bg-canvas px-2.5 text-sm font-semibold text-fg transition hover:border-accent/60 sm:h-11 sm:gap-2 sm:px-4"
       >
         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <circle cx="12" cy="12" r="9" />
