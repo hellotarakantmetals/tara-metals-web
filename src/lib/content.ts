@@ -74,6 +74,9 @@ type RawProduct = {
   sku: string | null;
   metal: string | null;
   sizes: string | null;
+  unit: string | null;
+  moq: number | null;
+  color: string | null;
   finish: string | null;
   description: string | null;
   uses: string[] | null;
@@ -87,7 +90,7 @@ type RawProduct = {
 export async function getSanityProducts(): Promise<StoreProduct[] | null> {
   const rows = await query<RawProduct[]>(
     `*[_type == "product" && defined(name) && visible != false] | order(coalesce(order, 0) asc, _createdAt desc) {
-      _id, name, "slug": slug.current, sku, metal, sizes, finish, description, uses, featured, inStock, fallbackImage,
+      _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, color, finish, description, uses, featured, inStock, fallbackImage,
       "photos": photos[].asset->url,
       "category": category->{ name, "slug": slug.current }
     }`,
@@ -105,6 +108,9 @@ export async function getSanityProducts(): Promise<StoreProduct[] | null> {
           category: p.category?.slug || slugify(p.category?.name ?? "") || "products",
           metal,
           sizes: p.sizes || "On request",
+          unit: p.unit ?? undefined,
+          moq: p.moq ?? undefined,
+          color: p.color ?? undefined,
           finish: p.finish ?? "",
           description: p.description ?? "",
           uses: p.uses ?? [],

@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 type Spec = {
   key: string;
   label: string;
-  as: "line" | "area" | "bool" | "stars" | "photo" | "photos" | "list" | "category";
+  as: "line" | "area" | "bool" | "stars" | "count" | "photo" | "photos" | "list" | "category";
   required?: boolean;
   max?: number;
 };
@@ -26,6 +26,9 @@ export const kinds: Record<KindName, Kind> = {
       { key: "sku", label: "Product code", as: "line", max: 60 },
       { key: "metal", label: "Metal", as: "line", max: 80 },
       { key: "sizes", label: "Sizes", as: "line", max: 200 },
+      { key: "unit", label: "Unit", as: "line", max: 20 },
+      { key: "moq", label: "Minimum order", as: "count" },
+      { key: "color", label: "Color", as: "line", max: 80 },
       { key: "finish", label: "Finish", as: "line", max: 120 },
       { key: "description", label: "Description", as: "area", max: 4000 },
       { key: "uses", label: "Good for", as: "list" },
@@ -114,6 +117,13 @@ export function parseBody(kind: KindName, body: unknown, creating: boolean): Res
       case "stars": {
         const n = Number(value);
         if (!Number.isInteger(n) || n < 1 || n > 5) return { ok: false, error: "Stars must be from 1 to 5." };
+        fields[spec.key] = n;
+        break;
+      }
+      case "count": {
+        // Empty means "not set", stored as 0.
+        const n = value === "" || value === null ? 0 : Number(value);
+        if (!Number.isInteger(n) || n < 0 || n > 1_000_000) return { ok: false, error: `“${spec.label}” must be a whole number.` };
         fields[spec.key] = n;
         break;
       }

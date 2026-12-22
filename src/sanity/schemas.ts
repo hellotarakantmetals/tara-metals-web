@@ -34,7 +34,17 @@ const product = defineType({
     }),
     defineField({ name: "sku", fieldset: "details", title: "Product code", description: "For example TM-CW-01", type: "string" }),
     defineField({ name: "metal", fieldset: "details", title: "Metal", description: "For example Brass, Pure Copper, Kansa", type: "string" }),
-    defineField({ name: "sizes", fieldset: "details", title: "Sizes", description: "Separate with commas: 1 L, 2 L, 5 L", type: "string" }),
+    defineField({ name: "sizes", fieldset: "details", title: "Sizes", description: "Separate with commas: 7, 8, 9, 10 or S, M, L", type: "string" }),
+    defineField({
+      name: "unit",
+      fieldset: "details",
+      title: "Unit",
+      description: "What the sizes are measured in",
+      type: "string",
+      options: { list: ["inch", "cm", "kg", "litre"] },
+    }),
+    defineField({ name: "moq", fieldset: "details", title: "Minimum order (pieces)", type: "number", validation: (r) => r.integer().min(0) }),
+    defineField({ name: "color", fieldset: "details", title: "Color", description: "For example Gold, Silver, Antique", type: "string" }),
     defineField({ name: "finish", fieldset: "details", title: "Finish", description: "For example Hand-hammered", type: "string" }),
     defineField({ name: "description", title: "Description", type: "text", rows: 4 }),
     defineField({

@@ -39,9 +39,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
           { label: "Home page", href: "/" },
         ]}
         action={
-          <Link href="/admin/products/new" className={ui.btn}>
-            <PlusIcon className="h-5 w-5" /> Add product
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/products/new" className={ui.btn}>
+              <PlusIcon className="h-5 w-5" /> Add product
+            </Link>
+            <Link href="/admin/products/upload" className={ui.btn2}>
+              Upload Excel
+            </Link>
+          </div>
         }
       />
 

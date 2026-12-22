@@ -53,6 +53,9 @@ export type ProductDetail = {
   sku: string | null;
   metal: string | null;
   sizes: string | null;
+  unit: string | null;
+  moq: number | null;
+  color: string | null;
   finish: string | null;
   description: string | null;
   uses: string[] | null;
@@ -66,7 +69,7 @@ export type ProductDetail = {
 export const getProduct = (id: string) =>
   writeClient().fetch<ProductDetail | null>(
     `*[_id == $id && _type == "product"][0] {
-      _id, name, "slug": slug.current, sku, metal, sizes, finish, description, uses, visible, inStock, featured,
+      _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, color, finish, description, uses, visible, inStock, featured,
       "categoryId": category._ref,
       "photos": photos[defined(asset)] { _key, "assetId": asset._ref, "url": asset->url }
     }`,

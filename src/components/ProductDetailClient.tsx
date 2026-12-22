@@ -6,12 +6,15 @@ import type { StoreProduct } from "@/lib/shopify/types";
 import EnquireButton from "./EnquireButton";
 import { CheckIcon, MinusIcon, PhoneIcon, PlusIcon } from "./Icons";
 import SmartImage from "./SmartImage";
+import { pieces } from "@/lib/format";
 import { site } from "@/lib/site";
 import { productEnquiry } from "@/lib/whatsapp";
 
 export default function ProductDetailClient({ product }: { product: StoreProduct }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string>(product.variants[0]?.id ?? "");
-  const [quantity, setQuantity] = useState(1);
+  // Buyers can't order fewer than the minimum, so the quantity starts there.
+  const minQty = product.moq && product.moq > 0 ? product.moq : 1;
+  const [quantity, setQuantity] = useState(minQty);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   const selectedVariant =
@@ -103,7 +106,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           <div className="inline-flex h-12 items-center rounded-full border border-fg/15 bg-canvas-alt px-1">
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              onClick={() => setQuantity((q) => Math.max(minQty, q - 1))}
               aria-label="Decrease quantity"
               className="flex h-10 w-10 items-center justify-center text-fg/80 hover:text-accent"
             >
@@ -111,16 +114,16 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             </button>
             <input
               type="number"
-              min={1}
-              max={999}
+              min={minQty}
+              max={Math.max(999, minQty)}
               value={quantity}
-              onChange={(e) => setQuantity(Math.max(1, Math.min(999, Number(e.target.value) || 1)))}
+              onChange={(e) => setQuantity(Math.max(minQty, Math.min(Math.max(999, minQty), Number(e.target.value) || minQty)))}
               aria-label="Quantity"
               className="w-12 bg-transparent text-center text-sm font-semibold text-fg focus:outline-none"
             />
             <button
               type="button"
-              onClick={() => setQuantity((q) => Math.min(999, q + 1))}
+              onClick={() => setQuantity((q) => Math.min(Math.max(999, minQty), q + 1))}
               aria-label="Increase quantity"
               className="flex h-10 w-10 items-center justify-center text-fg/80 hover:text-accent"
             >
@@ -148,9 +151,13 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           {[
             ["Metal", product.metal],
             ["Sizes / capacity", product.sizes],
+            ["Color", product.color],
             ["Finish", product.finish],
+            ["Minimum order", product.moq ? pieces(product.moq) : ""],
             ["Dispatch", "Pan-India dispatch · GST invoice with every order"],
-          ].map(([k, v]) => (
+          ]
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
             <div key={k} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-4 px-5 py-3.5 text-sm">
               <dt className="text-fg/55">{k}</dt>
               <dd className="text-fg/90">{v}</dd>

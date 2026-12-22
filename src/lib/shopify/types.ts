@@ -47,6 +47,11 @@ export type StoreProduct = {
   categoryName?: string;
   metal: string;
   sizes: string;
+  /** Unit the sizes are measured in (inch, cm, kg, litre). Added to plain-number sizes, e.g. "7" becomes "7 inch". */
+  unit?: string;
+  /** Minimum order quantity, in pieces. Not set (or 0) when the shop hasn't given one. */
+  moq?: number;
+  color?: string;
   finish: string;
   description: string;
   uses: string[];

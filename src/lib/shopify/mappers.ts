@@ -64,6 +64,9 @@ export type FallbackProductJson = {
   category: string;
   metal: string;
   sizes: string;
+  unit?: string;
+  moq?: number;
+  color?: string;
   finish: string;
   description: string;
   uses: string[];
@@ -182,13 +185,25 @@ export function mapShopifyCart(raw: RawShopifyCart): Cart {
   };
 }
 
+const isPlainNumber = (s: string) => /^\d+(\.\d+)?$/.test(s);
+
+/** Adds the unit to a plain-number size ("7" + "inch" → "7 inch"). Sizes like S/M/L or "1 L" are left as they are. */
+const withUnit = (size: string, unit?: string) => (unit && isPlainNumber(size) ? `${size} ${unit}` : size);
+
+/** The sizes line shown to customers: "7, 8, 9, 10 inch" when every size is a plain number, else each size as typed. */
+function describeSizes(sizes: string, unit?: string): string {
+  const parts = sizes.split(",").map((s) => s.trim()).filter(Boolean);
+  if (!unit || parts.length === 0) return sizes;
+  return parts.every(isPlainNumber) ? `${parts.join(", ")} ${unit}` : parts.map((s) => withUnit(s, unit)).join(", ");
+}
+
 function parseFallbackSizes(sizes: string): string[] {
   if (sizes.includes(",")) {
     return sizes
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean)
-      .slice(0, 5);
+      .slice(0, 20);
   }
   const rangeMatch = sizes.match(/^(\d+)\s*([a-zA-Z"']+)\s+to\s+(\d+)\s*([a-zA-Z"']+)?$/i);
   if (rangeMatch) {
@@ -205,7 +220,8 @@ function parseFallbackSizes(sizes: string): string[] {
 
 export function mapFallbackProduct(raw: FallbackProductJson, index: number): StoreProduct {
   const base = CATEGORY_BASE_PRICE[raw.category] ?? 1200;
-  const variantNames = parseFallbackSizes(raw.sizes);
+  const unit = raw.unit?.trim() || undefined;
+  const variantNames = parseFallbackSizes(raw.sizes).map((s) => withUnit(s, unit));
   const stepIncrement = Math.round(base * 0.25);
   const basePrice = base + (index % 5) * 150;
 
@@ -240,7 +256,10 @@ export function mapFallbackProduct(raw: FallbackProductJson, index: number): Sto
     name: raw.name,
     category: raw.category,
     metal: raw.metal,
-    sizes: raw.sizes,
+    sizes: describeSizes(raw.sizes, unit),
+    unit,
+    moq: raw.moq && raw.moq > 0 ? raw.moq : undefined,
+    color: raw.color?.trim() || undefined,
     finish: raw.finish,
     description: raw.description,
     uses: raw.uses,

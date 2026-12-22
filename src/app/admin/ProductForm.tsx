@@ -15,6 +15,10 @@ export type ProductFormValues = {
   metal: string;
   sku: string;
   sizes: string;
+  unit: string;
+  /** Typed as text so the box can be empty; saved as a whole number of pieces. */
+  moq: string;
+  color: string;
   finish: string;
   description: string;
   uses: string;
@@ -30,6 +34,9 @@ export const emptyProduct: ProductFormValues = {
   metal: "",
   sku: "",
   sizes: "",
+  unit: "",
+  moq: "",
+  color: "",
   finish: "",
   description: "",
   uses: "",
@@ -39,6 +46,9 @@ export const emptyProduct: ProductFormValues = {
 };
 
 const NEW_CATEGORY = "__new__";
+
+/** The units the shop measures sizes in. */
+const UNITS = ["inch", "cm", "kg", "litre"];
 
 /** Shows the product the way a customer will see it, and where on the website it will appear. */
 function ProductPreview({ v, categoryName, viewHref }: { v: ProductFormValues; categoryName?: string; viewHref?: string }) {
@@ -144,6 +154,7 @@ export default function ProductForm({
     setError("");
     if (!v.name.trim()) return setError("Please type the product name.");
     if (!v.categoryId || choosingNewCategory) return setError("Please choose a category.");
+    if (v.moq.trim() && !/^\d+$/.test(v.moq.trim())) return setError("Minimum order must be a whole number of pieces, for example 2.");
 
     setSaving(true);
     const body = { ...v, photos: v.photos.map((p) => ({ assetId: p.assetId })) };
@@ -230,7 +241,7 @@ export default function ProductForm({
         </div>
       </section>
 
-      <details className={ui.card} open={Boolean(v.sku || v.sizes || v.finish || v.description || v.uses)}>
+      <details className={ui.card} open={Boolean(v.sku || v.sizes || v.unit || v.moq || v.color || v.finish || v.description || v.uses)}>
         <summary className="cursor-pointer text-lg font-semibold text-fg">More details (optional)</summary>
         <div className="mt-4 space-y-5">
           <div>
@@ -239,12 +250,51 @@ export default function ProductForm({
             </label>
             <textarea id="description" value={v.description} onChange={(e) => set("description", e.target.value)} rows={4} className={ui.input} maxLength={4000} />
           </div>
-          <div>
-            <label htmlFor="sizes" className={ui.label}>
-              Sizes
-            </label>
-            <input id="sizes" value={v.sizes} onChange={(e) => set("sizes", e.target.value)} className={ui.input} maxLength={200} />
-            <p className={ui.hint}>Separate with commas: 1 L, 2 L, 5 L</p>
+          <div className="grid gap-5 sm:grid-cols-[1fr_10rem]">
+            <div>
+              <label htmlFor="sizes" className={ui.label}>
+                Sizes
+              </label>
+              <input id="sizes" value={v.sizes} onChange={(e) => set("sizes", e.target.value)} className={ui.input} placeholder="7, 8, 9, 10" maxLength={200} />
+              <p className={ui.hint}>Separate with commas: 7, 8, 9, 10 or S, M, L</p>
+            </div>
+            <div>
+              <label htmlFor="unit" className={ui.label}>
+                Unit
+              </label>
+              <select id="unit" value={v.unit} onChange={(e) => set("unit", e.target.value)} className={ui.input}>
+                <option value="">No unit</option>
+                {[...UNITS, ...(v.unit && !UNITS.includes(v.unit) ? [v.unit] : [])].map((u) => (
+                  <option key={u} value={u}>
+                    {u}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="moq" className={ui.label}>
+                Minimum order (pieces)
+              </label>
+              <input
+                id="moq"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                value={v.moq}
+                onChange={(e) => set("moq", e.target.value)}
+                className={ui.input}
+                placeholder="For example 2"
+              />
+            </div>
+            <div>
+              <label htmlFor="color" className={ui.label}>
+                Color
+              </label>
+              <input id="color" value={v.color} onChange={(e) => set("color", e.target.value)} className={ui.input} placeholder="For example Gold, Antique" maxLength={80} />
+            </div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>

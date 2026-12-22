@@ -17,3 +17,6 @@ export function formatPrice(money: Money | { amount: string | number; currencyCo
     maximumFractionDigits: 2,
   }).format(numeric);
 }
+
+/** "1 piece" / "2 pieces", for the minimum order quantity. */
+export const pieces = (n: number) => `${n} ${n === 1 ? "piece" : "pieces"}`;

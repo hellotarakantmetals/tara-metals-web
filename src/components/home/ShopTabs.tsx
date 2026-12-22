@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { StoreProduct } from "@/lib/shopify/types";
-import { productEnquiry } from "@/lib/whatsapp";
 import CategoryBubble from "../CategoryBubble";
 import CategoryStrip from "../CategoryStrip";
-import EnquireButton from "../EnquireButton";
+import CardQuote from "../CardQuote";
 import SmartImage from "../SmartImage";
 import Carousel from "./Carousel";
 
@@ -64,9 +63,7 @@ function ShopCard({ product }: { product: StoreProduct }) {
         <Link href={href} className="hover:text-fg">{product.name}</Link>
       </h3>
       <p className="mt-1 text-sm text-fg/65">{product.metal}</p>
-      <div className="mt-auto pt-4">
-        <EnquireButton message={productEnquiry(product)} context={product.name} className="w-full" />
-      </div>
+      <CardQuote product={product} center buttonClassName="w-full" />
     </article>
   );
 }

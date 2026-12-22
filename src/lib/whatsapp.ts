@@ -1,3 +1,4 @@
+import { pieces } from "./format";
 import { site } from "./site";
 
 /** Generic enquiry used by header / floating button / hero. */
@@ -14,6 +15,9 @@ type EnquiryProduct = {
   metal?: string;
   sizes?: string;
   sku?: string;
+  color?: string;
+  /** Minimum order quantity in pieces, if the shop has set one. */
+  moq?: number;
   /** The size the buyer picked, if any. */
   size?: string;
   quantity?: number;
@@ -25,12 +29,14 @@ export function productEnquiry(p: EnquiryProduct): string {
     `• Product: ${p.name}${p.sku ? ` (${p.sku})` : ""}`,
     p.metal ? `• Metal: ${p.metal}` : null,
     p.size ? `• Size: ${p.size}` : p.sizes ? `• Sizes: ${p.sizes}` : null,
+    p.color ? `• Color: ${p.color}` : null,
+    p.moq ? `• Minimum order: ${pieces(p.moq)}` : null,
     `• Quantity required: ${p.quantity ?? "____"}`,
   ].filter(Boolean);
   return [
     `Hello TARA METAL, I'd like a quote for:`,
     ...details,
     ``,
-    `Please share the wholesale price, MOQ and availability.`,
+    p.moq ? `Please share the wholesale price and availability.` : `Please share the wholesale price, MOQ and availability.`,
   ].join("\n");
 }
