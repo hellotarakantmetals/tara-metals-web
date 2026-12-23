@@ -55,7 +55,16 @@ const steps = [
 export default async function HomePage() {
   // Only categories that have products are shown, each with a photo of one of its products.
   const [allCategories, allProducts, faqs, reviews] = await Promise.all([getShopCategories(), getProducts(), getFaqs(), getReviews()]);
-  const homeFaqs = faqs.slice(0, 5);
+  // The home page shows buyers questions about metals and utensils; any that were removed are filled from the rest.
+  const homeQuestions = [
+    "Which is better for daily use: brass, copper or kansa?",
+    "What is the difference between brass and bronze?",
+    "Which items are good for someone buying their first brass or copper utensil?",
+    "How can I check that an item is made of the metal stated?",
+    "Can brass or bronze utensils contain lead?",
+  ];
+  const picked = homeQuestions.map((q) => faqs.find((f) => f.q === q)).filter((f): f is (typeof faqs)[number] => Boolean(f));
+  const homeFaqs = [...picked, ...faqs.filter((f) => !picked.includes(f))].slice(0, 5);
   const productsBySlug = new Map(allProducts.map((p) => [p.slug, p]));
   // Products with real photography lead each tab; the rest still use drawings.
   const withPhotosFirst = (list: typeof allProducts) => [...list].sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
