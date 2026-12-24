@@ -72,7 +72,6 @@ export const mainNav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/products", label: "Our Products" },
-  { href: "/bulk-orders", label: "Bulk Orders" },
   { href: "/gallery", label: "Gallery" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact" },

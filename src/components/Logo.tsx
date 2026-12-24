@@ -10,7 +10,7 @@ export default function Logo() {
         width={858}
         height={370}
         unoptimized
-        className="h-11 w-auto min-[360px]:h-14"
+        className="h-10 w-auto min-[360px]:h-11 min-[390px]:h-14"
       />
     </Link>
   );

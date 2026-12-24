@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { mainNav } from "@/lib/site";
 import { CART_ADDED_EVENT } from "./AddToCartButton";
 import EnquireButton from "./EnquireButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
-import { CartIcon, CheckIcon, CloseIcon, MenuIcon, UserIcon } from "./Icons";
+import { CartIcon, CheckIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 
-const iconBtn = "relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-fg/15 text-fg transition hover:border-fg/40 sm:h-11 sm:w-11";
+const iconBtn = "relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-fg/15 text-fg transition hover:border-fg/40 min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11";
 
 export default function Header() {
   const pathname = usePathname();
@@ -19,6 +19,22 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const items = useCart();
   const [added, setAdded] = useState("");
+  const router = useRouter();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [term, setTerm] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const submitSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const q = term.trim();
+    if (!q) return searchRef.current?.focus();
+    setSearchOpen(false);
+    router.push(`/products?q=${encodeURIComponent(q)}`);
+  };
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus();
+  }, [searchOpen]);
 
   // "Added to cart" note under the cart icon for a few seconds.
   useEffect(() => {
@@ -35,7 +51,10 @@ export default function Header() {
     };
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -62,7 +81,7 @@ export default function Header() {
           scrolled ? "border-accent/20 bg-canvas/90 backdrop-blur-md" : "border-transparent bg-canvas"
         }`}
       >
-        <div className="container flex h-20 items-center justify-between gap-4">
+        <div className="container flex h-20 items-center justify-between gap-2 min-[360px]:gap-4">
           <Logo />
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -85,8 +104,21 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="relative flex items-center gap-1.5 sm:gap-3">
+          <div className="relative flex items-center gap-1 sm:gap-3">
             <LanguageSwitcher />
+            <button
+              type="button"
+              onClick={() => {
+                setSearchOpen((v) => !v);
+                setOpen(false);
+              }}
+              className={iconBtn}
+              aria-expanded={searchOpen}
+              aria-controls="site-search"
+              aria-label={searchOpen ? "Close search" : "Search products"}
+            >
+              {searchOpen ? <CloseIcon className="h-5 w-5" /> : <SearchIcon className="h-5 w-5" />}
+            </button>
             <Link href="/account" className={`${iconBtn} max-sm:hidden`} aria-label="My account and orders">
               <UserIcon className="h-5 w-5" />
             </Link>
@@ -113,8 +145,11 @@ export default function Header() {
             )}
             <button
               type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-fg/15 text-fg sm:h-11 sm:w-11 lg:hidden"
+              onClick={() => {
+                setOpen((v) => !v);
+                setSearchOpen(false);
+              }}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-fg/15 text-fg min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -124,6 +159,31 @@ export default function Header() {
           </div>
         </div>
 
+        {searchOpen && (
+          <div id="site-search" className="border-t border-fg/10 bg-canvas">
+            <form role="search" onSubmit={submitSearch} className="container flex items-center gap-2 py-3">
+              <label htmlFor="site-search-input" className="sr-only">
+                Search products
+              </label>
+              <div className="relative flex-1">
+                <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-fg/45" />
+                <input
+                  id="site-search-input"
+                  ref={searchRef}
+                  type="search"
+                  value={term}
+                  onChange={(e) => setTerm(e.target.value)}
+                  onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
+                  placeholder="Search products"
+                  className="h-12 w-full rounded-full border border-fg/20 bg-white pl-11 pr-4 text-base text-fg outline-none transition placeholder:text-fg/45 focus:border-accent"
+                />
+              </div>
+              <button type="submit" className="btn-primary h-12 shrink-0 !px-5 !py-0">
+                Search
+              </button>
+            </form>
+          </div>
+        )}
       </header>
 
       {/* Mobile menu. Must stay outside <header>: the header's backdrop-blur (on when scrolled) becomes the

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Category, Product } from "@/lib/catalog";
 import CategoryBubble from "./CategoryBubble";
 import CategoryStrip from "./CategoryStrip";
@@ -15,7 +15,14 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
   const pathname = usePathname();
   const initial = params.get("category") ?? "all";
   const [active, setActive] = useState(categories.some((c) => c.slug === initial) ? initial : "all");
-  const [query, setQuery] = useState("");
+  const urlQuery = params.get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  // A new search from the header while already on this page: show its results across all categories.
+  useEffect(() => {
+    if (!urlQuery) return;
+    setQuery(urlQuery);
+    setActive("all");
+  }, [urlQuery]);
   const [sort, setSort] = useState<SortKey>("featured");
   const allPhoto = (products.find((p) => p.photo?.startsWith("/images/real")) ?? products.find((p) => p.photo))?.photo;
 
@@ -26,12 +33,11 @@ export default function ProductsBrowser({ products, categories }: { products: Pr
   };
 
   const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const filtered = products.filter(
-      (p) =>
-        (active === "all" || p.category === active) &&
-        (!q || `${p.name} ${p.metal} ${p.description} ${p.sku}`.toLowerCase().includes(q))
-    );
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const filtered = products.filter((p) => {
+      const text = `${p.name} ${p.metal} ${p.description} ${p.sku}`.toLowerCase();
+      return (active === "all" || p.category === active) && words.every((w) => text.includes(w));
+    });
 
     if (sort === "name-asc") {
       return [...filtered].sort((a, b) => a.name.localeCompare(b.name));

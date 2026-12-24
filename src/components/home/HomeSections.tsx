@@ -288,16 +288,14 @@ export function LegacyStats() {
           ))}
 
           <div className="order-3 col-span-2 md:order-2 md:col-span-1">
-            <div className="mx-auto aspect-[3/4] w-52 border border-accent/50 p-2 sm:w-60 md:w-64">
-              <div className="relative h-full overflow-hidden">
-                <SmartImage
-                  src="/images/real/antique-copper-vase.jpg"
-                  fallback="/images/real/antique-copper-vase.jpg"
-                  alt="Antique-finish copper vase with a hand-engraved floral band"
-                  sizes="(max-width: 768px) 240px, 256px"
-                  className="object-cover"
-                />
-              </div>
+            <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-full sm:w-64 md:w-72">
+              <SmartImage
+                src="/images/real/metals-dish.png"
+                fallback="/images/real/antique-copper-vase.jpg"
+                alt="Plate in three metals: copper top half, brass and bronze quarters below"
+                sizes="(max-width: 768px) 256px, 288px"
+                className="scale-[1.31] object-cover"
+              />
             </div>
           </div>
         </div>

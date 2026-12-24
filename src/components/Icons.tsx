@@ -103,3 +103,9 @@ export const UserIcon = ({ className }: P) => (
     <path d="M4 21a8 8 0 0 1 16 0" />
   </svg>
 );
+export const SearchIcon = ({ className }: P) => (
+  <svg {...base(className)}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+);
