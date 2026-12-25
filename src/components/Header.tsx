@@ -6,7 +6,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { mainNav } from "@/lib/site";
 import { CART_ADDED_EVENT } from "./AddToCartButton";
-import EnquireButton from "./EnquireButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
 import { CartIcon, CheckIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
@@ -212,7 +211,6 @@ export default function Header() {
           <Link href="/account" onClick={() => setOpen(false)} className="btn-outline w-full">
             <UserIcon className="h-4 w-4" /> My account &amp; orders
           </Link>
-          <EnquireButton label="Get a Quote" className="w-full" />
         </div>
       </div>
     </>

@@ -18,7 +18,7 @@ export const kinds: Record<KindName, Kind> = {
   products: {
     type: "product",
     prefix: "product",
-    deletable: false, // shop owners hide a product instead; nothing is lost by mistake
+    deletable: true, // the admin asks for confirmation before deleting
     specs: [
       { key: "name", label: "Product name", as: "line", required: true, max: 160 },
       { key: "photos", label: "Photos", as: "photos" },
@@ -71,7 +71,7 @@ export const kinds: Record<KindName, Kind> = {
   categories: {
     type: "category",
     prefix: "category",
-    deletable: false,
+    deletable: true, // only when no product uses it (checked in the delete route)
     specs: [{ key: "name", label: "Category name", as: "line", required: true, max: 80 }],
   },
 };

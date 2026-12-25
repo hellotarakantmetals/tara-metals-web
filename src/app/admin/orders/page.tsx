@@ -3,14 +3,27 @@ import { requireAdmin } from "@/lib/admin/data";
 import { firebaseAdminConfigured } from "@/lib/firebase/admin";
 import { ORDER_STATUSES, STATUS_INFO, formatDate, type Order, type OrderStatus } from "@/lib/orders";
 import { listOrders } from "@/lib/orders-db";
+import { DownloadIcon } from "../AdminIcons";
 import PageHeader from "../PageHeader";
 import { ui } from "../ui";
+import DeleteOrder from "./DeleteOrder";
 
 export const dynamic = "force-dynamic";
 
 export default async function OrdersPage({ searchParams }: { searchParams: { status?: string } }) {
   requireAdmin();
-  const header = <PageHeader title="Orders" description="Orders placed on the website. Confirm them after talking to the buyer on WhatsApp, then update each step." />;
+  const exportButton = (
+    <a href="/api/admin/orders/export" download className={ui.btn2}>
+      <DownloadIcon className="h-4 w-4" /> Export to CSV
+    </a>
+  );
+  const header = (
+    <PageHeader
+      title="Orders"
+      description="Orders placed on the website. Confirm them after talking to the buyer on WhatsApp, then update each step."
+      action={firebaseAdminConfigured() ? exportButton : undefined}
+    />
+  );
 
   if (!firebaseAdminConfigured()) {
     return (
@@ -61,8 +74,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: { sta
       ) : (
         <ul className="overflow-hidden rounded-2xl border border-fg/10 bg-white">
           {shown.map((o) => (
-            <li key={o.id} className="border-b border-fg/10 last:border-b-0">
-              <Link href={`/admin/orders/${o.id}`} className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-burgundy/[0.03]">
+            <li key={o.id} className="flex items-center gap-2 border-b border-fg/10 pr-3 last:border-b-0 hover:bg-burgundy/[0.03]">
+              <Link href={`/admin/orders/${o.id}`} className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-3 p-4">
                 <div className="min-w-0">
                   <p className="text-base font-semibold text-fg">
                     {o.number} · {o.customer.businessName || o.customer.name}
@@ -73,6 +86,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: { sta
                 </div>
                 <span className={`rounded-full px-3 py-1 text-sm font-semibold ${STATUS_INFO[o.status].badge}`}>{STATUS_INFO[o.status].label}</span>
               </Link>
+              <DeleteOrder id={o.id} number={o.number} />
             </li>
           ))}
         </ul>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import { getCategories } from "@/lib/catalog";
-import EnquireButton from "@/components/EnquireButton";
 import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/Icons";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -50,7 +49,6 @@ export default async function ContactPage() {
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <EnquireButton label="Get a Quote on WhatsApp" />
               <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">Get Directions</a>
             </div>
           </div>

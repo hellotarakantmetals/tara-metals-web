@@ -4,13 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import type { StoreProduct } from "@/lib/shopify/types";
 import AddToCartButton from "./AddToCartButton";
-import EnquireButton from "./EnquireButton";
-import { CheckIcon, MinusIcon, PhoneIcon, PlusIcon } from "./Icons";
+import { CheckIcon, MinusIcon, PlusIcon } from "./Icons";
 import ProductImageZoom from "./ProductImageZoom";
 import SmartImage from "./SmartImage";
 import { pieces } from "@/lib/format";
-import { site } from "@/lib/site";
-import { productEnquiry } from "@/lib/whatsapp";
 
 export default function ProductDetailClient({ product }: { product: StoreProduct }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string>(product.variants[0]?.id ?? "");
@@ -142,22 +139,6 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             qty={quantity}
             className="min-h-[48px] flex-1 sm:flex-initial"
           />
-
-          <EnquireButton
-            message={productEnquiry({
-              ...product,
-              sku: selectedVariant?.sku || product.sku,
-              size: hasMultipleVariants ? selectedVariant?.title : undefined,
-              quantity,
-            })}
-            context={product.name}
-            variant="outline"
-            className="min-h-[48px] flex-1 sm:flex-initial"
-          />
-
-          <a href={`tel:${site.phoneE164}`} className="btn-outline min-h-[48px]">
-            <PhoneIcon className="h-4 w-4" /> Call Us
-          </a>
         </div>
 
         <dl className="mt-8 divide-y divide-fg/15 rounded-2xl border border-fg/15 bg-surface/60">

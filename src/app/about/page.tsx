@@ -110,6 +110,15 @@ export default function AboutPage() {
               </div>
             ))}
           </dl>
+          <div className="relative mx-auto mt-12 aspect-square w-56 overflow-hidden rounded-full sm:w-64 md:w-72">
+            <SmartImage
+              src="/images/real/metals-dish.png"
+              fallback="/images/real/antique-copper-vase.jpg"
+              alt="Plate in three metals: copper top half, brass and bronze quarters below"
+              sizes="(max-width: 768px) 256px, 288px"
+              className="scale-[1.31] object-cover"
+            />
+          </div>
         </div>
       </section>
 

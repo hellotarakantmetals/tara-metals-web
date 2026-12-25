@@ -3,7 +3,7 @@ import { isImported, listProducts, PAGE_SIZE, productPath, requireAdmin } from "
 import { CheckIcon, ExternalIcon, PencilIcon, PlusIcon, SearchIcon } from "./AdminIcons";
 import ImportPanel from "./ImportPanel";
 import PageHeader from "./PageHeader";
-import ToggleVisible from "./RowActions";
+import ToggleVisible, { DeleteProduct, DuplicateProduct } from "./RowActions";
 import { thumb } from "./client";
 import { ui } from "./ui";
 
@@ -119,6 +119,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
                     <PencilIcon className="h-4 w-4" /> Edit
                   </Link>
                   <ToggleVisible id={p._id} visible={!hidden} />
+                  <DuplicateProduct id={p._id} />
+                  <DeleteProduct id={p._id} name={p.name} />
                 </div>
               </li>
             );

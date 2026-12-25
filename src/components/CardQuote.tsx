@@ -2,13 +2,11 @@
 
 import { useId, useState } from "react";
 import type { StoreProduct } from "@/lib/shopify/types";
-import { productEnquiry } from "@/lib/whatsapp";
 import AddToCartButton from "./AddToCartButton";
-import EnquireButton from "./EnquireButton";
 
 /**
  * The bottom of a product card: a size dropdown (when the product comes in more than one size), Add to cart,
- * and Get a Quote. Both buttons use the size the buyer picked.
+ * and Add to cart, which uses the size the buyer picked.
  */
 export default function CardQuote({ product, center = false }: { product: StoreProduct; /** Home page cards are centred. */ center?: boolean }) {
   const id = useId();
@@ -39,12 +37,6 @@ export default function CardQuote({ product, center = false }: { product: StoreP
       )}
       <div className={`mt-auto grid gap-2.5 ${center ? "pt-4" : "pt-5"}`}>
         <AddToCartButton product={product} size={size} className="w-full !px-4 !py-2.5" />
-        <EnquireButton
-          message={productEnquiry({ ...product, size: size || undefined })}
-          context={product.name}
-          variant="outline"
-          className="w-full !px-4 !py-2.5"
-        />
       </div>
     </>
   );

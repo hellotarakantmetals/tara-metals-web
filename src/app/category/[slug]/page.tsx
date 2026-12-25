@@ -5,12 +5,11 @@ import PageHero from "@/components/PageHero";
 import ProductCard from "@/components/ProductCard";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
-import { ArrowRightIcon, WhatsAppIcon } from "@/components/Icons";
+import { ArrowRightIcon } from "@/components/Icons";
 import { categorySeo } from "@/data/category-seo";
 import { getProducts, getShopCategories } from "@/lib/catalog";
 import { faqSchema, itemListSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { whatsappLink } from "@/lib/whatsapp";
 
 type Props = { params: { slug: string } };
 
@@ -66,14 +65,6 @@ export default async function CategoryPage({ params }: Props) {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <a
-              href={whatsappLink(`Hello ${site.name}, I would like a wholesale quote for ${category.name}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary shrink-0"
-            >
-              <WhatsAppIcon className="h-4 w-4" /> Get a Quote
-            </a>
           </div>
 
           <h2 className="mt-12 text-2xl md:text-3xl">

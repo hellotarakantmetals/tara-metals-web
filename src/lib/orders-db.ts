@@ -133,6 +133,15 @@ export async function getOrder(id: string): Promise<Order | null> {
   return snap.exists ? toOrder(snap) : null;
 }
 
+/** Removes an order for good. Returns false if it was already gone. */
+export async function deleteOrder(id: string): Promise<boolean> {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return false;
+  const ref = db().collection("orders").doc(id);
+  if (!(await ref.get()).exists) return false;
+  await ref.delete();
+  return true;
+}
+
 /** Moves an order to a new step and/or saves the courier details. Each step change is added to its history. */
 export async function updateOrder(id: string, change: { status?: OrderStatus; courier?: string; trackingNo?: string; note?: string }) {
   const ref = db().collection("orders").doc(id);
