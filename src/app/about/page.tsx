@@ -115,7 +115,7 @@ export default async function AboutPage() {
           </dl>
           <div className="relative mx-auto mt-12 aspect-square w-56 overflow-hidden rounded-full sm:w-64 md:w-72">
             <SmartImage
-              src={photos.dish ?? PLACEHOLDER}
+              src={photos.dish ?? "/images/site/metals-dish.png"}
               fallback={PLACEHOLDER}
               alt="Plate in three metals: copper top half, brass and bronze quarters below"
               sizes="(max-width: 768px) 256px, 288px"

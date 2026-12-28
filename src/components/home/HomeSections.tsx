@@ -291,7 +291,7 @@ export function LegacyStats({ photos, texts }: { photos: Record<string, string>;
           <div className="order-3 col-span-2 md:order-2 md:col-span-1">
             <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-full sm:w-64 md:w-72">
               <SmartImage
-                src={photos.dish ?? PLACEHOLDER}
+                src={photos.dish ?? "/images/site/metals-dish.png"}
                 fallback={PLACEHOLDER}
                 alt="Plate in three metals: copper top half, brass and bronze quarters below"
                 sizes="(max-width: 768px) 256px, 288px"
