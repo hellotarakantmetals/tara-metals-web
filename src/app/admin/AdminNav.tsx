@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { api } from "./client";
-import { BoxIcon, ExternalIcon, FolderIcon, HelpIcon, ImageIcon, LogoutIcon, OrdersIcon, StarIcon } from "./AdminIcons";
+import { BoxIcon, ExternalIcon, FolderIcon, BannerIcon, HelpIcon, ImageIcon, LogoutIcon, OrdersIcon, StarIcon } from "./AdminIcons";
 
 const tabs = [
   { href: "/admin", label: "Products", hint: "What you sell", Icon: BoxIcon, match: (p: string) => p === "/admin" || p.startsWith("/admin/products") },
   { href: "/admin/categories", label: "Categories", hint: "Product groups", Icon: FolderIcon, match: (p: string) => p.startsWith("/admin/categories") },
+  { href: "/admin/hero", label: "Home banner", hint: "Top photos on home page", Icon: BannerIcon, match: (p: string) => p.startsWith("/admin/hero") },
+  { href: "/admin/photos", label: "Photos & headings", hint: "Photos and titles around the site", Icon: ImageIcon, match: (p: string) => p.startsWith("/admin/photos") },
   { href: "/admin/orders", label: "Orders", hint: "Customer orders", Icon: OrdersIcon, match: (p: string) => p.startsWith("/admin/orders") },
   { href: "/admin/gallery", label: "Gallery", hint: "Photos page", Icon: ImageIcon, match: (p: string) => p.startsWith("/admin/gallery") },
   { href: "/admin/faqs", label: "FAQs", hint: "Customer questions", Icon: HelpIcon, match: (p: string) => p.startsWith("/admin/faqs") },
@@ -88,15 +90,15 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       {/* Phone: bottom tabs */}
       {!editingProduct && (
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-fg/10 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Admin sections">
-          <ul className="mx-auto grid max-w-lg grid-cols-6">
+          <ul className="mx-auto flex max-w-2xl overflow-x-auto">
             {tabs.map(({ href, label, Icon, match }) => {
               const active = match(pathname);
               return (
-                <li key={href}>
+                <li key={href} className="min-w-[4.6rem] flex-1">
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex flex-col items-center gap-0.5 px-0.5 py-2.5 text-[11px] font-semibold sm:text-[12px] ${active ? "text-burgundy" : "text-fg/55"}`}
+                    className={`flex flex-col items-center gap-0.5 whitespace-nowrap px-0.5 py-2.5 text-[11px] font-semibold sm:text-[12px] ${active ? "text-burgundy" : "text-fg/55"}`}
                   >
                     <span className={`flex h-8 w-11 items-center justify-center rounded-full transition ${active ? "bg-burgundy/12" : ""}`}>
                       <Icon className="h-6 w-6" />

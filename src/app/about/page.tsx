@@ -6,6 +6,8 @@ import SmartImage from "@/components/SmartImage";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { getSitePhotos } from "@/lib/content";
+import { PLACEHOLDER } from "@/lib/site-photo-slots";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us — Brass & Copper Wholesaler, Pune",
@@ -49,7 +51,8 @@ const buyers = [
   "Wedding and event planners",
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const photos = await getSitePhotos();
   return (
     <>
       <PageHero
@@ -83,13 +86,13 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 gap-4">
             <div className="relative col-span-2 aspect-[16/10] overflow-hidden border border-accent/30">
               {/* The photo has the logo in its top-right corner; anchoring the crop left keeps it out of frame. */}
-              <SmartImage src="/images/real/brass-cow-calf-idols.jpg" fallback="/images/real/brass-cow-calf-idols.jpg" alt="Brass cow and calf idols in three sizes, lit by diyas" sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-left" />
+              <SmartImage src={photos["about-1"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Brass cow and calf idols in three sizes, lit by diyas" sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-left" />
             </div>
             <div className="relative aspect-square overflow-hidden border border-accent/30">
-              <SmartImage src="/images/real/antique-copper-vase.jpg" fallback="/images/real/antique-copper-vase.jpg" alt="Antique-finish copper vase with a hand-engraved floral band" sizes="25vw" />
+              <SmartImage src={photos["about-2"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Antique-finish copper vase with a hand-engraved floral band" sizes="25vw" />
             </div>
             <div className="relative aspect-square overflow-hidden border border-accent/30">
-              <SmartImage src="/images/real/copper-glasses-pair.jpg" fallback="/images/real/copper-glasses-pair.jpg" alt="Hammered copper drinking glasses with brass bases" sizes="25vw" />
+              <SmartImage src={photos["about-3"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Hammered copper drinking glasses with brass bases" sizes="25vw" />
             </div>
           </div>
         </div>
@@ -112,8 +115,8 @@ export default function AboutPage() {
           </dl>
           <div className="relative mx-auto mt-12 aspect-square w-56 overflow-hidden rounded-full sm:w-64 md:w-72">
             <SmartImage
-              src="/images/real/metals-dish.png"
-              fallback="/images/real/antique-copper-vase.jpg"
+              src={photos.dish ?? PLACEHOLDER}
+              fallback={PLACEHOLDER}
               alt="Plate in three metals: copper top half, brass and bronze quarters below"
               sizes="(max-width: 768px) 256px, 288px"
               className="scale-[1.31] object-cover"

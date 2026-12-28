@@ -16,6 +16,15 @@ const nextConfig = {
       { protocol: "https", hostname: "images.pexels.com" },
     ],
   },
+  // Placeholder for every built-in photo until the client sends real ones.
+  // Logos (/images/brand) and client-uploaded photos (Sanity CDN) are untouched.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/images/:dir(products|real|gallery)/:path*", destination: "/placeholder.svg" },
+      ],
+    };
+  },
   async headers() {
     return [
       {

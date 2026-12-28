@@ -8,7 +8,7 @@
   },
   {
     "src": "/images/products/diya.svg",
-    "photo": "https://images.pexels.com/photos/6213685/pexels-photo-6213685.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "photo": "/placeholder.svg",
     "alt": "Brass diyas with flowers",
     "caption": "Brass diyas for Diwali",
     "tag": "Pooja"
@@ -18,7 +18,7 @@
     "alt": "Brass Ganesha idol",
     "caption": "Brass Ganesha idols",
     "tag": "Idols",
-    "photo": "https://images.pexels.com/photos/2430288/pexels-photo-2430288.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    "photo": "/placeholder.svg"
   },
   {
     "src": "/images/products/thali.svg",
@@ -33,7 +33,7 @@
     "alt": "Brass samai oil lamp",
     "caption": "Brass samai",
     "tag": "Pooja",
-    "photo": "https://images.pexels.com/photos/34899896/pexels-photo-34899896.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    "photo": "/placeholder.svg"
   },
   {
     "src": "/images/products/copper-handi.svg",
@@ -47,7 +47,7 @@
     "alt": "Handcrafted copper jugs",
     "caption": "Handcrafted copper jugs & drinkware",
     "tag": "Kitchenware",
-    "photo": "https://images.pexels.com/photos/37061312/pexels-photo-37061312.jpeg?auto=compress&cs=tinysrgb&w=1200"
+    "photo": "/placeholder.svg"
   },
   {
     "src": "/images/products/idol-pair.svg",
@@ -73,28 +73,28 @@
   },
   {
     "src": "/images/products/idol-hanuman.svg",
-    "photo": "https://images.pexels.com/photos/33799080/pexels-photo-33799080.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "photo": "/placeholder.svg",
     "alt": "Brass Hanuman statue",
     "caption": "Brass Hanuman statue",
     "tag": "Idols"
   },
   {
     "src": "/images/products/idol-vitthal.svg",
-    "photo": "https://images.pexels.com/photos/12556091/pexels-photo-12556091.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "photo": "/placeholder.svg",
     "alt": "Brass idol of Lord Vishnu",
     "caption": "Brass Vishnu / Balaji idols",
     "tag": "Idols"
   },
   {
     "src": "/images/gallery/bulk-stock.svg",
-    "photo": "https://images.pexels.com/photos/10397050/pexels-photo-10397050.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "photo": "/placeholder.svg",
     "alt": "Copper pans hanging on a wall",
     "caption": "Copper cookware",
     "tag": "Cookware"
   },
   {
     "src": "/images/gallery/packing.svg",
-    "photo": "https://images.pexels.com/photos/16041153/pexels-photo-16041153.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "photo": "/placeholder.svg",
     "alt": "Metal artisan at work",
     "caption": "The craft behind every piece",
     "tag": "Craft"

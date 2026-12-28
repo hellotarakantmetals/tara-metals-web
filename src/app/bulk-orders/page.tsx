@@ -4,8 +4,9 @@ import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import SmartImage from "@/components/SmartImage";
 import { ArrowRightIcon, BoxIcon, CheckIcon, GiftIcon, SparkIcon, StoreIcon } from "@/components/Icons";
-import { stock } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
+import { getSitePhotos } from "@/lib/content";
+import { PLACEHOLDER } from "@/lib/site-photo-slots";
 
 export const metadata: Metadata = pageMetadata({
   title: "Bulk Orders & Corporate Gifting",
@@ -33,7 +34,8 @@ const ideas = [
   "Engraved brass thali with company logo",
 ];
 
-export default function BulkOrdersPage() {
+export default async function BulkOrdersPage() {
+  const photos = await getSitePhotos();
   return (
     <>
       <PageHero
@@ -62,7 +64,7 @@ export default function BulkOrdersPage() {
       <section className="section bg-canvas-alt">
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden border border-accent/30">
-            <SmartImage src={stock.diyas.src} fallback="/images/gallery/gift-hamper.svg" alt="Brass diyas for festive gifting" sizes="(max-width: 1024px) 100vw, 50vw" />
+            <SmartImage src={photos["bulk-orders"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Brass diyas for festive gifting" sizes="(max-width: 1024px) 100vw, 50vw" />
           </div>
           <div>
             <h2 className="text-3xl md:text-4xl">Gifts people actually keep and use</h2>

@@ -4,6 +4,7 @@ import journal from "@/data/journal.json";
 import type { Review } from "@/lib/content";
 import { PlusIcon, ShieldIcon, TagIcon, TruckIcon, WhatsAppIcon } from "../Icons";
 import SmartImage from "../SmartImage";
+import { PLACEHOLDER } from "@/lib/site-photo-slots";
 import Carousel from "./Carousel";
 
 export function SectionTitle({ title, subtitle, onBurgundy = false }: { title: string; subtitle?: string; onBurgundy?: boolean }) {
@@ -121,11 +122,11 @@ export function TrustBadges() {
   );
 }
 
-export function CategoryTiles({ categories }: { categories: StoreCollection[] }) {
+export function CategoryTiles({ categories, texts }: { categories: StoreCollection[]; texts: Record<string, string> }) {
   return (
     <section className="py-16 md:py-20">
       <div className="container">
-        <SectionTitle title="Everything TARA METAL Offers" />
+        <SectionTitle title={texts["categories-heading"]} />
         <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
           {categories.map((c) => {
             return (
@@ -158,17 +159,17 @@ const spotlight = [
   { title: "Antique Copper Vase", src: "/images/real/antique-copper-vase.jpg", href: "/category/copper-bottles" },
 ];
 
-export function Spotlight() {
+export function Spotlight({ photos, texts }: { photos: Record<string, string>; texts: Record<string, string> }) {
   return (
     <section className="pb-16 md:pb-20">
       <div className="container">
-        <SectionTitle title="Products in Spotlight" />
+        <SectionTitle title={texts["spotlight-heading"]} />
         <div className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:px-0 [&::-webkit-scrollbar]:hidden">
-          {spotlight.map((s) => (
+          {spotlight.map((s, i) => (
             <Link key={s.title} href={s.href} className="group relative block aspect-[9/16] w-[46%] shrink-0 snap-start overflow-hidden bg-surface sm:w-[30%] lg:w-auto">
-              <SmartImage src={s.src} fallback="/images/gallery/showroom.svg" alt={s.title} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover transition duration-700 group-hover:scale-105" />
+              <SmartImage src={photos[`spotlight-${i + 1}`] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt={s.title} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span aria-hidden className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/70 to-transparent" />
-              <span className="absolute inset-x-3 top-6 text-center font-display text-lg leading-tight text-white">{s.title}</span>
+              <span className="absolute inset-x-3 top-6 text-center font-display text-lg leading-tight text-white">{texts[`spotlight-${i + 1}`]}</span>
             </Link>
           ))}
         </div>
@@ -177,23 +178,23 @@ export function Spotlight() {
   );
 }
 
-export function Journal() {
+export function Journal({ photos, texts }: { photos: Record<string, string>; texts: Record<string, string> }) {
   return (
     <section className="border-t border-fg/[0.14] py-16 md:py-20">
       <div className="container">
-        <SectionTitle title="From Our Journal" />
+        <SectionTitle title={texts["journal-heading"]} />
         {/* Swipe row on phones so each photo isn't a full-screen square; 3-column grid from md up. */}
         <div className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-          {journal.map((post) => {
+          {journal.map((post, i) => {
             const body = (
               <>
                 <div className="relative aspect-square overflow-hidden bg-surface">
-                  <SmartImage src={post.image} fallback="/images/gallery/showroom.svg" alt="" sizes="(max-width: 640px) 75vw, (max-width: 768px) 45vw, 33vw" className={`object-cover ${"position" in post ? post.position : ""}`} />
+                  <SmartImage src={photos[`journal-${i + 1}`] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="" sizes="(max-width: 640px) 75vw, (max-width: 768px) 45vw, 33vw" className={`object-cover ${"position" in post ? post.position : ""}`} />
                   {!post.href && (
                     <span className="absolute left-4 top-4 rounded-full bg-canvas/80 px-3 py-1 text-xs text-fg/90 backdrop-blur">Coming soon</span>
                   )}
                 </div>
-                <h3 className="mt-5 font-sans text-base font-normal leading-snug text-fg/90">{post.title}</h3>
+                <h3 className="mt-5 font-sans text-base font-normal leading-snug text-fg/90">{texts[`journal-${i + 1}`]}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fg/65">{post.excerpt}</p>
               </>
             );
@@ -222,12 +223,12 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-export function Reviews({ reviews, products }: { reviews: Review[]; products: Map<string, StoreProduct> }) {
+export function Reviews({ reviews, products, texts }: { reviews: Review[]; products: Map<string, StoreProduct>; texts: Record<string, string> }) {
   if (!reviews.length) return null;
   return (
     <section className="border-t border-fg/[0.14] py-16 md:py-20">
       <div className="container">
-        <SectionTitle title="Customers Are Saying" />
+        <SectionTitle title={texts["reviews-heading"]} />
         <Carousel
           label="Customer reviews"
           className="mt-12"
@@ -263,14 +264,14 @@ const legacyStats = [
 ];
 
 /** "Makers of premium kitchen essentials": two big numbers either side of an arch-shaped photo (stacked on phones). */
-export function LegacyStats() {
+export function LegacyStats({ photos, texts }: { photos: Record<string, string>; texts: Record<string, string> }) {
   return (
     <section className="py-16 md:py-24" aria-labelledby="legacy-heading">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Copper, brass &amp; bronze by professional artisans</p>
           <h2 id="legacy-heading" className="mt-4 text-[2rem] leading-tight md:text-[2.6rem]">
-            Makers of premium kitchen essentials
+            {texts["legacy-heading"]}
           </h2>
           <p className="mt-4 text-lg text-fg/70">A legacy of craftsmanship since 2000.</p>
         </div>
@@ -290,8 +291,8 @@ export function LegacyStats() {
           <div className="order-3 col-span-2 md:order-2 md:col-span-1">
             <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-full sm:w-64 md:w-72">
               <SmartImage
-                src="/images/real/metals-dish.png"
-                fallback="/images/real/antique-copper-vase.jpg"
+                src={photos.dish ?? PLACEHOLDER}
+                fallback={PLACEHOLDER}
                 alt="Plate in three metals: copper top half, brass and bronze quarters below"
                 sizes="(max-width: 768px) 256px, 288px"
                 className="scale-[1.31] object-cover"

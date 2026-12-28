@@ -94,6 +94,13 @@ export const listGallery = () =>
     }`,
   );
 
+export const listHero = () =>
+  writeClient().fetch<{ _id: string; alt?: string; order?: number; src?: string; photo: { assetId: string; url: string } | null }[]>(
+    `*[_type == "heroPhoto" && ${published}] | order(coalesce(order, 0) asc, _createdAt asc) {
+      _id, alt, order, src, ${photoProjection("photo")}
+    }`,
+  );
+
 export const listFaqs = () =>
   writeClient().fetch<Entry[]>(
     `*[_type == "faq" && ${published}] | order(coalesce(order, 0) asc, _createdAt desc) { _id, question, answer, group }`,

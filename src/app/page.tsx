@@ -6,10 +6,11 @@ import ShopTabs from "@/components/home/ShopTabs";
 import { BrandStatement, CategoryTiles, Journal, LegacyStats, MostLovedSets, Reviews, SectionTitle, Spotlight, TrustBadges } from "@/components/home/HomeSections";
 import { ArrowRightIcon, CheckIcon, PinIcon } from "@/components/Icons";
 import { getProducts, getShopCategories } from "@/lib/catalog";
+import { PLACEHOLDER } from "@/lib/site-photo-slots";
 import { corridorPhotos, metalsGuidePhoto } from "@/lib/real-photos";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
-import { getFaqs, getReviews } from "@/lib/content";
+import { getFaqs, getHeroPhotos, getReviews, getSitePhotos, getSiteTexts } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -54,7 +55,20 @@ const steps = [
 
 export default async function HomePage() {
   // Only categories that have products are shown, each with a photo of one of its products.
-  const [allCategories, allProducts, faqs, reviews] = await Promise.all([getShopCategories(), getProducts(), getFaqs(), getReviews()]);
+  const [allCategories, allProducts, faqs, reviews, uploadedHero, sitePhotos, t] = await Promise.all([
+    getShopCategories(),
+    getProducts(),
+    getFaqs(),
+    getReviews(),
+    getHeroPhotos(),
+    getSitePhotos(),
+    getSiteTexts(),
+  ]);
+  // Photos the owner uploaded at /admin/hero replace the built-in ones. The banner needs a few
+  // photos to look full, so a short list is repeated.
+  const heroItems = uploadedHero?.length
+    ? Array.from({ length: Math.max(uploadedHero.length, 8) }, (_, i) => uploadedHero[i % uploadedHero.length])
+    : corridorPhotos;
   // The home page shows buyers questions about metals and utensils; any that were removed are filled from the rest.
   const homeQuestions = [
     "Which is better for daily use: brass, copper or kansa?",
@@ -90,11 +104,11 @@ export default async function HomePage() {
     <>
       {/* ───────── HERO ───────── */}
       <section className="theme-dark relative h-[70vh] min-h-[500px] max-h-[760px] w-full overflow-hidden border-b border-fg/[0.14] bg-canvas">
-        <Endless items={corridorPhotos}>
+        <Endless items={heroItems}>
           <h1 className="max-w-[22rem] text-[1.9rem] leading-[1.15] tracking-tight sm:max-w-md sm:text-[2.1rem] lg:max-w-lg lg:text-[2.6rem]">
             {/* A thin dark outline plus shadow keeps the heading readable over any photo. */}
             <span className="font-semibold text-accent [-webkit-text-stroke:0.75px_rgba(0,0,0,0.55)] [paint-order:stroke_fill] [text-shadow:0_2px_4px_rgba(0,0,0,0.8),0_0_14px_rgba(0,0,0,0.6)]">
-              Brass, Copper &amp; Kansa
+              {t["hero-heading"]}
             </span>
           </h1>
           <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-4">
@@ -108,7 +122,7 @@ export default async function HomePage() {
       {/* ───────── SHOP BY CATEGORY (tabs) ───────── */}
       <section className="py-16 md:py-20">
         <div className="container">
-          <SectionTitle title="What are you shopping for today?" subtitle="Find the right piece for your kitchen, table and mandir" />
+          <SectionTitle title={t["shop-heading"]} subtitle={t["shop-subheading"]} />
           <ShopTabs tabs={shopTabs} />
         </div>
       </section>
@@ -116,21 +130,21 @@ export default async function HomePage() {
       <MostLovedSets products={productsBySlug} />
       <BrandStatement />
       <TrustBadges />
-      <CategoryTiles categories={allCategories} />
-      <Spotlight />
-      <Journal />
-      <LegacyStats />
-      <Reviews reviews={reviews} products={productsBySlug} />
+      <CategoryTiles categories={allCategories} texts={t} />
+      <Spotlight photos={sitePhotos} texts={t} />
+      <Journal photos={sitePhotos} texts={t} />
+      <LegacyStats photos={sitePhotos} texts={t} />
+      <Reviews reviews={reviews} products={productsBySlug} texts={t} />
 
       {/* ───────── METALS GUIDE — editorial burgundy panel ───────── */}
       <section className="panel-burgundy relative overflow-hidden" aria-labelledby="metals-heading">
         <div className="container grid items-center gap-14 py-20 md:py-28 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden">
             {/* The photo has a caption printed near the top; anchoring the crop low keeps it out of frame. */}
-            <SmartImage src={metalsGuidePhoto.src} fallback={metalsGuidePhoto.src} alt={metalsGuidePhoto.alt} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_75%]" />
+            <SmartImage src={sitePhotos["metals-guide"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt={metalsGuidePhoto.alt} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[50%_75%]" />
           </div>
           <div>
-            <h2 id="metals-heading" className="text-[2.1rem] leading-tight md:text-[2.6rem]">Cook in brass. Eat in kansa. Drink from copper.</h2>
+            <h2 id="metals-heading" className="text-[2.1rem] leading-tight md:text-[2.6rem]">{t["metals-heading"]}</h2>
             <p className="mt-5 text-fg/80">The traditional Indian kitchen wisdom — choose the right metal for cooking, dining, and rituals.</p>
             <dl className="mt-9 space-y-6">
               {[
@@ -152,7 +166,7 @@ export default async function HomePage() {
       <section className="section border-t border-fg/[0.14]" aria-labelledby="buyers-heading">
         <div className="container grid gap-16 lg:grid-cols-2">
           <div>
-            <h2 id="buyers-heading" className="text-[2.1rem] leading-tight md:text-[2.6rem]">Crafted for homes, temples &amp; businesses</h2>
+            <h2 id="buyers-heading" className="text-[2.1rem] leading-tight md:text-[2.6rem]">{t["buyers-heading"]}</h2>
             <ul className="mt-9 grid gap-3 sm:grid-cols-2">
               {buyers.map((b) => (
                 <li key={b} className="flex items-center gap-3 rounded-xl border border-fg/[0.14] bg-surface/50 px-4 py-3 text-sm text-fg/80">
@@ -163,7 +177,7 @@ export default async function HomePage() {
             <Link href="/bulk-orders" className="btn-outline mt-9">Bulk &amp; gifting orders <ArrowRightIcon className="h-4 w-4" /></Link>
           </div>
           <div>
-            <h2 className="text-[2.1rem] leading-tight md:text-[2.6rem]">From our store to your doorstep</h2>
+            <h2 className="text-[2.1rem] leading-tight md:text-[2.6rem]">{t["steps-heading"]}</h2>
             <ol className="mt-9 space-y-7">
               {steps.map((s) => (
                 <li key={s.n} className="flex gap-6 border-t border-fg/[0.14] pt-6 first:border-t-0 first:pt-0">
@@ -183,7 +197,7 @@ export default async function HomePage() {
       <section className="section border-t border-fg/[0.14] bg-canvas-alt" aria-labelledby="faq-heading">
         <div className="container grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 id="faq-heading" className="text-[2.1rem] leading-tight md:text-[2.6rem]">Common questions</h2>
+            <h2 id="faq-heading" className="text-[2.1rem] leading-tight md:text-[2.6rem]">{t["faq-heading"]}</h2>
             <div className="mt-10 divide-y divide-fg/[0.14] border-y border-fg/[0.14]">
               {homeFaqs.map((f) => (
                 <details key={f.q} className="group py-6">

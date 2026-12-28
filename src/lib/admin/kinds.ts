@@ -10,7 +10,7 @@ type Spec = {
   max?: number;
 };
 
-export type KindName = "products" | "gallery" | "faqs" | "reviews" | "categories";
+export type KindName = "products" | "gallery" | "faqs" | "reviews" | "categories" | "hero";
 
 type Kind = { type: string; prefix: string; deletable: boolean; specs: Spec[] };
 
@@ -66,6 +66,17 @@ export const kinds: Record<KindName, Kind> = {
       { key: "name", label: "Customer name", as: "line", required: true, max: 120 },
       { key: "text", label: "What they said", as: "area", required: true, max: 1500 },
       { key: "rating", label: "Stars", as: "stars" },
+    ],
+  },
+  hero: {
+    type: "heroPhoto",
+    prefix: "hero",
+    deletable: true,
+    specs: [
+      { key: "photo", label: "Photo", as: "photo" },
+      { key: "src", label: "Built-in photo", as: "line", max: 500 }, // the website's own photos, before the owner replaces them
+      { key: "alt", label: "What the photo shows", as: "line", max: 160 },
+      { key: "order", label: "Position", as: "count" },
     ],
   },
   categories: {

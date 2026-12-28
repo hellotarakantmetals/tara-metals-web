@@ -2,7 +2,7 @@
 export type PhotoRef = { assetId: string; url: string };
 
 export async function api<T = Record<string, unknown>>(
-  method: "POST" | "PUT" | "DELETE",
+  method: "POST" | "PUT" | "PATCH" | "DELETE",
   url: string,
   body?: unknown,
 ): Promise<{ ok: true; data: T } | { ok: false; error: string }> {

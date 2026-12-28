@@ -7,7 +7,8 @@
  * shop photos before launch — real photos convert far better for B2B buyers.
  */
 
-export const pexels = (id: number, w = 1400) =>
+export const pexels = (_id: number, _w = 1400) => "/placeholder.svg";
+export const pexelsOriginal = (id: number, w = 1400) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const stock = {

@@ -73,6 +73,12 @@ export const FolderIcon = ({ className }: P) => (
     <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
   </svg>
 );
+export const BannerIcon = ({ className }: P) => (
+  <svg {...base} className={className}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M7 15l3-3 2 2 3-4 2 5" />
+  </svg>
+);
 export const TrashIcon = ({ className }: P) => (
   <svg {...base} className={className}>
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
