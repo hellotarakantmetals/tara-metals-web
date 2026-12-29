@@ -29,7 +29,7 @@
     --cta-fg: 128 0 0;
     color: rgb(var(--fg) / 0.8);
   }
-  /* Light island: a cream card sitting inside a dark zone (e.g. the Most-Loved Sets cards on the burgundy band). */
+  /* Light island: a cream card sitting inside a dark zone. */
   .theme-light {
     color-scheme: light;
     --canvas: 254 245 233;

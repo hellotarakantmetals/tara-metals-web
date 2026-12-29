@@ -2,86 +2,18 @@ import Link from "next/link";
 import type { StoreCollection, StoreProduct } from "@/lib/shopify/types";
 import journal from "@/data/journal.json";
 import type { Review } from "@/lib/content";
-import { PlusIcon, ShieldIcon, TagIcon, TruckIcon, WhatsAppIcon } from "../Icons";
+import { ShieldIcon, TagIcon, TruckIcon, WhatsAppIcon } from "../Icons";
 import SmartImage from "../SmartImage";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
 import Carousel from "./Carousel";
 
-export function SectionTitle({ title, subtitle, onBurgundy = false }: { title: string; subtitle?: string; onBurgundy?: boolean }) {
+export function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="text-center">
       <h2 className="text-[1.9rem] leading-tight md:text-[2.4rem]">{title}</h2>
       <span aria-hidden className="mx-auto mt-4 block h-px w-12 bg-accent" />
-      {subtitle && <p className={`mx-auto mt-4 max-w-xl italic ${onBurgundy ? "text-fg/80" : "text-fg/65"}`}>{subtitle}</p>}
+      {subtitle && <p className="mx-auto mt-4 max-w-xl italic text-fg/65">{subtitle}</p>}
     </div>
-  );
-}
-
-const sets = [
-  { tag: "Drinkware", name: "Copper Water Set", items: ["copper-water-bottle", "copper-glass-tumbler"], text: "A copper bottle for the day and a tumbler to pour into." },
-  { tag: "Serving", name: "Copper Jug & Glass", items: ["copper-jug", "copper-glass-tumbler"], text: "A hammered jug with matching tumblers for the table." },
-  { tag: "Dining", name: "Kansa Dinner Set", items: ["kansa-thali-set", "kansa-katori-bowl"], text: "A kansa thali with extra katoris for a full meal." },
-  { tag: "Pooja", name: "Daily Pooja Set", items: ["brass-pooja-thali-set", "brass-diya"], text: "A pooja thali and a brass diya for the daily aarti." },
-  { tag: "Festive", name: "Festive Lamp Set", items: ["brass-samai-oil-lamp", "brass-pooja-bell"], text: "A samai and a bell for festivals and special occasions." },
-  { tag: "Cooking", name: "Brass Cooking Set", items: ["brass-kadhai-with-kalai", "brass-serving-ladle-set"], text: "A tin-lined brass kadhai with a set of serving ladles." },
-];
-
-export function MostLovedSets({ products }: { products: Map<string, StoreProduct> }) {
-  const resolved = sets
-    .map((s) => ({ ...s, products: s.items.map((slug) => products.get(slug)).filter((p): p is StoreProduct => !!p) }))
-    .filter((s) => s.products.length === 2);
-  if (!resolved.length) return null;
-
-  return (
-    <section className="panel-burgundy py-16 md:py-20">
-      <div className="container">
-        <SectionTitle onBurgundy title="Most-Loved Sets" subtitle="Pieces that work best together, for the kitchen, the table and the mandir." />
-        <Carousel
-          label="Product sets"
-          className="mt-12"
-          itemClassName="w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-        >
-          {resolved.map((s) => (
-            <article key={s.name} className="theme-light flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-accent/25 bg-canvas-alt">
-              <div className="relative p-5 pb-6">
-                <span className="inline-block rounded-full border border-accent/30 bg-surface px-3 py-1 text-xs text-accent">{s.tag}</span>
-                <div className="mt-4 flex items-center gap-3">
-                  {s.products.map((p, i) => (
-                    <div key={p.slug} className="contents">
-                      {i > 0 && (
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-surface text-accent">
-                          <PlusIcon className="h-3.5 w-3.5" />
-                        </span>
-                      )}
-                      <Link href={`/products/${p.slug}`} className="relative block aspect-square flex-1 overflow-hidden bg-canvas" aria-label={p.name}>
-                        <SmartImage src={p.photo} fallback={p.image} alt={p.name} sizes="(max-width: 640px) 40vw, 15vw" className="object-cover" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col border-t border-fg/10 bg-canvas p-5">
-                <h3 className="text-xl">{s.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-fg/70">{s.text}</p>
-                <p className="mt-auto pt-4 text-sm text-fg/80">
-                  {s.products.map((p, i) => (
-                    <span key={p.slug}>
-                      {i > 0 && " + "}
-                      <Link href={`/products/${p.slug}`} className="underline underline-offset-4 hover:text-accent">{p.name}</Link>
-                    </span>
-                  ))}
-                </p>
-              </div>
-            </article>
-          ))}
-        </Carousel>
-        <div className="mt-10 text-center">
-          <Link href="/products" className="btn-primary">
-            View all products
-          </Link>
-        </div>
-      </div>
-    </section>
   );
 }
 

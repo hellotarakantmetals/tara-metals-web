@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import SmartImage from "@/components/SmartImage";
 import { Endless } from "@/components/ui/endless";
 import ShopTabs from "@/components/home/ShopTabs";
-import { BrandStatement, CategoryTiles, Journal, LegacyStats, MostLovedSets, Reviews, SectionTitle, Spotlight, TrustBadges } from "@/components/home/HomeSections";
+import { BrandStatement, CategoryTiles, Journal, LegacyStats, Reviews, SectionTitle, Spotlight, TrustBadges } from "@/components/home/HomeSections";
 import { ArrowRightIcon, CheckIcon, PinIcon } from "@/components/Icons";
 import { getProducts, getShopCategories } from "@/lib/catalog";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
@@ -127,7 +127,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <MostLovedSets products={productsBySlug} />
       <BrandStatement />
       <TrustBadges />
       <CategoryTiles categories={allCategories} texts={t} />
