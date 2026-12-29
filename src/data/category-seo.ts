@@ -12,6 +12,8 @@
  * A category added later in the admin without an entry here gets a sensible generated text (see categorySeo()).
  */
 
+import { categoryNames, type LocalNames } from "./search-terms";
+
 export type CategorySeo = {
   title: string;
   description: string;
@@ -19,6 +21,10 @@ export type CategorySeo = {
   intro: string[];
   keywords: string[];
   faqs: { q: string; a: string }[];
+  /** What one product here is, for categories whose product names don't say it ("PARAM JYOTI" is a Brass Diya). */
+  itemName?: string;
+  /** Marathi and Hindi names, shown on the page. Filled in from search-terms.ts. */
+  names?: LocalNames;
 };
 
 const base: Record<string, CategorySeo> = {
@@ -28,10 +34,13 @@ const base: Record<string, CategorySeo> = {
     h1: "Brass Samai (Oil Lamps)",
     intro: [
       "A samai is the traditional standing oil lamp of Maharashtra, lit for daily pooja, festivals like Diwali and Gudi Padwa, weddings and temple aarti. Ours are made of solid brass (pital), so they hold their shine and last for generations.",
-      "TARA METAL supplies brass samai in wholesale quantities to pooja shops, temples, gift companies and retailers from our store in Guruwar Peth, Pune. Send us the sizes and quantities you need on WhatsApp and we reply with a quote.",
+      "TARA METAL supplies brass samai in wholesale quantities to pooja shops, temples, gift companies and retailers from our store in Guruwar Peth, Pune. The range includes Kashi, Kerala, Mor (peacock), Murga, Kalash and hammered designs. Send us the sizes and quantities you need on WhatsApp and we reply with a quote.",
     ],
-    keywords: ["brass samai", "pital samai", "brass samai Pune", "brass samai wholesale", "brass oil lamp for pooja", "samai diva", "brass deep stand"],
+    itemName: "Brass Samai",
+    keywords: ["brass samai", "pital samai", "brass samai price", "pital samai price", "brass samai Pune", "brass samai wholesale", "Kerala samai brass", "Kashi samai", "brass oil lamp for pooja", "samai diva", "brass deep stand"],
     faqs: [
+      { q: "What is the price of a brass samai?", a: "The price depends on the size, weight and design of the samai and on the day's brass rate. Send TARA METAL the design and quantity on WhatsApp and we reply with the current wholesale price." },
+      { q: "Which brass samai designs do you have?", a: "TARA METAL stocks Kashi, Kerala (South Indian), Mor (peacock), Murga, Kalash, lotus and hammered samai designs, from small to large. Each product page lists its sizes." },
       { q: "What is a brass samai used for?", a: "A brass samai is a standing oil lamp lit during daily pooja, festivals, weddings and temple aarti. It is filled with oil or ghee and cotton wicks." },
       { q: "Do you sell brass samai in bulk?", a: "Yes. TARA METAL is a wholesaler in Guruwar Peth, Pune, and supplies brass samai in bulk to shops, temples and gifting companies. Message us on WhatsApp for a quote." },
     ],
@@ -42,10 +51,13 @@ const base: Record<string, CategorySeo> = {
     h1: "Brass Diya",
     intro: [
       "Brass diyas are small oil lamps used for aarti, the mandir at home and festivals like Diwali. Unlike clay diyas they can be cleaned and reused every year, which is why many families and temples prefer brass.",
-      "We supply brass diyas in wholesale quantities for pooja shops, temples, corporate Diwali gifts and wedding return gifts. Get a quote on WhatsApp with the design and quantity you need.",
+      "We supply brass diyas in wholesale quantities for pooja shops, temples, corporate Diwali gifts and wedding return gifts. Designs include nandadeep, kuber deep, kamakshi diya, pyali deep, devdas diya, lotus and peacock diyas, and aarti diyas with a handle. Get a quote on WhatsApp with the design and quantity you need.",
     ],
-    keywords: ["brass diya", "pital diya", "brass diya wholesale", "brass diya for pooja", "Diwali brass diya bulk", "brass deepak", "brass niranjan"],
+    itemName: "Brass Diya",
+    keywords: ["brass diya", "pital diya", "pital diva", "brass diya wholesale", "brass diya wholesale in Pune", "brass diya price", "brass nandadeep", "kuber diya brass", "kamakshi diya brass", "pyali diya brass", "brass diya for pooja", "Diwali brass diya bulk", "brass deepak", "brass niranjan"],
     faqs: [
+      { q: "What is the difference between a nandadeep and a samai?", a: "A nandadeep is a small lamp kept burning continuously in front of the deity. A samai is a tall standing lamp that holds several wicks. TARA METAL supplies both in brass." },
+      { q: "What is the wholesale price of brass diyas?", a: "The price depends on the design, size and quantity and on the day's brass rate. Send TARA METAL the design and quantity on WhatsApp and we reply with the current wholesale price." },
       { q: "Are brass diyas better than clay diyas?", a: "Brass diyas last for years and can be cleaned and reused, while clay diyas are usually used once. Brass is also preferred for daily aarti in the home mandir." },
       { q: "Can I order brass diyas for Diwali gifting?", a: "Yes. TARA METAL supplies brass diyas in bulk for Diwali and corporate gifting. Share the quantity on WhatsApp and we will confirm price and dispatch time." },
     ],
@@ -72,7 +84,7 @@ const base: Record<string, CategorySeo> = {
       "Brass (pital) is an alloy of copper and zinc that has been used in Indian kitchens for centuries. Brass utensils like the masala dabba, ghee pot and serving ladles are long-lasting, easy to polish and look beautiful on the table.",
       "TARA METAL is a brass utensils wholesaler in Guruwar Peth, Pune, supplying retailers, caterers, hotels and gifting companies since 2000. Pick the items you need and get a quote on WhatsApp.",
     ],
-    keywords: ["brass utensils", "pital bartan", "pitalachi bhandi", "brass utensils wholesale Pune", "brass utensils shop Pune", "brass kitchen utensils", "brass masala dabba"],
+    keywords: ["brass utensils", "pital bartan", "pital bhandi", "pitalachi bhandi", "pital bhandi set", "pital bartan price per kg", "brass utensils wholesale Pune", "brass utensils shop Pune", "brass kitchen utensils", "brass masala dabba"],
     faqs: [
       { q: "Is it safe to use brass utensils?", a: "Yes, for serving and storing dry items. For cooking, especially sour or salty food, brass vessels should have kalai (tin lining) on the inside, which we supply on our brass cookware." },
       { q: "Where can I buy brass utensils wholesale in Pune?", a: "TARA METAL sells brass utensils wholesale from its store at 83/84 Guruwar Peth, Pune, and dispatches orders across India. Quotes are given on WhatsApp." },
@@ -121,15 +133,16 @@ const base: Record<string, CategorySeo> = {
     ],
   },
   "all-in-kansa": {
-    title: "Kansa Utensils Wholesale in Pune | Kansa Thali, Katori & Kadhai",
+    title: "Kansa (Bronze) Utensils Wholesale in Pune | Thali, Katori, Kadhai",
     description: "Kansa (bronze, bell metal) thali sets, katoris, glasses and kadhai. Wholesale from TARA METAL, Guruwar Peth, Pune. Kashachi bhandi, quotes on WhatsApp.",
     h1: "Kansa Utensils (Bronze)",
     intro: [
       "Kansa, also called bell metal or bronze, is an alloy of copper and tin. Kansa thalis, katoris and glasses are prized in Ayurveda and in Maharashtrian homes (kashachi bhandi), and kansa is generally used without kalai.",
       "TARA METAL supplies kansa thali sets, katoris, glasses and kadhais in wholesale quantities from Guruwar Peth, Pune, for retailers, gifting and weddings. Get a quote on WhatsApp.",
     ],
-    keywords: ["kansa utensils", "kansa thali", "kansa thali set", "bronze utensils", "bell metal utensils", "kashachi bhandi", "kansa katori", "kansa ke bartan"],
+    keywords: ["kansa utensils", "kansa utensils price", "kansa thali", "kansa thali set", "bronze utensils", "bronze utensils price per kg", "bronze utensils Pune", "bell metal utensils", "kashachi bhandi", "kansa katori", "kansa ke bartan"],
     faqs: [
+      { q: "What is the price of kansa utensils?", a: "Kansa is priced by weight and finish and by the day's metal rate, so the price changes. Send TARA METAL the item and quantity on WhatsApp for the current wholesale price." },
       { q: "What is kansa metal?", a: "Kansa is bronze, also called bell metal: an alloy of copper and tin. It has been used for Indian dining ware for centuries." },
       { q: "Does kansa need kalai (tin lining)?", a: "No. Kansa thalis, katoris and glasses are generally used without kalai. Brass and copper cooking vessels are the ones that need kalai." },
       { q: "Where can I buy kansa utensils wholesale?", a: "TARA METAL supplies kansa utensils wholesale from Guruwar Peth, Pune, with dispatch across India. Ask for a quote on WhatsApp." },
@@ -143,8 +156,9 @@ const base: Record<string, CategorySeo> = {
       "Pure copper (tamba) utensils are used for drinking water and for pooja. Copper glasses, jugs, lotas, kalash and panchpatra are everyday items in Indian homes and temples.",
       "TARA METAL is a copper utensils wholesaler in Guruwar Peth, Pune, supplying shops, temples, caterers and gifting companies since 2000. Pick your items and get a quote on WhatsApp.",
     ],
-    keywords: ["copper utensils", "tambyachi bhandi", "tambe ke bartan", "copper utensils wholesale Pune", "copper glass", "copper lota", "copper kalash", "copper panchpatra"],
+    keywords: ["copper utensils", "tambyachi bhandi", "tambe ke bartan", "tamba bartan price", "copper utensils wholesale Pune", "copper utensils shop in Pune", "copper glass", "copper lota", "copper kalash", "copper panchpatra"],
     faqs: [
+      { q: "Where can I buy copper utensils wholesale in Pune?", a: "TARA METAL sells copper utensils wholesale from its store at 83/84 Guruwar Peth, Pune, and dispatches orders across India. Ask for the current rate on WhatsApp." },
       { q: "Which copper utensils are used for pooja?", a: "The kalash, lota, panchpatra with achamani and copper plates are the main copper utensils used in pooja." },
       { q: "Can copper utensils be used for cooking?", a: "Copper is used mainly for water and pooja. Copper cookware for cooking should be tin-lined (kalai) on the inside." },
     ],
@@ -325,10 +339,34 @@ const base: Record<string, CategorySeo> = {
   },
 };
 
+/** Categories the products sheet created next to the original ones ("Brass Diya" exists twice). They use the same text. */
+const sameAs: Record<string, string> = { diya: "brass-diya", samai: "brass-samai" };
+
+/**
+ * The product name to show in Google. The shop's sheet has design names in capitals ("PARAM JYOTI"), which nobody
+ * searches for on their own, so the result says what the item is: "Param Jyoti (Brass Diya)", "Brass Kashi Samai".
+ */
+export function productSearchName(p: { name: string; category: string }): string {
+  const itemName = categorySeo({ slug: p.category, name: p.category }).itemName;
+  const name = /[a-z]/.test(p.name)
+    ? p.name
+    : p.name.replace(/[A-Z]+/g, (w) => {
+        if (!/[AEIOUY]/.test(w)) return w; // a code such as SLD or DLKH
+        return ["ON", "WITH", "AND"].includes(w) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase();
+      });
+  if (!itemName) return name;
+  const [metal, item] = itemName.split(" ");
+  const says = (word: string) => new RegExp(`\\b${word}\\b`, "i").test(name);
+  if (!says(item)) return `${name} (${itemName})`;
+  return says(metal) ? name : `${metal} ${name}`;
+}
+
 /** The search text for a category, with a generated fallback for categories added later in the admin. */
 export function categorySeo(c: { slug: string; name: string; blurb?: string; metals?: string }): CategorySeo {
-  const known = base[c.slug];
-  if (known) return known;
+  const key = sameAs[c.slug] ?? c.slug;
+  const known = base[key];
+  const names = categoryNames[key];
+  if (known) return { ...known, names, keywords: [...known.keywords, ...(names ? [...names.mr, ...names.hi] : [])] };
   const metal = (c.metals ?? "").split("·")[0]?.trim() || "metal";
   return {
     title: `${c.name} Wholesale in Pune | TARA METAL`,

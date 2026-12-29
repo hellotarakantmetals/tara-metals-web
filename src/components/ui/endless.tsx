@@ -22,7 +22,7 @@ export interface EndlessProps {
   children?: ReactNode;
   /** Seconds for one image to travel from the back of the corridor to the front. */
   duration?: number;
-  /** `sizes` hint for next/image — keep in step with the plane width computed in getLayout(). */
+  /** `sizes` hint for next/image — keep in step with the width in PLANE_SIZE. */
   imageSizes?: string;
   className?: string;
 }
@@ -43,26 +43,22 @@ function opacityForProgress(progress: number) {
   return 1;
 }
 
-/** Sized off the corridor's own box, not window.innerWidth, so it stays correct
- * regardless of scrollbars or where the corridor sits on the page. */
-function getLayout(root: HTMLElement) {
+const ANGLE = 24;
+
+/**
+ * Photo size, as a share of the corridor's own box. It is in CSS, not set by the script, so the photos have their
+ * size before the script runs and never load into an empty box.
+ *
+ * Desktop: the photos grow with the screen width (no fixed px cap), so on wide monitors the corridor reaches the
+ * edges instead of leaving empty bands at the sides. Height is capped by the hero's own height so they never get too
+ * tall; on very wide screens they turn squarer rather than overflowing top and bottom.
+ */
+const PLANE_SIZE = "aspect-[3/4] w-[43%] max-w-[280px] md:max-h-[62%] md:w-[24%] md:max-w-none";
+
+/** How far each rail sits from the centre. Uses the corridor's own box, so scrollbars don't shift it. */
+function railOffset(root: HTMLElement) {
   const width = root.clientWidth || window.innerWidth;
-  const height = root.clientHeight || window.innerHeight;
-  if (width < 768) {
-    const planeW = Math.min(width * 0.43, 280);
-    return { planeW, planeH: planeW * (4 / 3), offsetX: width * 0.24, angle: 24 };
-  }
-  // Desktop: the photos grow with the screen width (no fixed px cap), so on wide
-  // monitors the corridor reaches the edges instead of leaving empty bands at the
-  // sides. Height is capped by the hero's own height so they never get too tall;
-  // on very wide screens they turn squarer rather than overflowing top and bottom.
-  const planeW = width * 0.24;
-  return {
-    planeW,
-    planeH: Math.min(planeW * (4 / 3), height * 0.62),
-    offsetX: width * 0.33,
-    angle: 24,
-  };
+  return width * (width < 768 ? 0.24 : 0.33);
 }
 
 /** A continuous 3D corridor of images drifting from the horizon toward the viewer, alternating left/right. */
@@ -98,17 +94,15 @@ export function Endless({
     gsap.ticker.lagSmoothing(0);
 
     const applyLayout = () => {
-      const { planeW, planeH, offsetX, angle } = getLayout(root);
+      const offsetX = railOffset(root);
       planes.forEach((plane, index) => {
         const isLeft = index % 2 === 0;
-        plane.style.width = `${planeW}px`;
-        plane.style.height = `${planeH}px`;
         gsap.set(plane, {
           xPercent: -50,
           yPercent: -50,
           x: isLeft ? -offsetX : offsetX,
           y: 0,
-          rotationY: isLeft ? angle : -angle,
+          rotationY: isLeft ? ANGLE : -ANGLE,
           force3D: true,
         });
       });
@@ -173,7 +167,8 @@ export function Endless({
           <div
             key={`${item.src}-${index}`}
             data-endless-plane
-            className="absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-3xl bg-canvas will-change-transform"
+            // Hidden until the script puts each photo in its place; it then sets the opacity itself.
+            className={cn("absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-3xl bg-canvas opacity-0 will-change-transform", PLANE_SIZE)}
             style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
           >
             <Image
@@ -181,6 +176,8 @@ export function Endless({
               alt={item.alt}
               fill
               sizes={imageSizes}
+              // At the top of the page and always in view, so there is nothing to gain from lazy loading.
+              loading="eager"
               quality={80}
               unoptimized={item.src.startsWith("http")}
               className="object-cover"

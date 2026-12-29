@@ -7,13 +7,15 @@ import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { getSitePhotos } from "@/lib/content";
+import { brandTerms } from "@/data/search-terms";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us — Brass & Copper Wholesaler, Pune",
   description:
-    "TARA METAL, Guruwar Peth, Pune: wholesale brass, copper & kansa utensils, idols, lamps and pooja items for retailers, gifting companies, temples and hotels.",
+    "TARA METAL (Tarakant), Guruwar Peth, Pune: wholesale brass, copper & kansa utensils, idols, lamps and pooja items for shops, temples, gifting and hotels.",
   path: "/about",
+  keywords: [...brandTerms, "brass and copper wholesaler Pune", "brass utensils manufacturers in Pune", "copper utensils manufacturers in Pune"],
 });
 
 const values = [
@@ -67,7 +69,7 @@ export default async function AboutPage() {
             <h2 className="text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
             <div className="mt-6 space-y-4 leading-relaxed text-fg/80">
               <p>
-                TARA METAL has been trading in metalware since 2000. It is run by {site.owner} from {site.address.street},
+                TARA METAL, also known as Tarakant or Tara Metals, has been trading in metalware since 2000. It is run by {site.owner} from {site.address.street},
                 in the heart of Pune&apos;s traditional utensil and metalware market. We work as a manufacturer, supplier and
                 trader for shops, gifting companies, temples, caterers and hotels, and we also welcome walk-in buyers at our shop.
               </p>

@@ -7,21 +7,30 @@
 
 ## 1. Keyword strategy
 
-Search volumes aren't shown because none were measured. Validate in Google Keyword Planner or Search Console after launch. Priority is based on buyer intent.
+Updated 30 December 2026. The phrases below come from Google's own search suggestions for India, so people do type them. Suggestions don't give search volumes: check those in Google Keyword Planner or Search Console.
 
-| Cluster | Primary keywords | Supporting / long-tail | Target page |
-|---|---|---|---|
-| Brand + local | tara metals pune, brass shop guruwar peth | tara metal pune contact | Home, Contact |
-| Wholesale (head) | brass utensils wholesale pune, copper utensils wholesaler pune | brass utensils wholesale market pune, pital bhandi wholesale | Home, Products |
-| Cookware | brass kadhai wholesale, copper handi wholesale | brass kadhai with kalai, brass lagan biryani pot, brass patila | Cookware products |
-| Kansa | kansa thali set wholesale, kansa utensils pune | bronze thali set, kansa katori | Kansa products |
-| Copper drinkware | copper bottle bulk order, copper glass wholesale | logo engraved copper bottle, copper jug with glasses | Kitchenware + Bulk |
-| Idols | brass idols wholesale pune, brass ganesh idol wholesale | ganesh lakshmi idol set wholesale, brass balaji idol, vitthal rukmini brass idol | Idols products |
-| Pooja | pooja items wholesale pune, brass samai pune | brass diya wholesale, copper kalash, pooja thali set wholesale | Pooja products |
-| Gifting | corporate gifting copper bottle, diwali corporate gifts brass | brass return gifts wholesale, wedding return gifts kansa | Bulk Orders |
-| Marathi / Hindi | पितळी भांडी पुणे, तांब्याची भांडी, pital ke bartan wholesale | समई, कांस्य थाळी | Phase 3 landing page |
+The lists live in `src/data/search-terms.ts`. Marathi and Hindi page text is in `src/data/local-home.ts`.
 
-**Rules:** one primary keyword per page; product names use the buyer's words (kadhai, handi, samai); city name "Pune" in titles of commercial pages.
+| Cluster | English | Marathi | Hindi | Page |
+|---|---|---|---|---|
+| Brand | tarakant pune, tara metal pune, tara metals | तारा मेटल, ताराकांत | तारा मेटल, ताराकांत | Home, About, Contact |
+| Shop in Pune | brass utensils shop in pune, copper utensils shop in pune, brass shop in pune | पितळी भांडी पुणे, पितळी भांडी दुकान पुणे | पीतल के बर्तन पुणे | Contact, /mr, /hi |
+| Wholesale | copper utensils wholesale market in pune, brass utensils wholesale in pune, pital bhandi wholesale market | पितळी भांडी होलसेल, पूजा साहित्य होलसेल | पीतल के बर्तन थोक | Home, Products, /mr, /hi |
+| Price | brass samai price, pital bartan price per kg, bronze utensils price per kg | पितळी भांडी किंमत, पितळी समई किंमत | पीतल के बर्तन की कीमत, तांबे के बर्तन का रेट | Category FAQs, /mr, /hi |
+| Samai and diya | brass samai, brass diya wholesale in pune, kuber diya brass, kamakshi diya brass | पितळी समई, पितळी दिवा, निरांजन | पीतल का दीपक, अखंड दीपक, कुबेर दीपक | Category and product pages |
+| Kansa / bronze | kansa utensils, bronze utensils, kansa thali set | काशाची भांडी, कांस्य भांडी | कांसे के बर्तन, कांसे की थाली | Kansa category |
+| Copper | copper utensils, copper bottle wholesale | तांब्याची भांडी, तांब्याची बाटली | तांबे के बर्तन, तांबे की बोतल | Copper categories |
+| Cookware | brass kadhai with kalai | पितळी कढई, कल्हई | पीतल की कढ़ाई | Cookware category |
+| Questions | are brass utensils safe, how to clean brass | पितळी भांडी स्वच्छ कशी करावी, कल्हई म्हणजे काय | पीतल के बर्तन कैसे साफ करें, कांसे के बर्तन की पहचान | FAQs, /mr, /hi |
+
+**Rules**
+
+* Put a keyword in text visitors can read. Google ignores the `keywords` tag, and hidden or repeated keyword lists can count as spam.
+* One main keyword per page, with "Pune" in the titles of selling pages.
+* Keep one language per page. Category pages carry only a short line of Marathi and Hindi names; full text goes on /mr and /hi.
+* Don't use "Tambat Ali" as our location. That lane is in Kasba Peth; the shop is in Guruwar Peth.
+* Another business is listed as "Tara Metals" in Kolhapur, so pair the name with "Pune" or "Tarakant" everywhere.
+* `llms.txt` is for AI assistants that choose to read it. Google Search doesn't use it.
 
 ## 2. On-page SEO (implemented)
 

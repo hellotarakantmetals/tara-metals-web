@@ -7,6 +7,7 @@ import ProductCard from "@/components/ProductCard";
 import FaqList from "@/components/FaqList";
 import { getProducts, getShopCategories } from "@/lib/catalog";
 import { getFaqs } from "@/lib/content";
+import { englishTerms, hindiTerms, marathiTerms } from "@/data/search-terms";
 import { faqSchema, itemListSchema, pageMetadata } from "@/lib/seo";
 
 // The questions shown under the product list: metals and care (the rest live on the FAQs page).
@@ -15,18 +16,11 @@ const SHOP_FAQ_GROUPS = ["Products & Metals", "Care & Maintenance"];
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Brass, Copper & Kansa Utensils Wholesale — All Products",
+  title: "Brass, Copper & Kansa Utensils Wholesale in Pune",
   description:
-    "Brass utensils (pital), copper utensils (tamba) and kansa thalis, plus brass samai, diyas, idols and pooja items. Wholesale from TARA METAL, Guruwar Peth, Pune.",
+    "Brass (pital), copper (tamba) and bronze (kansa) utensils, samai, diyas, idols and pooja items. Wholesale from TARA METAL, Guruwar Peth, Pune.",
   path: "/products",
-  keywords: [
-    "brass kadhai online",
-    "kansa thali set",
-    "copper bottle Pune",
-    "brass Ganesh idol",
-    "brass samai Pune",
-    "pooja thali set",
-  ],
+  keywords: [...englishTerms, ...marathiTerms, ...hindiTerms],
 });
 
 export default async function ProductsPage() {

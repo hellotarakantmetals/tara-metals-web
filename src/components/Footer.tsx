@@ -40,6 +40,10 @@ export default async function Footer() {
             {mainNav.map((l) => (
               <li key={l.href}><Link href={l.href} className="text-fg/70 hover:text-fg">{l.label}</Link></li>
             ))}
+            <li className="notranslate flex gap-4" translate="no">
+              <Link href="/mr" lang="mr" hrefLang="mr" className="text-fg/70 hover:text-fg">मराठी</Link>
+              <Link href="/hi" lang="hi" hrefLang="hi" className="text-fg/70 hover:text-fg">हिंदी</Link>
+            </li>
           </ul>
         </div>
 

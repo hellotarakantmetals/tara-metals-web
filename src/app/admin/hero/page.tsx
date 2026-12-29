@@ -8,7 +8,7 @@ import HeroManager from "./HeroManager";
 export const dynamic = "force-dynamic";
 
 export default async function HeroAdminPage() {
-  requireAdmin();
+  await requireAdmin();
   const header = (
     <PageHeader
       title="Home banner"

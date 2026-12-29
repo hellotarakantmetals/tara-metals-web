@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { deny, fail, sanityMessage } from "@/lib/admin/api";
 import { isImported } from "@/lib/admin/data";
+import { productsWorkbook } from "@/lib/admin/product-export";
 import { refreshWebsite } from "@/lib/admin/sanity";
 import { applyUpload, planUpload } from "@/lib/admin/sheet";
 import { cleanSentProducts } from "@/lib/sheet-import";
@@ -8,12 +9,32 @@ import { cleanSentProducts } from "@/lib/sheet-import";
 // A big sheet can take a while to save.
 export const maxDuration = 60;
 
+/** All products as an Excel file, with links to their photos. */
+export async function GET() {
+  const denied = await deny();
+  if (denied) return denied;
+  try {
+    const file = await productsWorkbook();
+    const date = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); // 2026-12-30
+    return new Response(new Uint8Array(file), {
+      headers: {
+        "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Content-Disposition": `attachment; filename="tarakant-products-${date}.xlsx"`,
+        "Cache-Control": "no-store",
+      },
+    });
+  } catch (error) {
+    console.error("[admin] product download failed:", error);
+    return fail("The products could not be downloaded. Please try again.", 502);
+  }
+}
+
 /**
  * Products from an uploaded Excel/CSV sheet (read in the browser). With `apply: false` it only says what would change;
  * with `apply: true` it adds and updates the products.
  */
 export async function POST(req: NextRequest) {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
 
   const body = (await req.json().catch(() => null)) as { products?: unknown; apply?: unknown } | null;

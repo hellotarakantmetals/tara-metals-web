@@ -12,7 +12,7 @@ const cell = (v: unknown) => {
 
 /** All orders as a CSV file (opens in Excel / Google Sheets): one row per product in each order. */
 export async function GET() {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
   try {
     const orders = await listOrders(10000);

@@ -7,33 +7,42 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@sanity/icons": "~3.8.0",
     "firebase": "~13.5.1",
-    "firebase-admin": "~13.10.0",
+    "firebase-admin": "^14.7.0",
     "gsap": "^3.15.1",
-    "next": "14.2.15",
-    "next-sanity": "~9.12.3",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "sanity": "~3.99.0",
+    "next": "^16.5.3",
+    "next-sanity": "^13.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@types/node": "20.16.11",
-    "@types/react": "18.3.11",
-    "@types/react-dom": "18.3.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "10.4.20",
-    "eslint": "8.57.1",
-    "eslint-config-next": "14.2.15",
-    "postcss": "8.4.47",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
     "tailwindcss": "3.4.14",
     "typescript": "5.6.3"
   },
   "engines": {
-    "node": ">=18.18"
+    "node": ">=22.21"
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "js-yaml": "^3.15.3",
+      "smol-toml": "^1.9.1"
+    },
+    "@oclif/core": {
+      "minimatch": "^11.0.31"
+    }
   }
 }

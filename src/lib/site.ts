@@ -17,10 +17,10 @@ export const site = {
   legalName: "TARA METAL", // VERIFY: exact registered firm name (IndiaMART lists "TARA METAL")
   tagline: "Wholesale Brass, Copper & Kansa — from the heart of Pune",
   shortDescription:
-    "TARA METAL is a Pune-based B2B wholesaler and supplier of brass, copper and kansa cookware, kitchenware, idols, lamps and pooja essentials for retailers, gifting companies, temples, caterers and hotels.",
+    "TARA METAL (Tarakant) is a Pune-based B2B wholesaler and supplier of brass, copper and kansa (bronze) utensils, cookware, idols, lamps and pooja essentials for retailers, gifting companies, temples, caterers and hotels.",
   owner: "Tarakant", // VERIFY: full name and title for About page
   /** Other names people search for: the logo says Tarakant and the domain is tarakant.com. */
-  alternateNames: ["Tarakant", "Tarakant Metal", "Tara Metals", "Tarakant Metals Pune"],
+  alternateNames: ["Tarakant", "Tarakant Metal", "Tara Metals", "Tarakant Metals Pune", "तारा मेटल", "ताराकांत"],
   foundingYear: "2000",
   url: env("NEXT_PUBLIC_SITE_URL", "https://www.tarakant.com").replace(/\/$/, ""),
 
@@ -31,6 +31,7 @@ export const site = {
   phoneE164: "+" + env("NEXT_PUBLIC_PHONE_NUMBER", "919225526877"),
   email: env("NEXT_PUBLIC_EMAIL", "sales@tarametals.in"), // VERIFY
 
+  // The address and hours are also written in Marathi and Hindi in src/data/local-home.ts.
   address: {
     // VERIFY against Google Maps listing
     street: "83/84, Guruwar Peth",

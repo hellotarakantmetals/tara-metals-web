@@ -3,7 +3,7 @@ import { ui } from "../ui";
 import SimpleManager from "../SimpleManager";
 
 export default async function FaqsPage() {
-  requireAdmin();
+  await requireAdmin();
   try {
     return <SimpleManager kind="faqs" items={await listFaqs()} />;
   } catch (error) {

@@ -5,10 +5,11 @@ import PageHero from "@/components/PageHero";
 import ProductCard from "@/components/ProductCard";
 import ProductDetailClient from "@/components/ProductDetailClient";
 import JsonLd from "@/components/JsonLd";
+import { categorySeo, productSearchName } from "@/data/category-seo";
 import { getCategories, getProduct, getProducts, getRelatedProducts } from "@/lib/catalog";
 import { pageMetadata, productSchema } from "@/lib/seo";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 /** Keep meta descriptions inside Google's ~155-character snippet, cutting on a word boundary. */
 const clamp = (s: string, max = 155) =>
@@ -23,34 +24,41 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await getProduct(params.slug);
+  const { slug } = await params;
+  const p = await getProduct(slug);
   if (!p) return {};
+  const name = productSearchName(p);
+  const metal = p.metal.toLowerCase();
+  const names = categorySeo({ slug: p.category, name: p.category }).names;
   return pageMetadata({
-    title: `${p.name} — Wholesale | TARA METAL Pune`,
+    title: `${name} Wholesale in Pune`,
     description: clamp(
-      `${p.name} in ${p.metal}${p.sizes ? ` (${p.sizes})` : ""}. Wholesale supply from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
+      `${name}${name.toLowerCase().includes(metal) ? "" : ` in ${metal}`}${p.sizes ? ` (${p.sizes})` : ""}. Wholesale supply from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp · pan-India dispatch.`
     ),
     path: `/products/${p.slug}`,
     image: p.photo,
-    keywords: [`${p.name} wholesale`, `${p.name} Pune`, `${p.metal} ${p.categoryName ?? p.category}`],
+    keywords: [name, `${name} price`, `${name} wholesale`, `${name} Pune`, p.categoryName ?? p.category, ...(names ? [...names.mr, ...names.hi] : [])],
   });
 }
 
 export default async function ProductPage({ params }: Props) {
-  const [p, allCategories] = await Promise.all([getProduct(params.slug), getCategories()]);
+  const { slug } = await params;
+  const [p, allCategories] = await Promise.all([getProduct(slug), getCategories()]);
   if (!p) notFound();
 
   const cat = allCategories.find((c) => c.slug === p.category);
   const related = await getRelatedProducts(p, 4);
-  const firstVariant = p.variants[0];
+  const names = categorySeo({ slug: p.category, name: p.category }).names;
+  const categoryName = p.categoryName ?? cat?.name ?? p.category;
 
   return (
     <>
       <PageHero
         title={p.name}
+        intro={`From our ${categoryName} range${names ? ` (${names.mr[0]}, ${names.hi[0]})` : ""}. Wholesale supply from TARA METAL (Tarakant), Guruwar Peth, Pune.`}
         crumbs={[
           { name: "Our Products", path: "/products" },
-          { name: p.categoryName ?? cat?.name ?? p.category, path: `/category/${p.category}` },
+          { name: categoryName, path: `/category/${p.category}` },
           { name: p.name, path: `/products/${p.slug}` },
         ]}
       />
@@ -79,13 +87,15 @@ export default async function ProductPage({ params }: Props) {
 
       <JsonLd
         data={productSchema({
-          name: p.name,
+          name: productSearchName(p),
+          alternateName: p.name,
           description: p.description,
           image: p.photo ?? p.image,
-          sku: firstVariant?.sku || p.sku,
+          // Many products have no code yet; leave it out rather than publish an empty one.
+          sku: p.sku || undefined,
           metal: p.metal,
           path: `/products/${p.slug}`,
-          category: p.categoryName ?? cat?.name ?? p.category,
+          category: categoryName,
         })}
       />
     </>

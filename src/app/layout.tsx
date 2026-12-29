@@ -23,7 +23,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "TARA METAL Pune | Brass, Copper & Kansa Utensils Store",
+    default: "TARA METAL (Tarakant) Pune | Brass, Copper & Kansa Utensils",
     template: "%s | TARA METAL",
   },
   description:
@@ -48,7 +48,8 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const categories = await getShopCategories();
   return (
-    <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
+    // data-scroll-behavior: page changes jump to the top at once; links within a page still scroll smoothly.
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
       <body>
         <HideOnAdmin>
           <Header />

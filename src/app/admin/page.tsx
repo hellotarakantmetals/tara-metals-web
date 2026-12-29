@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { isImported, listProducts, PAGE_SIZE, productPath, requireAdmin } from "@/lib/admin/data";
-import { CheckIcon, ExternalIcon, PencilIcon, PlusIcon, SearchIcon } from "./AdminIcons";
+import { CheckIcon, DownloadIcon, ExternalIcon, PencilIcon, PlusIcon, SearchIcon } from "./AdminIcons";
 import ImportPanel from "./ImportPanel";
 import PageHeader from "./PageHeader";
+import PhotoGuide from "./PhotoGuide";
 import ToggleVisible, { DeleteProduct, DuplicateProduct } from "./RowActions";
 import { thumb } from "./client";
 import { ui } from "./ui";
 
-export default async function ProductsPage({ searchParams }: { searchParams: { q?: string; page?: string; saved?: string } }) {
-  requireAdmin();
+export default async function ProductsPage(props: { searchParams: Promise<{ q?: string; page?: string; saved?: string }> }) {
+  await requireAdmin();
+  const searchParams = await props.searchParams;
 
   const q = (searchParams.q ?? "").trim().slice(0, 60);
   const page = Math.max(1, Number.parseInt(searchParams.page ?? "1", 10) || 1);
@@ -46,6 +48,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
             <Link href="/admin/products/upload" className={ui.btn2}>
               Upload Excel
             </Link>
+            <a href="/api/admin/product-sheet" download className={ui.btn2}>
+              <DownloadIcon className="h-4 w-4" /> Download Excel
+            </a>
           </div>
         }
       />
@@ -60,6 +65,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: { q
           </a>
         </div>
       )}
+
+      <PhotoGuide className="mb-6" />
 
       <form action="/admin" className="relative mb-4 flex gap-2">
         <div className="relative flex-1">

@@ -61,6 +61,7 @@ async function buildPlan(products: SheetProduct[]) {
     categoryId.set(key(c.name), c._id);
     if (c.slug) categoryId.set(c.slug, c._id);
   }
+  const categoryName = new Map(categories.map((c) => [c._id, key(c.name)]));
   const newCategories = new Map<string, { id: string; name: string }>();
   const resolveCategory = (name: string) => {
     const found = categoryId.get(key(name)) ?? categoryId.get(slugify(name));
@@ -79,7 +80,9 @@ async function buildPlan(products: SheetProduct[]) {
     if (seen.has(key(p.name))) return { ...item, status: "skip", reason: "This name is already earlier in the sheet." };
     seen.add(key(p.name));
     const match = productByName.get(key(p.name));
-    const catId = p.category ? resolveCategory(p.category) : null;
+    // Two categories can have the same name: a product already in one of them stays there.
+    const sameCategory = match?.categoryId && categoryName.get(match.categoryId) === key(p.category) ? match.categoryId : null;
+    const catId = sameCategory ?? (p.category ? resolveCategory(p.category) : null);
 
     // Only what the sheet fills in is written, so photos and anything typed in the admin are kept.
     const fields: Record<string, unknown> = {};

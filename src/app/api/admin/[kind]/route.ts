@@ -4,11 +4,11 @@ import { isKind, kinds, parseBody } from "@/lib/admin/kinds";
 import { newId, refreshWebsite, slugify, writeClient } from "@/lib/admin/sanity";
 
 /** Add something new: a product, gallery photo, FAQ, review or category. */
-export async function POST(req: NextRequest, { params }: { params: { kind: string } }) {
-  const denied = deny();
+export async function POST(req: NextRequest, { params }: { params: Promise<{ kind: string }> }) {
+  const denied = await deny();
   if (denied) return denied;
-  if (!isKind(params.kind)) return fail("Not found.", 404);
-  const kind = params.kind;
+  const { kind } = await params;
+  if (!isKind(kind)) return fail("Not found.", 404);
 
   const parsed = parseBody(kind, await req.json().catch(() => null), true);
   if (!parsed.ok) return fail(parsed.error);

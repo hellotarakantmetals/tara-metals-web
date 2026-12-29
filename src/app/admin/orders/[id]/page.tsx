@@ -10,8 +10,9 @@ import OrderActions from "../OrderActions";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminOrderPage({ params }: { params: { id: string } }) {
-  requireAdmin();
+export default async function AdminOrderPage(props: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
+  const params = await props.params;
   const order = await getOrder(params.id).catch(() => null);
   if (!order) notFound();
   const c = order.customer;

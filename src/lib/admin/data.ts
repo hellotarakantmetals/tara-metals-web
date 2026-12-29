@@ -4,9 +4,9 @@ import { IMPORT_MARKER_ID } from "@/sanity/env";
 import { isAdmin } from "./auth";
 import { photoProjection, published, writeClient, type PhotoRef } from "./sanity";
 
-/** Pages call this first: anyone who isn't logged in is sent to the login screen. */
-export function requireAdmin() {
-  if (!isAdmin()) redirect("/admin/login");
+/** Pages call this first: anyone who isn't logged in is sent to the login screen. Always `await` it. */
+export async function requireAdmin() {
+  if (!(await isAdmin())) redirect("/admin/login");
 }
 
 export const PAGE_SIZE = 30;
@@ -45,6 +45,23 @@ export async function listProducts(q: string, page: number) {
     { q, m: `${q}*`, from, to: from + PAGE_SIZE },
   );
 }
+
+export type ProductExport = Pick<ProductRow, "_id" | "name" | "slug" | "sku" | "visible" | "inStock" | "category"> &
+  Pick<ProductDetail, "metal" | "sizes" | "unit" | "moq" | "color" | "finish" | "description" | "uses" | "featured"> & {
+    photos: string[] | null;
+    _createdAt: string;
+    _updatedAt: string;
+  };
+
+/** Every product with all its details, in the same order as the Products page, for the Excel download. */
+export const listAllProducts = () =>
+  writeClient().fetch<ProductExport[]>(
+    `*[_type == "product" && ${published}] | order(coalesce(order, 0) asc, _createdAt desc) {
+      _id, _createdAt, _updatedAt, name, "slug": slug.current, sku, metal, sizes, unit, moq, color, finish, description, uses, visible, inStock, featured,
+      "category": category->name,
+      "photos": photos[defined(asset)].asset->url
+    }`,
+  );
 
 export type ProductDetail = {
   _id: string;

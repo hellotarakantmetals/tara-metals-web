@@ -21,13 +21,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function OrderPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { placed?: string };
+export default async function OrderPage(props: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ placed?: string }>;
 }) {
+  const [params, searchParams] = await Promise.all([props.params, props.searchParams]);
   const customer = await getCustomer();
   if (!customer)
     redirect(`/login?next=/account/orders/${encodeURIComponent(params.id)}`);

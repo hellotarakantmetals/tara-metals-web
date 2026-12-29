@@ -5,7 +5,7 @@ import { importExistingContent } from "@/lib/admin/import";
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
   try {
     return NextResponse.json(await importExistingContent(req.nextUrl.origin));

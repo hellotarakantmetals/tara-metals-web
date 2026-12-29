@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Wholesale ordering, MOQ, engraving, kalai (tin coating), brass vs copper vs kansa, payment, pan-India delivery and cleaning — answered by TARA METAL, Pune.",
   path: "/faqs",
+  keywords: ["what is kalai", "brass vs copper vs kansa", "difference between brass and bronze", "how to clean brass utensils", "how to clean copper utensils", "कल्हई म्हणजे काय", "पितळी भांडी स्वच्छ कशी करावी", "पीतल के बर्तन कैसे साफ करें", "कांसे के बर्तन की पहचान"],
 });
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

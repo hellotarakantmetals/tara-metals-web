@@ -10,7 +10,7 @@ export type Customer = { uid: string; phone: string; email: string; name: string
 
 /** The logged-in buyer, or null. */
 export async function getCustomer(): Promise<Customer | null> {
-  const cookie = cookies().get(CUSTOMER_COOKIE)?.value;
+  const cookie = (await cookies()).get(CUSTOMER_COOKIE)?.value;
   if (!cookie || !firebaseAdminConfigured()) return null;
   try {
     const t = await adminAuth().verifySessionCookie(cookie, true);

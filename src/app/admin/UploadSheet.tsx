@@ -148,6 +148,10 @@ export default function UploadSheet() {
               Download an empty sheet with these columns
             </button>
           </p>
+          <p className={ui.hint}>
+            You can also change the file from <b>Download Excel</b> on the Products page and upload it here. Keep the names the same: a changed name is
+            added as a new product. Other columns, such as photos and stock, are not read; change those on the product&apos;s own page.
+          </p>
         </div>
 
         <div>

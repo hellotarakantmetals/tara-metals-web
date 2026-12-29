@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CameraIcon } from "./AdminIcons";
-import { thumb, uploadPhoto, type PhotoRef } from "./client";
+import { CameraIcon, DownloadIcon } from "./AdminIcons";
+import { downloadUrl, thumb, uploadPhoto, type PhotoRef } from "./client";
 import { ui } from "./ui";
 
 /** Add, remove and reorder photos. The first photo is the main one. */
@@ -12,12 +12,15 @@ export default function PhotoPicker({
   onBusyChange,
   multiple = true,
   addLabel,
+  downloadName,
 }: {
   photos: PhotoRef[];
   onChange: (photos: PhotoRef[]) => void;
   onBusyChange?: (busy: boolean) => void;
   multiple?: boolean;
   addLabel?: string;
+  /** Shows download buttons; the saved files are named after this. */
+  downloadName?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(0);
@@ -56,6 +59,20 @@ export default function PhotoPicker({
   const makeMain = (i: number) => onChange([photos[i], ...photos.filter((_, j) => j !== i)]);
   const remove = (i: number) => onChange(photos.filter((_, j) => j !== i));
   const hasPhotos = photos.length > 0;
+  const [downloading, setDownloading] = useState(false);
+
+  /** Each photo gets its own hidden frame, so the downloads don't cancel each other and the page keeps its unsaved changes. */
+  function downloadAll() {
+    setDownloading(true);
+    photos.forEach((p, i) => {
+      const frame = document.createElement("iframe");
+      frame.hidden = true;
+      frame.src = downloadUrl(p.url, downloadName ?? "", i + 1);
+      document.body.append(frame);
+      setTimeout(() => frame.remove(), 60_000);
+    });
+    setTimeout(() => setDownloading(false), 4000);
+  }
 
   return (
     <div>
@@ -70,13 +87,24 @@ export default function PhotoPicker({
                   <span className="absolute left-2 top-2 rounded-full bg-burgundy px-2.5 py-1 text-xs font-semibold text-white">Main photo</span>
                 )}
               </div>
-              <div className="flex gap-1 p-1.5">
+              <div className="flex flex-wrap gap-1 p-1.5">
                 {multiple && i !== 0 && (
-                  <button type="button" onClick={() => makeMain(i)} className="min-h-[40px] flex-1 rounded-lg text-sm font-semibold text-burgundy hover:bg-burgundy/10">
+                  <button type="button" onClick={() => makeMain(i)} className="min-h-[40px] flex-auto rounded-lg px-1 text-sm font-semibold text-burgundy hover:bg-burgundy/10">
                     Make main
                   </button>
                 )}
-                <button type="button" onClick={() => remove(i)} className="min-h-[40px] flex-1 rounded-lg text-sm font-semibold text-red-800 hover:bg-red-50">
+                {downloadName !== undefined && (
+                  <a
+                    href={downloadUrl(p.url, downloadName, i + 1)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Download photo ${i + 1}`}
+                    className="inline-flex min-h-[40px] flex-auto items-center justify-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-burgundy hover:bg-burgundy/10"
+                  >
+                    <DownloadIcon className="h-4 w-4" /> Download
+                  </a>
+                )}
+                <button type="button" onClick={() => remove(i)} className="min-h-[40px] flex-auto rounded-lg px-1 text-sm font-semibold text-red-800 hover:bg-red-50">
                   Remove
                 </button>
               </div>
@@ -101,6 +129,18 @@ export default function PhotoPicker({
           </span>
           {!uploading && <span className="text-sm text-fg/55">From your phone or computer. Big photos are made smaller automatically.</span>}
         </label>
+      )}
+      {downloadName !== undefined && photos.length > 1 && (
+        <div className="mt-3">
+          <button type="button" onClick={downloadAll} disabled={downloading} className={`${ui.btn2} w-full`}>
+            <DownloadIcon className="h-5 w-5" /> {downloading ? "Downloading…" : `Download all ${photos.length} photos`}
+          </button>
+          {downloading && (
+            <p className={ui.hint} role="status">
+              If your browser asks, allow it to download multiple files.
+            </p>
+          )}
+        </div>
       )}
       {errors.map((e, i) => (
         <p key={i} className={`${ui.error} mt-2`}>

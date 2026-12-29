@@ -15,6 +15,22 @@ const LIMITS = { text: 200, address: 500, note: 1000, items: 100, qty: 100_000 }
 
 const clean = (v: unknown, max = LIMITS.text) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
+/** Where product photos are kept. */
+const IMAGE_HOSTS = ["cdn.sanity.io", "cdn.shopify.com", "res.cloudinary.com", "images.pexels.com"];
+
+/** The cart comes from the buyer's browser, so a photo address pointing anywhere else is dropped: the shop's admin page loads it. */
+function cleanImage(v: unknown) {
+  const image = clean(v, 500);
+  const base = "https://this-site.invalid";
+  try {
+    const url = new URL(image, base);
+    if (url.origin === base) return image.startsWith("/") ? url.pathname + url.search : "";
+    return url.protocol === "https:" && IMAGE_HOSTS.includes(url.hostname) ? image : "";
+  } catch {
+    return "";
+  }
+}
+
 function toOrder(snap: DocumentSnapshot): Order {
   const d = snap.data() ?? {};
   return {
@@ -64,7 +80,7 @@ export function cleanItems(input: unknown): OrderItem[] | null {
   for (const raw of input) {
     const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
     const qty = Number(r.qty);
-    const item = { slug: clean(r.slug), name: clean(r.name), sku: clean(r.sku, 60), size: clean(r.size, 60), qty, image: clean(r.image, 500) };
+    const item = { slug: clean(r.slug), name: clean(r.name), sku: clean(r.sku, 60), size: clean(r.size, 60), qty, image: cleanImage(r.image) };
     if (!item.slug || !item.name || !Number.isInteger(qty) || qty < 1 || qty > LIMITS.qty) return null;
     items.push(item);
   }
@@ -144,6 +160,7 @@ export async function deleteOrder(id: string): Promise<boolean> {
 
 /** Moves an order to a new step and/or saves the courier details. Each step change is added to its history. */
 export async function updateOrder(id: string, change: { status?: OrderStatus; courier?: string; trackingNo?: string; note?: string }) {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(id)) return null;
   const ref = db().collection("orders").doc(id);
   const now = new Date().toISOString();
   return db().runTransaction(async (tx) => {

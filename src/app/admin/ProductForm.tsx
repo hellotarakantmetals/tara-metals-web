@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ExternalIcon, ImageIcon } from "./AdminIcons";
 import { api, thumb, type PhotoRef } from "./client";
+import PhotoGuide from "./PhotoGuide";
 import PhotoPicker from "./PhotoPicker";
 import { ui } from "./ui";
 
@@ -180,8 +181,9 @@ export default function ProductForm({
       <div className="min-w-0 space-y-6">
       <section className={ui.card}>
         <h2 className="mb-1 text-lg font-semibold text-fg">Photos</h2>
-        <p className={`${ui.hint} mb-3 !mt-0`}>The first photo is the one customers see first.</p>
-        <PhotoPicker photos={v.photos} onChange={(photos) => set("photos", photos)} onBusyChange={setUploading} />
+        <p className={`${ui.hint} mb-3 !mt-0`}>The first photo is the one customers see first. Best size: square, 1200 × 1200 px, with the product in the centre.</p>
+        <PhotoPicker photos={v.photos} onChange={(photos) => set("photos", photos)} onBusyChange={setUploading} downloadName={id ? v.name : undefined} />
+        <PhotoGuide name={v.name} metal={v.metal} className="mt-5" />
       </section>
 
       <section className={`${ui.card} space-y-5`}>

@@ -7,7 +7,7 @@ const ASSET_ID = /^image-[A-Za-z0-9]+-\d+x\d+-[a-z0-9]+$/;
 
 /** Put a photo in one spot on the website. */
 export async function PUT(req: NextRequest) {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
   const body = (await req.json().catch(() => null)) as { slot?: unknown; assetId?: unknown } | null;
   if (typeof body?.slot !== "string" || !SLOT.test(body.slot)) return fail("Unknown photo spot.");
@@ -28,7 +28,7 @@ export async function PUT(req: NextRequest) {
 
 /** Take the photo out of a spot; the website shows the placeholder again. */
 export async function DELETE(req: NextRequest) {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
   const slot = req.nextUrl.searchParams.get("slot") ?? "";
   if (!SLOT.test(slot)) return fail("Unknown photo spot.");
@@ -43,7 +43,7 @@ export async function DELETE(req: NextRequest) {
 
 /** Change one heading. Empty puts the built-in wording back. */
 export async function PATCH(req: NextRequest) {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
   const body = (await req.json().catch(() => null)) as { key?: unknown; value?: unknown } | null;
   if (typeof body?.key !== "string" || !SLOT.test(body.key)) return fail("Unknown heading.");

@@ -4,10 +4,10 @@ import { adminConfigured, isAdmin } from "./auth";
 
 export const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
-/** Returns an error response when the caller isn't a logged-in admin, otherwise null. */
-export function deny() {
+/** Returns an error response when the caller isn't a logged-in admin, otherwise null. Always `await` it. */
+export async function deny() {
   if (!adminConfigured()) return fail("The admin isn't switched on yet. Ask your developer to finish the setup.", 503);
-  if (!isAdmin()) return fail("Your login has expired. Please log in again.", 401);
+  if (!(await isAdmin())) return fail("Your login has expired. Please log in again.", 401);
   return null;
 }
 

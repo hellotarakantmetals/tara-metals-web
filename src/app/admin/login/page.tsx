@@ -3,8 +3,8 @@ import { adminConfigured, isAdmin } from "@/lib/admin/auth";
 import { ui } from "../ui";
 import LoginForm from "./LoginForm";
 
-export default function LoginPage() {
-  if (isAdmin()) redirect("/admin");
+export default async function LoginPage() {
+  if (await isAdmin()) redirect("/admin");
   return (
     <div className="mx-auto mt-10 max-w-sm sm:mt-20">
       {/* eslint-disable-next-line @next/next/no-img-element */}

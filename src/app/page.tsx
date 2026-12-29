@@ -9,30 +9,20 @@ import { getProducts, getShopCategories } from "@/lib/catalog";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
 import { corridorPhotos, metalsGuidePhoto } from "@/lib/real-photos";
 import { fullAddress, site } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { homeLanguages, pageMetadata } from "@/lib/seo";
+import { brandTerms, englishTerms, hindiTerms, marathiTerms } from "@/data/search-terms";
 import { getFaqs, getHeroPhotos, getReviews, getSitePhotos, getSiteTexts } from "@/lib/content";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
-  title: "TARA METAL Pune | Wholesale Brass, Copper & Kansa Utensils",
+  title: "TARA METAL (Tarakant) Pune | Wholesale Brass, Copper & Kansa",
   absolute: true,
   description:
-    "Wholesale brass, copper & kansa cookware, kansa thalis, copper bottles, brass idols, samai and pooja items from TARA METAL, Guruwar Peth, Pune. Get a quote on WhatsApp.",
+    "Tarakant (TARA METAL), Guruwar Peth, Pune: wholesale brass, copper & bronze (kansa) utensils, samai, diyas, idols and pooja items. Get a quote on WhatsApp.",
   path: "/",
-  keywords: [
-    "brass utensils wholesaler Pune",
-    "copper utensils wholesaler Pune",
-    "brass utensils shop Pune",
-    "kansa thali set wholesale",
-    "brass samai Pune",
-    "brass idols supplier Pune",
-    "pooja items wholesale Pune",
-    "Guruwar Peth brass market",
-    "pital bartan",
-    "tambyachi bhandi",
-    "Tarakant Pune",
-  ],
+  languages: homeLanguages,
+  keywords: [...brandTerms, ...englishTerms, ...marathiTerms, ...hindiTerms],
 });
 
 const buyers = [
@@ -105,17 +95,17 @@ export default async function HomePage() {
       {/* ───────── HERO ───────── */}
       <section className="theme-dark relative h-[70vh] min-h-[500px] max-h-[760px] w-full overflow-hidden border-b border-fg/[0.14] bg-canvas">
         <Endless items={heroItems}>
+          <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-4">
+            <Link href="/products" className="btn-primary">
+              Shop Collection <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
           <h1 className="max-w-[22rem] text-[1.9rem] leading-[1.15] tracking-tight sm:max-w-md sm:text-[2.1rem] lg:max-w-lg lg:text-[2.6rem]">
             {/* A thin dark outline plus shadow keeps the heading readable over any photo. */}
             <span className="font-semibold text-accent [-webkit-text-stroke:0.75px_rgba(0,0,0,0.55)] [paint-order:stroke_fill] [text-shadow:0_2px_4px_rgba(0,0,0,0.8),0_0_14px_rgba(0,0,0,0.6)]">
               {t["hero-heading"]}
             </span>
           </h1>
-          <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-4">
-            <Link href="/products" className="btn-primary">
-              Shop Collection <ArrowRightIcon className="h-4 w-4" />
-            </Link>
-          </div>
         </Endless>
       </section>
 

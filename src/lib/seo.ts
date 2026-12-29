@@ -10,10 +10,22 @@ type PageMeta = {
   image?: string;
   keywords?: string[];
   noindex?: boolean;
+  /** The same page in other languages (hreflang), by language code. */
+  languages?: Record<string, string>;
+  /** Open Graph locale, for the Marathi and Hindi pages. */
+  locale?: string;
+};
+
+/** The home page and its Marathi and Hindi versions. All three pages must list the same set, or Google ignores it. */
+export const homeLanguages = {
+  en: `${site.url}/`,
+  mr: `${site.url}/mr`,
+  hi: `${site.url}/hi`,
+  "x-default": `${site.url}/`,
 };
 
 /** Consistent metadata (title, description, canonical, Open Graph, Twitter) for every page. */
-export function pageMetadata({ title, absolute, description, path, image, keywords, noindex }: PageMeta): Metadata {
+export function pageMetadata({ title, absolute, description, path, image, keywords, noindex, languages, locale = "en_IN" }: PageMeta): Metadata {
   const url = `${site.url}${path}`;
   const ogImage = image ?? "/opengraph-image";
   const fullTitle = absolute ? title : `${title} | ${site.name}`;
@@ -21,10 +33,10 @@ export function pageMetadata({ title, absolute, description, path, image, keywor
     title: absolute ? { absolute: title } : title,
     description,
     keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph: {
       type: "website",
-      locale: "en_IN",
+      locale,
       url,
       siteName: site.name,
       title: fullTitle,
@@ -69,15 +81,16 @@ export const organizationSchema = (categories: { slug: string; name: string }[] 
   openingHours: site.hours.map((h) => h.schema).filter(Boolean),
   areaServed: [{ "@type": "City", name: "Pune" }, { "@type": "State", name: "Maharashtra" }, { "@type": "Country", name: "India" }],
   knowsAbout: [
-    "Brass utensils (pital bartan)",
-    "Copper utensils (tamba)",
-    "Kansa (bronze, bell metal) utensils",
+    "Brass utensils (pital bartan, पितळी भांडी, पीतल के बर्तन)",
+    "Copper utensils (tamba, तांब्याची भांडी, तांबे के बर्तन)",
+    "Kansa (bronze, bell metal) utensils (काशाची भांडी, कांसे के बर्तन)",
     "Tin lining (kalai) for brass and copper cookware",
     "Brass idols (murti)",
-    "Brass samai and diyas",
-    "Pooja items",
+    "Brass samai and diyas (पितळी समई, पीतल का दीपक)",
+    "Pooja items (पूजा साहित्य, पूजा का सामान)",
     "Corporate and festive gifting",
   ],
+  knowsLanguage: ["en", "mr", "hi"],
   taxID: site.gstin,
   sameAs: [...Object.values(site.social).filter(Boolean), site.mapsUrl],
   ...(categories.length
@@ -108,7 +121,9 @@ export const websiteSchema = () => ({
   "@id": `${site.url}/#website`,
   url: site.url,
   name: site.name,
-  inLanguage: "en-IN",
+  // Google can show one of these as the site's name when someone searches for it.
+  alternateName: site.alternateNames,
+  inLanguage: ["en-IN", "mr-IN", "hi-IN"],
   publisher: { "@id": `${site.url}/#business` },
 });
 
@@ -147,9 +162,10 @@ export const itemListSchema = (items: { name: string; path: string; image: strin
 
 export const productSchema = (p: {
   name: string;
+  alternateName?: string;
   description: string;
   image: string;
-  sku: string;
+  sku?: string;
   metal: string;
   path: string;
   category: string;
@@ -160,6 +176,7 @@ export const productSchema = (p: {
   "@context": "https://schema.org",
   "@type": "Product",
   name: p.name,
+  alternateName: p.alternateName,
   description: p.description,
   sku: p.sku,
   material: p.metal,

@@ -3,7 +3,7 @@ import { ui } from "../ui";
 import SimpleManager from "../SimpleManager";
 
 export default async function GalleryPage() {
-  requireAdmin();
+  await requireAdmin();
   try {
     return <SimpleManager kind="gallery" items={await listGallery()} />;
   } catch (error) {

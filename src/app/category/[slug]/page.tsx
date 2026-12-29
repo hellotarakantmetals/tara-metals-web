@@ -11,7 +11,7 @@ import { getProducts, getShopCategories } from "@/lib/catalog";
 import { faqSchema, itemListSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const revalidate = 60;
 
@@ -32,7 +32,8 @@ async function load(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const data = await load(params.slug);
+  const { slug } = await params;
+  const data = await load(slug);
   if (!data) return {};
   const seo = categorySeo(data.category);
   return pageMetadata({
@@ -46,7 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const data = await load(params.slug);
+  const { slug } = await params;
+  const data = await load(slug);
   if (!data) notFound();
   const { category, categories, products } = data;
   const seo = categorySeo(category);
@@ -64,6 +66,11 @@ export default async function CategoryPage({ params }: Props) {
               {seo.intro.slice(1).map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              {seo.names && (
+                <p className="devanagari notranslate" translate="no">
+                  In Marathi: <span lang="mr">{seo.names.mr.join(", ")}</span>. In Hindi: <span lang="hi">{seo.names.hi.join(", ")}</span>.
+                </p>
+              )}
             </div>
           </div>
 

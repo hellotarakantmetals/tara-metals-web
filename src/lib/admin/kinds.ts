@@ -87,7 +87,7 @@ export const kinds: Record<KindName, Kind> = {
   },
 };
 
-export const isKind = (v: string): v is KindName => v in kinds;
+export const isKind = (v: string): v is KindName => Object.hasOwn(kinds, v);
 
 const ASSET_ID = /^image-[A-Za-z0-9]+-\d+x\d+-[a-z0-9]+$/;
 const image = (assetId: string) => ({ _type: "image", asset: { _type: "reference", _ref: assetId } });

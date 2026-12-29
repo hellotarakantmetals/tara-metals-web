@@ -3,8 +3,9 @@ import { getCategories, getMetals, getProduct, productPath, requireAdmin } from 
 import { idMatchesKind } from "@/lib/admin/kinds";
 import ProductForm from "../../ProductForm";
 
-export default async function EditProductPage({ params }: { params: { id: string } }) {
-  requireAdmin();
+export default async function EditProductPage(props: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
+  const params = await props.params;
   if (!idMatchesKind("products", params.id)) notFound();
   const [product, categories, metals] = await Promise.all([getProduct(params.id), getCategories(), getMetals()]);
   if (!product) notFound();

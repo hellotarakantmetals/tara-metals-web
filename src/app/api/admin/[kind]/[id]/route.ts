@@ -3,12 +3,13 @@ import { deny, fail, sanityMessage } from "@/lib/admin/api";
 import { idMatchesKind, isKind, kinds, parseBody } from "@/lib/admin/kinds";
 import { newId, refreshWebsite, slugify, writeClient } from "@/lib/admin/sanity";
 
-type Params = { params: { kind: string; id: string } };
+type Params = { params: Promise<{ kind: string; id: string }> };
 
 /** Change an existing item. Only the fields that are sent are changed. */
-export async function PUT(req: NextRequest, { params }: Params) {
-  const denied = deny();
+export async function PUT(req: NextRequest, props: Params) {
+  const denied = await deny();
   if (denied) return denied;
+  const params = await props.params;
   if (!isKind(params.kind) || !idMatchesKind(params.kind, params.id)) return fail("Not found.", 404);
 
   const parsed = parseBody(params.kind, await req.json().catch(() => null), false);
@@ -30,9 +31,10 @@ export async function PUT(req: NextRequest, { params }: Params) {
 }
 
 /** Duplicate a product. The copy is hidden from the website until it is edited and shown. */
-export async function POST(_req: NextRequest, { params }: Params) {
-  const denied = deny();
+export async function POST(_req: NextRequest, props: Params) {
+  const denied = await deny();
   if (denied) return denied;
+  const params = await props.params;
   if (params.kind !== "products" || !idMatchesKind("products", params.id)) return fail("Not found.", 404);
 
   const client = writeClient();
@@ -58,9 +60,10 @@ export async function POST(_req: NextRequest, { params }: Params) {
 }
 
 /** Remove an item. */
-export async function DELETE(_req: NextRequest, { params }: Params) {
-  const denied = deny();
+export async function DELETE(_req: NextRequest, props: Params) {
+  const denied = await deny();
   if (denied) return denied;
+  const params = await props.params;
   if (!isKind(params.kind) || !idMatchesKind(params.kind, params.id)) return fail("Not found.", 404);
   if (!kinds[params.kind].deletable) return fail("This can't be removed. Use “Hide” instead.", 405);
 

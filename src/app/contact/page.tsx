@@ -6,11 +6,13 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/compone
 import { fullAddress, site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
+import { brandTerms } from "@/data/search-terms";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact — TARA METAL Pune",
-  description: `Get a wholesale quote from TARA METAL on WhatsApp ${site.whatsappDisplay}, call ${site.phoneDisplay}, email ${site.email}, or visit our shop at ${site.address.street}, Pune ${site.address.postalCode}.`,
+  title: "Contact & Shop Address, Guruwar Peth, Pune",
+  description: `Visit TARA METAL (Tarakant), brass and copper utensils shop at ${site.address.street}, Pune ${site.address.postalCode}. Call or WhatsApp ${site.whatsappDisplay} for wholesale rates.`,
   path: "/contact",
+  keywords: [...brandTerms, "brass shop in Pune", "brass utensils shop in Pune", "copper utensils shop in Pune", "brass shop Guruwar Peth", "पितळी भांडी दुकान पुणे", "पीतल के बर्तन की दुकान पुणे"],
 });
 
 export default async function ContactPage() {

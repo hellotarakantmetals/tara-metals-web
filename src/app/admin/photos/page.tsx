@@ -8,7 +8,7 @@ import PhotosManager from "./PhotosManager";
 export const dynamic = "force-dynamic";
 
 export default async function SitePhotosPage() {
-  requireAdmin();
+  await requireAdmin();
   const header = (
     <PageHeader
       title="Website photos & headings"

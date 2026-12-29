@@ -3,7 +3,7 @@ import { ui } from "../ui";
 import SimpleManager from "../SimpleManager";
 
 export default async function ReviewsPage() {
-  requireAdmin();
+  await requireAdmin();
   try {
     return <SimpleManager kind="reviews" items={await listReviews()} />;
   } catch (error) {

@@ -3,7 +3,7 @@
 Wholesale website for **Tara Metals**, Guruwar Peth, Pune (Tarakant): brass, copper and kansa cookware, kitchenware, idols and pooja essentials.
 Every product has an **Enquire Now** button that opens WhatsApp **+91-9225526877** with a pre-filled message.
 
-**Stack:** Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS 3 · deployed on Vercel.
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · deployed on Vercel.
 This is the same stack as the reference site (gayatrigatividyagurukul.vercel.app) **without Firebase**: there is no database, no login and no backend. The site is fully static.
 
 ---
@@ -11,7 +11,7 @@ This is the same stack as the reference site (gayatrigatividyagurukul.vercel.app
 ## Quick start
 
 ```bash
-# Node 18.18+ (Node 20 LTS recommended)
+# Node 22.21 or newer
 npm install
 cp .env.example .env.local     # then edit values
 npm run dev                    # http://localhost:3000

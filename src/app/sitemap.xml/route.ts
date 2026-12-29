@@ -20,6 +20,8 @@ export async function GET() {
 
   const entries: Entry[] = [
     { path: "/", priority: 1, changefreq: "weekly" },
+    { path: "/mr", priority: 0.9, changefreq: "weekly" },
+    { path: "/hi", priority: 0.9, changefreq: "weekly" },
     { path: "/products", priority: 0.9, changefreq: "weekly" },
     ...categories.map((c) => ({
       path: `/category/${c.slug}`,

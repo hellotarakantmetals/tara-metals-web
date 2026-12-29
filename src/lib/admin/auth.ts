@@ -41,7 +41,7 @@ function sessionIsValid(token: string | undefined) {
   return signature.length === expected.length && crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
 }
 
-/** True when the request carries a valid admin login cookie. */
-export function isAdmin() {
-  return sessionIsValid(cookies().get(SESSION_COOKIE)?.value);
+/** True when the request carries a valid admin login cookie. Always `await` it: an un-awaited promise counts as true. */
+export async function isAdmin() {
+  return sessionIsValid((await cookies()).get(SESSION_COOKIE)?.value);
 }

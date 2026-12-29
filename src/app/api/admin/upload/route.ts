@@ -6,7 +6,7 @@ import { writeClient } from "@/lib/admin/sanity";
 const MAX_BYTES = 4_000_000;
 
 export async function POST(req: NextRequest) {
-  const denied = deny();
+  const denied = await deny();
   if (denied) return denied;
 
   const form = await req.formData().catch(() => null);

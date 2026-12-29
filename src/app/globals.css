@@ -66,6 +66,16 @@
   }
 }
 
+/* Devanagari letters hang from a connected top line: letter-spacing breaks it, and tight lines clip the vowel signs. */
+.devanagari,
+.devanagari * {
+  letter-spacing: 0 !important;
+}
+.devanagari h1,
+.devanagari h2 {
+  line-height: 1.35 !important;
+}
+
 @layer components {
   /* Full width with side padding only: no max-width, see tailwind.config.ts. */
   .container {

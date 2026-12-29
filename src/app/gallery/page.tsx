@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Gallery — Brass Idols, Lamps & Utensils",
   description: "Photos of brass idols, samai and diyas, copper and kansa utensils and corporate gift sets from TARA METAL, Guruwar Peth, Pune.",
   path: "/gallery",
+  keywords: ["brass samai photos", "brass diya designs", "brass idols Pune", "copper utensils photos", "समई फोटो", "पितळी मूर्ती", "पीतल का दीपक"],
 });
 
 export default async function GalleryPage() {

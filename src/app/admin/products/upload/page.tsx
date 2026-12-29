@@ -2,8 +2,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin/data";
 import UploadSheet from "../../UploadSheet";
 
-export default function UploadProductsPage() {
-  requireAdmin();
+export default async function UploadProductsPage() {
+  await requireAdmin();
   return (
     <div>
       <Link href="/admin" className="text-[15px] font-semibold text-burgundy">

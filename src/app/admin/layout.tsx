@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-canvas-alt/60 text-fg">
-      {isAdmin() ? <AdminShell>{children}</AdminShell> : <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">{children}</div>}
+      {(await isAdmin()) ? <AdminShell>{children}</AdminShell> : <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">{children}</div>}
     </div>
   );
 }

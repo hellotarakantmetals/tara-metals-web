@@ -31,7 +31,7 @@ export const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}${
 
 /** After any change: make the public pages rebuild so visitors see it straight away. */
 export function refreshWebsite() {
-  revalidateTag("sanity");
+  revalidateTag("sanity", { expire: 0 });
   revalidatePath("/", "layout");
 }
 

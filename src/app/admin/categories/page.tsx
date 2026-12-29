@@ -7,7 +7,7 @@ import CategoriesManager, { type CategoryRow } from "./CategoriesManager";
 export const dynamic = "force-dynamic";
 
 export default async function CategoriesPage() {
-  requireAdmin();
+  await requireAdmin();
   const header = (
     <PageHeader
       title="Categories"

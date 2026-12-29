@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Logo-engraved copper bottles, brass idols, kansa thali sets, pooja kits and Diwali hampers in bulk — wholesale rates from TARA METAL, Pune.",
   path: "/bulk-orders",
-  keywords: ["corporate gifting copper bottle", "Diwali corporate gifts brass", "brass return gifts wholesale", "logo engraved copper bottle bulk"],
+  keywords: ["corporate gifting copper bottle", "Diwali corporate gifts brass", "brass return gifts wholesale", "brass gift items in Pune", "wedding return gifts brass", "logo engraved copper bottle bulk", "पितळी भेटवस्तू", "पीतल के गिफ्ट आइटम"],
 });
 
 const programmes = [

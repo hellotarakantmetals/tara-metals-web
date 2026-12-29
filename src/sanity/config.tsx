@@ -49,7 +49,7 @@ export default defineConfig({
   // Features a shop owner doesn't need; switching them off keeps the screen simple.
   announcements: { enabled: false },
   releases: { enabled: false },
-  scheduledPublishing: { enabled: false },
+  scheduledDrafts: { enabled: false },
   tasks: { enabled: false },
   document: { comments: { enabled: false } },
   plugins: [

@@ -10,8 +10,9 @@ import DeleteOrder from "./DeleteOrder";
 
 export const dynamic = "force-dynamic";
 
-export default async function OrdersPage({ searchParams }: { searchParams: { status?: string } }) {
-  requireAdmin();
+export default async function OrdersPage(props: { searchParams: Promise<{ status?: string }> }) {
+  await requireAdmin();
+  const searchParams = await props.searchParams;
   const exportButton = (
     <a href="/api/admin/orders/export" download className={ui.btn2}>
       <DownloadIcon className="h-4 w-4" /> Export to CSV
