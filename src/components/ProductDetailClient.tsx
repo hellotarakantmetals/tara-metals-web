@@ -7,13 +7,16 @@ import AddToCartButton from "./AddToCartButton";
 import { CheckIcon, MinusIcon, PlusIcon } from "./Icons";
 import ProductImageZoom from "./ProductImageZoom";
 import SmartImage from "./SmartImage";
-import { pieces } from "@/lib/format";
+import UnitChoice from "./UnitChoice";
+import { BOX_NOTE, BOX_SIZE, minBoxes, qtyText, type Unit } from "@/lib/box";
 
 export default function ProductDetailClient({ product }: { product: StoreProduct }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string>(product.variants[0]?.id ?? "");
-  // Buyers can't order fewer than the minimum, so the quantity starts there.
-  const minQty = product.moq && product.moq > 0 ? product.moq : 1;
+  // The stepper counts boxes or single pieces, whichever the buyer picked. It starts at the minimum order.
+  const [unit, setUnit] = useState<Unit>("box");
+  const minQty = unit === "box" ? minBoxes(product.moq) : 1;
   const [quantity, setQuantity] = useState(minQty);
+  const totalPieces = unit === "box" ? quantity * BOX_SIZE : quantity;
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   const selectedVariant =
@@ -104,7 +107,26 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-7">
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Order by</p>
+          <div className="mt-3">
+            <UnitChoice
+              large
+              value={unit}
+              onChange={(u) => {
+                setUnit(u);
+                setQuantity(u === "box" ? minBoxes(product.moq) : 1);
+              }}
+              moq={product.moq}
+              label={product.name}
+            />
+          </div>
+          <p className="mt-3 text-sm text-fg/65">
+            MOQ: {qtyText(minBoxes(product.moq) * BOX_SIZE)}. {BOX_NOTE}
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-4">
           <div className="inline-flex h-12 items-center rounded-full border border-fg/15 bg-canvas-alt px-1">
             <button
               type="button"
@@ -120,7 +142,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
               max={Math.max(999, minQty)}
               value={quantity}
               onChange={(e) => setQuantity(Math.max(minQty, Math.min(Math.max(999, minQty), Number(e.target.value) || minQty)))}
-              aria-label="Quantity"
+              aria-label={unit === "box" ? "Number of boxes" : "Number of pieces"}
               className="w-12 bg-transparent text-center text-sm font-semibold text-fg focus:outline-none"
             />
             <button
@@ -136,10 +158,13 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           <AddToCartButton
             product={product}
             size={hasMultipleVariants ? selectedVariant?.title : undefined}
-            qty={quantity}
+            qty={totalPieces}
             className="min-h-[48px] flex-1 sm:flex-initial"
           />
         </div>
+        <p className="mt-3 text-sm text-fg/65" aria-live="polite">
+          You are adding: <span className="font-semibold text-fg/90">{qtyText(totalPieces)}</span>
+        </p>
 
         <dl className="mt-8 divide-y divide-fg/15 rounded-2xl border border-fg/15 bg-surface/60">
           {[
@@ -147,7 +172,7 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
             ["Sizes / capacity", product.sizes],
             ["Color", product.color],
             ["Finish", product.finish],
-            ["Minimum order", product.moq ? pieces(product.moq) : ""],
+            ["Minimum order", qtyText(minBoxes(product.moq) * BOX_SIZE)],
             ["Dispatch", "Pan-India dispatch · GST invoice with every order"],
           ]
             .filter(([, v]) => v)

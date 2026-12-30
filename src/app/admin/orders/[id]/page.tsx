@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/data";
 import { STATUS_INFO, customerWhatsappLink, formatDate } from "@/lib/orders";
 import { getOrder } from "@/lib/orders-db";
-import { pieces } from "@/lib/format";
+import { qtyText } from "@/lib/box";
 import { ExternalIcon } from "../../AdminIcons";
 import { ui } from "../../ui";
 import OrderActions from "../OrderActions";
@@ -44,7 +44,7 @@ export default async function AdminOrderPage(props: { params: Promise<{ id: stri
                   <p className="font-semibold text-fg">{i.name}</p>
                   <p className="text-sm text-fg/60">{[i.size && `Size: ${i.size}`, i.sku].filter(Boolean).join(" · ")}</p>
                 </div>
-                <span className="shrink-0 font-semibold">{pieces(i.qty)}</span>
+                <span className="shrink-0 font-semibold">{qtyText(i.qty)}</span>
               </li>
             ))}
           </ul>

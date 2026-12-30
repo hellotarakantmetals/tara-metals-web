@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { minPieces } from "@/lib/box";
 import { cart } from "@/lib/cart";
 import type { StoreProduct } from "@/lib/shopify/types";
 import { CartIcon, CheckIcon } from "./Icons";
@@ -31,7 +32,7 @@ export default function AddToCartButton({
       sku: product.sku,
       size: sizes.length ? size || sizes[0] : "",
       sizes,
-      moq: product.moq && product.moq > 0 ? product.moq : 1,
+      moq: minPieces(product.moq),
       qty,
       image: product.photo ?? product.image,
     });

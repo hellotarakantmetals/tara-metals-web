@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { cart, useCart } from "@/lib/cart";
 import type { OrderCustomer } from "@/lib/orders";
-import { pieces } from "@/lib/format";
+import { qtyText } from "@/lib/box";
 import { WhatsAppIcon } from "../Icons";
 
 const input =
@@ -133,7 +133,7 @@ export default function CheckoutForm({ initial }: { initial: OrderCustomer }) {
                 <span className="block font-semibold text-fg">{i.name}</span>
                 {i.size && <span className="text-fg/60">Size: {i.size}</span>}
               </span>
-              <span className="shrink-0 text-fg/80">{pieces(i.qty)}</span>
+              <span className="shrink-0 text-fg/80">{qtyText(i.qty)}</span>
             </li>
           ))}
         </ul>

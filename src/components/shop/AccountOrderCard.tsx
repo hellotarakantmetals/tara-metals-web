@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pieces } from "@/lib/format";
+import { qtyText } from "@/lib/box";
 import { PROGRESS, STATUS_INFO, formatDate, orderWhatsappMessage, shopWhatsappLink, type Order } from "@/lib/orders";
 import { ArrowRightIcon, TruckIcon, WhatsAppIcon } from "../Icons";
 
@@ -9,7 +9,7 @@ export default function AccountOrderCard({ order }: { order: Order }) {
   const reached = PROGRESS.indexOf(order.status);
   const shown = order.items.slice(0, 4);
   const more = order.items.length - shown.length;
-  const summary = order.items.map((i) => `${i.name}${i.size ? ` (${i.size})` : ""} × ${pieces(i.qty)}`).join(", ");
+  const summary = order.items.map((i) => `${i.name}${i.size ? ` (${i.size})` : ""} × ${qtyText(i.qty)}`).join(", ");
 
   return (
     <li className="card p-5 sm:p-6">

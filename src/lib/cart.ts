@@ -5,6 +5,7 @@
  * It is only sent to the server at checkout. Every tab sees the same cart.
  */
 import { useSyncExternalStore } from "react";
+import { minPieces } from "./box";
 
 export type CartItem = {
   slug: string;
@@ -15,7 +16,7 @@ export type CartItem = {
   /** All sizes the product comes in, so the size can be changed in the cart. */
   sizes: string[];
   qty: number;
-  /** Minimum order in pieces (1 when not set). */
+  /** Fewest pieces that can be ordered (1, unless the product needs more than one box). */
   moq: number;
   image: string;
 };
@@ -67,7 +68,8 @@ const EMPTY: CartItem[] = [];
 export const useCart = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
 const sameLine = (a: { slug: string; size: string }, b: { slug: string; size: string }) => a.slug === b.slug && a.size === b.size;
-const clampQty = (qty: number, moq: number) => Math.min(MAX_QTY, Math.max(moq, Math.round(qty) || moq));
+// Carts saved before boxes existed can hold a minimum of 2; a single piece is fine for those too.
+const clampQty = (qty: number, moq: number) => Math.min(MAX_QTY, Math.max(minPieces(moq), Math.round(qty) || minPieces(moq)));
 
 export const cart = {
   /** Adds a product; the same product and size already in the cart gets the quantity added. */

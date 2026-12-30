@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { cart, useCart } from "@/lib/cart";
-import { pieces } from "@/lib/format";
+import { BOX_NOTE, minPieces, qtyText } from "@/lib/box";
 import { CartIcon, TrashIcon } from "../Icons";
 import QtyStepper from "./QtyStepper";
 
@@ -64,9 +64,12 @@ export default function CartView() {
                 ) : i.size ? (
                   <p className="text-sm text-fg/70">Size: {i.size}</p>
                 ) : null}
-                <QtyStepper value={i.qty} min={i.moq} onChange={(n) => cart.setQty(i, n)} label={i.name} />
+                <QtyStepper value={i.qty} min={minPieces(i.moq)} onChange={(n) => cart.setQty(i, n)} label={i.name} />
               </div>
-              {i.moq > 1 && <p className="mt-2 text-xs text-fg/55">Minimum order: {pieces(i.moq)}</p>}
+              <p className="mt-2 text-xs text-fg/65">
+                {qtyText(i.qty)}
+                {minPieces(i.moq) > 1 && ` · Minimum order: ${qtyText(i.moq)}`}
+              </p>
             </div>
           </li>
         ))}
@@ -84,6 +87,9 @@ export default function CartView() {
             <dd className="font-semibold">{totalPieces}</dd>
           </div>
         </dl>
+        <p className="mt-4 text-sm text-fg/75">
+          <b>Note:</b> {BOX_NOTE}
+        </p>
         <p className="mt-4 rounded-xl bg-accent/10 p-3 text-sm text-fg/75">
           No online payment. After you place the order, send it to us on WhatsApp and we confirm the wholesale price and delivery with you.
         </p>

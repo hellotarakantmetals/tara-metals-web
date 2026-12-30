@@ -3,7 +3,7 @@
  * the order as "Waiting for confirmation" and sends the buyer to WhatsApp. The shop agrees the price there, then
  * moves the order along in the admin, and the buyer sees each step in their account.
  */
-import { pieces } from "./format";
+import { qtyText } from "./box";
 import { site } from "./site";
 
 export const ORDER_STATUSES = ["placed", "confirmed", "packed", "dispatched", "delivered", "cancelled"] as const;
@@ -63,8 +63,6 @@ export const EMPTY_CUSTOMER: OrderCustomer = { businessName: "", name: "", phone
 
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
-
-const qtyText = (n: number) => pieces(n);
 
 /** The WhatsApp message the buyer sends to confirm an order. The admin link lets the shop open it in one tap. */
 export function orderWhatsappMessage(order: Pick<Order, "id" | "number" | "items" | "customer" | "note">) {

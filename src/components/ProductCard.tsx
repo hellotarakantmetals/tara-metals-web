@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getCategorySync } from "@/lib/catalog";
-import { pieces } from "@/lib/format";
 import CardQuote from "./CardQuote";
 import SmartImage from "./SmartImage";
 
@@ -33,14 +32,11 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           <Link href={`/products/${product.slug}`} className="hover:text-fg">{product.name}</Link>
         </h3>
         <dl className="mt-3 space-y-1 text-sm text-fg/65">
-          <div className="flex gap-2"><dt className="text-fg/55">Metal:</dt><dd>{product.metal}</dd></div>
+          <div className="flex gap-3"><dt className="w-12 shrink-0 text-fg/55">Metal</dt><dd>{product.metal}</dd></div>
           {/* Products with several sizes get a size dropdown below instead. */}
           {product.variants.length <= 1 && (
-            <div className="flex gap-2"><dt className="text-fg/55">Sizes:</dt><dd className="truncate">{product.sizes}</dd></div>
+            <div className="flex gap-3"><dt className="w-12 shrink-0 text-fg/55">Size</dt><dd className="truncate">{product.sizes}</dd></div>
           )}
-          {product.moq ? (
-            <div className="flex gap-2"><dt className="text-fg/55">Min. order:</dt><dd>{pieces(product.moq)}</dd></div>
-          ) : null}
         </dl>
         <CardQuote product={product} />
       </div>
