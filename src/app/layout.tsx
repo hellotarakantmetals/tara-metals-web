@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BoxBar from "@/components/BoxBar";
+import Toaster from "@/components/Toaster";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
 import HideOnAdmin from "@/components/HideOnAdmin";
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FEF5E9",
-  colorScheme: "dark",
+  themeColor: "#F0E6D9",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -70,6 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </Script>
           )}
         </HideOnAdmin>
+        <Toaster />
         <JsonLd data={[organizationSchema(categories), websiteSchema()]} />
 
         {site.gaId && (

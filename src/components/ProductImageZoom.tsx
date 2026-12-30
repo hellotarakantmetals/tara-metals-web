@@ -28,11 +28,11 @@ export default function ProductImageZoom({ images, index, fallback }: { images: 
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="relative block aspect-square w-full cursor-zoom-in overflow-hidden border border-accent/30 bg-canvas-alt"
+        className="relative block aspect-square w-full cursor-zoom-in overflow-hidden border border-burgundy/30 bg-burgundy/[0.06]"
         aria-label={`Zoom in on ${current.alt}`}
       >
         <SmartImage key={current.url} src={current.url} fallback={fallback} alt={current.alt} priority sizes="(max-width: 1024px) 100vw, 50vw" />
-        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-burgundy/80 px-3 py-1.5 text-xs font-semibold text-bone backdrop-blur-sm">
           <SearchIcon className="h-4 w-4" />
           <span className="hidden sm:inline">Click to zoom</span>
           <span className="sm:hidden">Tap to zoom</span>
@@ -152,13 +152,13 @@ function Lightbox({ images, start, fallback, onClose }: { images: Img[]; start: 
     } else lastTap.current = now;
   };
 
-  const btn = "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-40";
+  const btn = "flex h-11 w-11 items-center justify-center rounded-full bg-bone/10 text-bone transition hover:bg-bone/20 disabled:opacity-40";
   const src = failed[img.url] ? fallback : img.url;
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`Photo: ${img.alt}`} className="fixed inset-0 z-[200] flex flex-col bg-black">
+    <div role="dialog" aria-modal="true" aria-label={`Photo: ${img.alt}`} className="fixed inset-0 z-[200] flex flex-col bg-burgundy">
       <div className="flex items-center justify-between gap-3 p-3 sm:p-4">
-        <p className="text-sm text-white/70">{many ? `${i + 1} / ${images.length}` : ""}</p>
+        <p className="text-sm text-bone/70">{many ? `${i + 1} / ${images.length}` : ""}</p>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => zoomTo(scale - 0.75)} disabled={scale <= 1} className={btn} aria-label="Zoom out">
             <MinusIcon className="h-5 w-5" />
@@ -211,7 +211,7 @@ function Lightbox({ images, start, fallback, onClose }: { images: Img[]; start: 
         )}
       </div>
 
-      <p className="px-4 pb-4 text-center text-xs text-white/60">
+      <p className="px-4 pb-4 text-center text-xs text-bone/70">
         <span className="hidden sm:inline">Double-click, scroll or use + / − to zoom · drag to move around</span>
         <span className="sm:hidden">Pinch or double-tap to zoom · drag to move{many ? " · swipe for more photos" : ""}</span>
       </p>

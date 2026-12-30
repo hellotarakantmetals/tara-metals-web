@@ -1,5 +1,6 @@
 import "server-only";
 import crypto from "node:crypto";
+import { MAX_PIECES_PER_BOX } from "@/lib/box";
 
 /** What the admin can add, change or remove, and how each field in the request is checked before it is saved. */
 type Spec = {
@@ -27,6 +28,7 @@ export const kinds: Record<KindName, Kind> = {
       { key: "metal", label: "Metal", as: "line", max: 80 },
       { key: "sizes", label: "Sizes", as: "line", max: 200 },
       { key: "unit", label: "Unit", as: "line", max: 20 },
+      { key: "piecesPerBox", label: "Pieces in one box", as: "count", max: MAX_PIECES_PER_BOX },
       { key: "moq", label: "Minimum order", as: "count" },
       { key: "color", label: "Color", as: "line", max: 80 },
       { key: "finish", label: "Finish", as: "line", max: 120 },
@@ -134,7 +136,8 @@ export function parseBody(kind: KindName, body: unknown, creating: boolean): Res
       case "count": {
         // Empty means "not set", stored as 0.
         const n = value === "" || value === null ? 0 : Number(value);
-        if (!Number.isInteger(n) || n < 0 || n > 1_000_000) return { ok: false, error: `“${spec.label}” must be a whole number.` };
+        const max = spec.max ?? 1_000_000;
+        if (!Number.isInteger(n) || n < 0 || n > max) return { ok: false, error: `“${spec.label}” must be a whole number, ${max.toLocaleString("en-IN")} at most.` };
         fields[spec.key] = n;
         break;
       }

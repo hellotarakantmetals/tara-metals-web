@@ -31,7 +31,7 @@ export default async function FaqsPage() {
             <ul className="flex gap-2 overflow-x-auto pb-2 lg:sticky lg:top-28 lg:flex-col lg:overflow-visible">
               {groups.map((g) => (
                 <li key={g} className="shrink-0">
-                  <a href={`#${slug(g)}`} className="block rounded-full border border-fg/15 px-4 py-2.5 text-sm text-fg/80 hover:border-accent hover:text-accent lg:rounded-xl">
+                  <a href={`#${slug(g)}`} className="block rounded-full border border-burgundy/20 px-4 py-2.5 text-sm text-burgundy/80 hover:border-burgundy hover:text-burgundy lg:rounded-xl">
                     {g}
                   </a>
                 </li>
@@ -41,15 +41,15 @@ export default async function FaqsPage() {
           <div className="space-y-14 lg:col-span-9">
             {groups.map((g) => (
               <div key={g} id={slug(g)}>
-                <h2 className="text-2xl text-accent md:text-3xl">{g}</h2>
-                <div className="mt-6 divide-y divide-fg/15 border-y border-fg/15">
+                <h2 className="text-2xl text-burgundy md:text-3xl">{g}</h2>
+                <div className="mt-6 divide-y divide-burgundy/20 border-y border-burgundy/20">
                   {faqs.filter((f) => f.group === g).map((f) => (
                     <details key={f.q} className="group py-5">
-                      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg text-fg marker:hidden">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg text-burgundy marker:hidden">
                         <span className="font-display">{f.q}</span>
-                        <span className="mt-1 text-xl text-accent transition group-open:rotate-45" aria-hidden>+</span>
+                        <span className="mt-1 text-xl text-burgundy transition group-open:rotate-45" aria-hidden>+</span>
                       </summary>
-                      <p className="mt-3 max-w-3xl leading-relaxed text-fg/70">{f.a}</p>
+                      <p className="mt-3 max-w-3xl leading-relaxed text-burgundy/70">{f.a}</p>
                     </details>
                   ))}
                 </div>
@@ -57,8 +57,8 @@ export default async function FaqsPage() {
             ))}
             <div className="card p-8">
               <h2 className="text-2xl">Still have a question?</h2>
-              <p className="mt-2 text-fg/70">Message or call our Pune store team during business hours.</p>
-              <Link href="/contact" className="btn-burgundy mt-6">Contact Us</Link>
+              <p className="mt-2 text-burgundy/70">Message or call our Pune store team during business hours.</p>
+              <Link href="/contact" className="btn-primary mt-6">Contact Us</Link>
             </div>
           </div>
         </div>

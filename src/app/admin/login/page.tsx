@@ -11,7 +11,7 @@ export default async function LoginPage() {
       <img src="/images/brand/tarakant-logo.svg" alt="TARA METAL" className="mx-auto mb-6 h-16 w-auto" />
       <div className={ui.card}>
         <h1 className="text-2xl">Log in</h1>
-        <p className="mt-1 text-[15px] text-fg/70">Type your password to change products and photos on your website.</p>
+        <p className="mt-1 text-[15px] text-burgundy/70">Type your password to change products and photos on your website.</p>
         {adminConfigured() ? (
           <LoginForm />
         ) : (

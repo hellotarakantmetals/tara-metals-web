@@ -3,26 +3,28 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { cart, useCart } from "@/lib/cart";
+import { boxesOf, totalText, type BoxInfo } from "@/lib/box";
+import { cart, useCart, useCartReady, useLiveBoxes } from "@/lib/cart";
 import type { OrderCustomer } from "@/lib/orders";
-import { qtyText, totalQty } from "@/lib/box";
-import { pieces } from "@/lib/format";
+import { toast } from "@/lib/toast";
 import { WhatsAppIcon } from "../Icons";
 
 const input =
-  "block w-full rounded-xl border border-fg/20 bg-canvas px-4 py-3 text-base text-fg placeholder:text-fg/40 focus:border-accent focus:outline-none";
-const label = "mb-1.5 block text-sm font-semibold text-fg";
+  "block w-full rounded-xl border border-burgundy/30 bg-bone px-4 py-3 text-base text-burgundy focus:border-burgundy focus:outline-none";
+const label = "mb-1.5 block text-sm font-semibold text-burgundy";
 
-export default function CheckoutForm({ initial }: { initial: OrderCustomer }) {
+export default function CheckoutForm({ initial, live }: { initial: OrderCustomer; live: Record<string, BoxInfo> }) {
   const router = useRouter();
   const items = useCart();
+  const ready = useCartReady();
+  useLiveBoxes(live);
   const [v, setV] = useState(initial);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const set = (k: keyof OrderCustomer) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV((all) => ({ ...all, [k]: e.target.value }));
 
-  if (items.length === 0 && !busy) {
+  if (ready && items.length === 0 && !busy) {
     return (
       <div className="card mx-auto max-w-xl p-10 text-center">
         <h2 className="text-2xl">Your cart is empty</h2>
@@ -33,6 +35,11 @@ export default function CheckoutForm({ initial }: { initial: OrderCustomer }) {
     );
   }
 
+  function fail(text: string) {
+    setError(text);
+    toast.error(text, "order");
+  }
+
   async function place(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -40,17 +47,19 @@ export default function CheckoutForm({ initial }: { initial: OrderCustomer }) {
     const res = await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: items.map(({ slug, name, sku, size, qty, image }) => ({ slug, name, sku, size, qty, image })), details: v, note }),
+      body: JSON.stringify({ items: items.map(({ slug, name, sku, size, boxes, piecesPerBox, image }) => ({ slug, name, sku, size, boxes, piecesPerBox, image })), details: v, note }),
     }).catch(() => null);
     const data = await res?.json().catch(() => ({}));
     if (res?.status === 401) {
+      toast.info("Please log in to place your order. Your cart is saved.", "order");
       router.push("/login?next=/checkout");
       return;
     }
     if (!res?.ok) {
       setBusy(false);
-      return setError(data?.error || "Your order couldn't be placed. Please check your internet and try again.");
+      return fail(data?.error || "Your order couldn't be placed. Please check your internet and try again.");
     }
+    toast.success(`Order ${data.number} placed. Now send it to us on WhatsApp.`, "order");
     router.push(`/account/orders/${data.id}?placed=1`);
     cart.clear();
   }
@@ -127,29 +136,29 @@ export default function CheckoutForm({ initial }: { initial: OrderCustomer }) {
 
       <aside className="card p-6 lg:sticky lg:top-28">
         <h2 className="text-2xl">Your order</h2>
-        <ul className="mt-4 divide-y divide-fg/[0.12] text-sm">
+        <ul className="mt-4 divide-y divide-burgundy/15 text-sm">
           {items.map((i) => (
             <li key={`${i.slug}|${i.size}`} className="flex justify-between gap-3 py-2.5">
               <span className="min-w-0">
-                <span className="block font-semibold text-fg">{i.name}</span>
-                {i.size && <span className="text-fg/60">Size: {i.size}</span>}
+                <span className="block font-semibold text-burgundy">{i.name}</span>
+                {i.size && <span className="text-burgundy/70">Size: {i.size}</span>}
               </span>
-              <span className="shrink-0 text-fg/80">{pieces(i.qty)}</span>
+              <span className="shrink-0 text-burgundy/80">{boxesOf(i.boxes, i.piecesPerBox)}</span>
             </li>
           ))}
-          <li className="flex justify-between gap-3 py-2.5 font-semibold text-fg">
+          <li className="flex justify-between gap-3 py-2.5 font-semibold text-burgundy">
             <span>Total</span>
-            <span className="text-right">{qtyText(totalQty(items))}</span>
+            <span className="text-right">{ready && totalText(items)}</span>
           </li>
         </ul>
         <Link href="/cart" className="btn-link mt-2">
           Change the cart
         </Link>
-        <p className="mt-4 rounded-xl bg-accent/10 p-3 text-sm text-fg/75">
+        <p className="mt-4 rounded-xl bg-burgundy/10 p-3 text-sm text-burgundy/80">
           No online payment. Next you&apos;ll send this order to us on WhatsApp, and we confirm the price and delivery there.
         </p>
         {error && (
-          <p role="alert" className="mt-4 rounded-xl border border-burgundy-500/30 bg-burgundy-700/10 p-3 text-sm text-burgundy-800">
+          <p className="mt-4 rounded-xl border border-red-600/30 bg-red-600/10 p-3 text-sm text-red-800">
             {error}
           </p>
         )}

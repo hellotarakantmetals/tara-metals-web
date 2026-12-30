@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { toast } from "@/lib/toast";
 
 /**
  * English / मराठी / हिंदी switcher. English is the default and needs nothing extra.
@@ -99,6 +100,7 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
     setOpen(false);
     if (code === lang) return;
     setLangCookie(code);
+    toast.afterReload("success", `Language changed to ${LANGS.find((l) => l.code === code)?.label}`);
     window.location.reload();
   }
 
@@ -113,27 +115,27 @@ export default function LanguageSwitcher({ className = "" }: { className?: strin
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Language: ${current.label}. Change language`}
-        className="inline-flex h-9 items-center gap-1 rounded-full border border-fg/20 bg-canvas px-2 text-sm min-[360px]:px-2.5 font-semibold text-fg transition hover:border-accent/60 min-[360px]:h-10 sm:h-11 sm:gap-2 sm:px-4"
+        className="inline-flex h-9 items-center gap-1 rounded-full border border-burgundy/30 bg-bone px-2 text-sm min-[360px]:px-2.5 font-semibold text-burgundy transition hover:bg-marigold hover:border-burgundy/60 min-[360px]:h-10 sm:h-11 sm:gap-2 sm:px-4"
       >
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] text-accent max-sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] text-burgundy max-sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
         </svg>
         <span className="sm:hidden">{current.short}</span>
         <span className="hidden sm:inline">{current.label}</span>
-        <svg viewBox="0 0 20 20" className={`h-4 w-4 text-fg/60 transition ${open ? "rotate-180" : ""}`} fill="currentColor" aria-hidden>
+        <svg viewBox="0 0 20 20" className={`h-4 w-4 text-burgundy/70 transition ${open ? "rotate-180" : ""}`} fill="currentColor" aria-hidden>
           <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
         </svg>
       </button>
 
       {open && (
-        <ul role="listbox" aria-label="Choose language" className="absolute right-0 top-full z-[60] mt-2 w-44 overflow-hidden rounded-2xl border border-fg/15 bg-canvas py-1.5 shadow-xl">
+        <ul role="listbox" aria-label="Choose language" className="absolute right-0 top-full z-[60] mt-2 w-44 overflow-hidden rounded-2xl border border-burgundy/20 bg-bone py-1.5 shadow-xl">
           {LANGS.map((l) => (
             <li key={l.code} role="option" aria-selected={l.code === lang}>
               <button
                 type="button"
                 onClick={() => choose(l.code)}
-                className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-[15px] transition hover:bg-accent/10 ${l.code === lang ? "font-semibold text-accent" : "text-fg"}`}
+                className={`flex w-full items-center justify-between px-4 py-2.5 text-left text-[15px] transition hover:bg-burgundy/10 ${l.code === lang ? "font-semibold text-burgundy" : "text-burgundy"}`}
               >
                 {l.label}
                 {l.code === lang && <span aria-hidden>✓</span>}

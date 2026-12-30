@@ -49,14 +49,14 @@ export default async function ProductsPage() {
             <ProductsBrowser products={products} categories={categories} />
           </Suspense>
 
-          <p className="mt-12 text-center text-sm text-fg/55">
+          <p className="mt-12 text-center text-sm text-burgundy/70">
             Handmade metalware may carry subtle artisan marks and natural variations in weight and finish.
           </p>
         </div>
       </section>
 
       {faqs.length > 0 && (
-        <section className="section bg-canvas-alt !pt-14" aria-labelledby="shop-faqs">
+        <section className="section !pt-14" aria-labelledby="shop-faqs">
           <div className="container">
             <h2 id="shop-faqs" className="mb-4 text-2xl">
               Frequently Asked Questions

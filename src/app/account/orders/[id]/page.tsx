@@ -6,11 +6,11 @@ import ProductCard from "@/components/ProductCard";
 import OrderProgress from "@/components/shop/OrderProgress";
 import { getProductsLike } from "@/lib/catalog";
 import { getCustomer } from "@/lib/customer-session";
-import { qtyText, totalQty } from "@/lib/box";
-import { pieces } from "@/lib/format";
 import {
   STATUS_INFO,
   formatDate,
+  itemQty,
+  orderQty,
   orderWhatsappMessage,
   shopWhatsappLink,
 } from "@/lib/orders";
@@ -49,12 +49,12 @@ export default async function OrderPage(props: {
         </Link>
 
         {searchParams.placed && waitingForWhatsapp && (
-          <div className="mt-6 rounded-2xl border border-accent/40 bg-accent/10 p-6 sm:p-8">
-            <p className="flex items-center gap-2 text-lg font-semibold text-fg">
-              <CheckIcon className="h-5 w-5 text-accent" /> Order {order.number}{" "}
+          <div className="mt-6 rounded-2xl border border-burgundy/40 bg-burgundy/10 p-6 sm:p-8">
+            <p className="flex items-center gap-2 text-lg font-semibold text-burgundy">
+              <CheckIcon className="h-5 w-5 text-burgundy" /> Order {order.number}{" "}
               is placed
             </p>
-            <p className="mt-2 text-fg/75">
+            <p className="mt-2 text-burgundy/80">
               One more step: send it to us on WhatsApp. We&apos;ll confirm the
               price and delivery there, and you&apos;ll see the confirmation
               here.
@@ -73,7 +73,7 @@ export default async function OrderPage(props: {
         <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl">Order {order.number}</h1>
-            <p className="mt-1 text-fg/60">
+            <p className="mt-1 text-burgundy/70">
               Placed {formatDate(order.createdAt)}
             </p>
           </div>
@@ -90,7 +90,7 @@ export default async function OrderPage(props: {
               <h2 className="mb-5 text-xl">Order status</h2>
               <OrderProgress order={order} />
               {(order.courier || order.trackingNo) && (
-                <p className="mt-6 rounded-xl bg-fg/[0.05] p-4 text-sm">
+                <p className="mt-6 rounded-xl bg-burgundy/[0.05] p-4 text-sm">
                   {order.courier && (
                     <>
                       Courier: <b>{order.courier}</b>
@@ -108,38 +108,38 @@ export default async function OrderPage(props: {
 
             <div className="card p-6">
               <h2 className="mb-3 text-xl">Products</h2>
-              <ul className="divide-y divide-fg/[0.12]">
+              <ul className="divide-y divide-burgundy/15">
                 {order.items.map((i, n) => (
                   <li key={n} className="flex items-center gap-4 py-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={i.image}
                       alt=""
-                      className="h-16 w-16 shrink-0 bg-canvas-alt object-cover"
+                      className="h-16 w-16 shrink-0 bg-burgundy/[0.06] object-cover"
                       loading="lazy"
                     />
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/products/${i.slug}`}
-                        className="font-semibold text-fg hover:text-accent"
+                        className="font-semibold text-burgundy underline-offset-4 hover:underline"
                       >
                         {i.name}
                       </Link>
-                      <p className="text-sm text-fg/60">
+                      <p className="text-sm text-burgundy/70">
                         {[i.size && `Size: ${i.size}`, i.sku]
                           .filter(Boolean)
                           .join(" · ")}
                       </p>
                     </div>
-                    <span className="shrink-0 text-sm text-fg/80">
-                      {pieces(i.qty)}
+                    <span className="shrink-0 text-sm text-burgundy/80">
+                      {itemQty(i)}
                     </span>
                   </li>
                 ))}
-                <li className="flex justify-between gap-3 pt-3 text-sm font-semibold text-fg">
+                <li className="flex justify-between gap-3 pt-3 text-sm font-semibold text-burgundy">
                   <span>Total</span>
                   <span className="text-right">
-                    {qtyText(totalQty(order.items))}
+                    {orderQty(order.items)}
                   </span>
                 </li>
               </ul>
@@ -149,7 +149,7 @@ export default async function OrderPage(props: {
           <aside className="card space-y-4 p-6 text-sm">
             <div>
               <h2 className="mb-2 text-xl">Delivery</h2>
-              <p className="text-fg/80">
+              <p className="text-burgundy/80">
                 {c.businessName && (
                   <>
                     <b>{c.businessName}</b>
@@ -172,7 +172,7 @@ export default async function OrderPage(props: {
             {order.note && (
               <div>
                 <h3 className="font-semibold">Your note</h3>
-                <p className="text-fg/75">{order.note}</p>
+                <p className="text-burgundy/80">{order.note}</p>
               </div>
             )}
             <a
@@ -197,18 +197,18 @@ export default async function OrderPage(props: {
       </section>
 
       {similar.length > 0 && (
-        <section className="border-t border-fg/[0.14] bg-canvas-alt py-14 md:py-20">
+        <section className="border-t border-burgundy/15 py-14 md:py-20">
           <div className="container">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fg/55">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-burgundy/70">
                   Order again or add to your range
                 </p>
                 <h2 className="mt-1 text-3xl">Similar products</h2>
               </div>
               <Link
                 href="/products"
-                className="text-sm text-accent hover:underline"
+                className="text-sm text-burgundy hover:underline"
               >
                 View all products
               </Link>

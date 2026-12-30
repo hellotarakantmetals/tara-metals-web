@@ -5,11 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { mainNav } from "@/lib/site";
+import { toast } from "@/lib/toast";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
 import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 
-const iconBtn = "relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-fg/15 text-fg transition hover:border-fg/40 min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11";
+const iconBtn = "relative inline-flex h-9 w-9 bg-bone hover:bg-marigold items-center justify-center rounded-full border border-bone text-burgundy transition hover:border-bone hover:bg-burgundy min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11";
 
 export default function Header() {
   const pathname = usePathname();
@@ -24,7 +25,10 @@ export default function Header() {
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
     const q = term.trim();
-    if (!q) return searchRef.current?.focus();
+    if (!q) {
+      toast.info("Type a product name to search", "search");
+      return searchRef.current?.focus();
+    }
     setSearchOpen(false);
     router.push(`/products?q=${encodeURIComponent(q)}`);
   };
@@ -54,13 +58,13 @@ export default function Header() {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-cta focus:px-4 focus:py-2 focus:text-cta-fg">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-burgundy focus:px-4 focus:py-2 focus:text-bone">
         Skip to content
       </a>
 
       <header
         className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-          scrolled ? "border-accent/20 bg-canvas/90 backdrop-blur-md" : "border-transparent bg-canvas"
+          scrolled ? "border-burgundy/20 bg-bone/90 backdrop-blur-md bg-burgundy" : "border-transparent bg-burgundy"
         }`}
       >
         <div className="container flex h-20 items-center justify-between gap-2 min-[360px]:gap-4">
@@ -73,9 +77,9 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`relative py-2 text-[13px] uppercase tracking-[0.1em] transition ${
-                      isActive(item.href) ? "text-fg" : "text-fg/70 hover:text-fg"
-                    } after:absolute after:-bottom-[1px] after:left-0 after:h-px after:bg-accent after:transition-all after:duration-300 ${
+                    className={`relative py-2 text-xs sm:text-sm xl:text-base uppercase tracking-[0.1em] transition ${
+                      isActive(item.href) ? "text-marigold" : "text-bone hover:text-marigold"
+                    } after:absolute after:-bottom-[1px] after:left-0 after:h-0.5 after:bg-marigold after:transition-all after:duration-300 ${
                       isActive(item.href) ? "after:w-full" : "after:w-0 hover:after:w-full"
                     }`}
                   >
@@ -107,7 +111,7 @@ export default function Header() {
             <Link href="/cart" className={iconBtn} aria-label={`Cart, ${items.length} ${items.length === 1 ? "item" : "items"}`}>
               <CartIcon className="h-5 w-5" />
               {items.length > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-cta px-1 text-[11px] font-bold text-cta-fg">
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-marigold px-1 text-[11px] font-bold text-burgundy">
                   {items.length > 99 ? "99+" : items.length}
                 </span>
               )}
@@ -118,7 +122,7 @@ export default function Header() {
                 setOpen((v) => !v);
                 setSearchOpen(false);
               }}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-fg/15 text-fg min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11 lg:hidden"
+              className="inline-flex h-9 w-9 items-center bg-bone hover:bg-marigold justify-center rounded-full border border-bone text-burgundy min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -129,13 +133,13 @@ export default function Header() {
         </div>
 
         {searchOpen && (
-          <div id="site-search" className="border-t border-fg/10 bg-canvas">
+          <div id="site-search" className="border-t border-burgundy/15 bg-bone">
             <form role="search" onSubmit={submitSearch} className="container flex items-center gap-2 py-3">
               <label htmlFor="site-search-input" className="sr-only">
                 Search products
               </label>
               <div className="relative flex-1">
-                <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-fg/45" />
+                <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-burgundy/70" />
                 <input
                   id="site-search-input"
                   ref={searchRef}
@@ -144,7 +148,7 @@ export default function Header() {
                   onChange={(e) => setTerm(e.target.value)}
                   onKeyDown={(e) => e.key === "Escape" && setSearchOpen(false)}
                   placeholder="Search products"
-                  className="h-12 w-full rounded-full border border-fg/20 bg-white pl-11 pr-4 text-base text-fg outline-none transition placeholder:text-fg/45 focus:border-accent"
+                  className="h-12 w-full rounded-full border border-burgundy/30 bg-bone pl-11 pr-4 text-base text-burgundy outline-none transition focus:border-burgundy"
                 />
               </div>
               <button type="submit" className="btn-primary h-12 shrink-0 !px-5 !py-0">
@@ -160,16 +164,16 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[81px] z-40 overflow-y-auto bg-canvas px-6 pb-10 pt-6 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[81px] z-40 overflow-y-auto bg-bone px-6 pb-10 pt-6 lg:hidden"
       >
         <nav aria-label="Mobile">
-          <ul className="divide-y divide-fg/[0.14] border-y border-fg/[0.14]">
+          <ul className="divide-y divide-burgundy/15 border-y border-burgundy/15">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`flex min-h-[56px] items-center font-display text-2xl ${isActive(item.href) ? "text-accent" : "text-fg"}`}
+                  className={`flex min-h-[56px] items-center font-display text-2xl ${isActive(item.href) ? "text-burgundy" : "text-burgundy"}`}
                 >
                   {item.label}
                 </Link>

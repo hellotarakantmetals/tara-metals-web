@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "@/lib/toast";
 import { CheckIcon, ExternalIcon, ImageIcon, PencilIcon, PlusIcon, TrashIcon } from "./AdminIcons";
 import { api, thumb, type PhotoRef } from "./client";
 import PageHeader, { type ShownOn } from "./PageHeader";
@@ -108,17 +109,17 @@ const config: Record<KindName, Config> = {
 function PreviewFrame({ page, children, note }: { page: string; children: React.ReactNode; note: React.ReactNode }) {
   return (
     <aside className="lg:sticky lg:top-6" aria-label="Preview">
-      <p className="mb-2 text-sm font-semibold text-fg/70">How it will look on your website</p>
-      <div className="overflow-hidden rounded-2xl border border-fg/15 bg-canvas shadow-sm">
-        <div className="flex items-center gap-1.5 border-b border-fg/10 bg-white px-3 py-2">
+      <p className="mb-2 text-sm font-semibold text-burgundy/70">How it will look on your website</p>
+      <div className="overflow-hidden rounded-2xl border border-burgundy/20 bg-bone shadow-sm">
+        <div className="flex items-center gap-1.5 border-b border-burgundy/15 bg-bone px-3 py-2">
           <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-          <span className="ml-2 truncate rounded-md bg-canvas-alt px-2.5 py-0.5 text-xs text-fg/60">{page}</span>
+          <span className="ml-2 truncate rounded-md bg-burgundy/10 px-2.5 py-0.5 text-xs text-burgundy/70">{page}</span>
         </div>
         <div className="p-4">{children}</div>
       </div>
-      <div className="mt-3 flex gap-2 text-sm text-fg/75">{note}</div>
+      <div className="mt-3 flex gap-2 text-sm text-burgundy/80">{note}</div>
     </aside>
   );
 }
@@ -151,26 +152,26 @@ function GalleryPreview({ values, tags }: { values: Values; tags: string[] }) {
     >
       <div className="mb-3 flex flex-wrap gap-1.5">
         {pills.map((p) => (
-          <span key={p} className={`rounded-full border px-3 py-1 text-xs ${p === tag ? "border-cta bg-cta text-cta-fg" : "border-fg/15 text-fg/70"}`}>
+          <span key={p} className={`rounded-full border px-3 py-1 text-xs ${p === tag ? "border-burgundy bg-burgundy text-bone" : "border-burgundy/20 text-burgundy/70"}`}>
             {p}
           </span>
         ))}
       </div>
-      <div className="overflow-hidden rounded-2xl border border-fg/10 bg-white shadow-sm">
-        <div className="relative aspect-square bg-canvas-alt">
+      <div className="overflow-hidden rounded-2xl border border-burgundy/15 bg-bone shadow-sm">
+        <div className="relative aspect-square bg-burgundy/[0.06]">
           {photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={thumb(photo.url, 600)} alt="" className={`h-full w-full ${values.square ? "object-contain" : "object-cover"}`} />
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-2 text-fg/40">
+            <div className="flex h-full flex-col items-center justify-center gap-2 text-burgundy/50">
               <ImageIcon className="h-10 w-10" />
               <span className="text-sm">Your photo appears here</span>
             </div>
           )}
         </div>
         <div className="flex items-center justify-between gap-3 px-4 py-3">
-          <span className={`text-sm ${caption ? "text-fg/90" : "text-fg/35"}`}>{caption || "Your caption"}</span>
-          <span className="shrink-0 text-[11px] uppercase tracking-widest text-accent">{tag || "Group"}</span>
+          <span className={`text-sm ${caption ? "text-burgundy" : "text-burgundy/50"}`}>{caption || "Your caption"}</span>
+          <span className="shrink-0 text-[11px] uppercase tracking-widest text-burgundy">{tag || "Group"}</span>
         </div>
       </div>
     </PreviewFrame>
@@ -200,15 +201,15 @@ function FaqPreview({ values }: { values: Values }) {
         </>
       }
     >
-      {group && <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">{group}</p>}
-      <details open className="rounded-2xl border border-fg/10 bg-white p-4 shadow-sm">
-        <summary className="flex list-none items-start justify-between gap-3 font-display text-base text-fg marker:hidden">
-          <span className={q ? "" : "text-fg/35"}>{q || "Your question"}</span>
-          <span className="text-accent" aria-hidden>
+      {group && <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-burgundy">{group}</p>}
+      <details open className="rounded-2xl border border-burgundy/15 bg-bone p-4 shadow-sm">
+        <summary className="flex list-none items-start justify-between gap-3 font-display text-base text-burgundy marker:hidden">
+          <span className={q ? "" : "text-burgundy/50"}>{q || "Your question"}</span>
+          <span className="text-burgundy" aria-hidden>
             +
           </span>
         </summary>
-        <p className={`mt-2 text-sm leading-relaxed ${a ? "text-fg/70" : "text-fg/35"}`}>{a || "Your answer"}</p>
+        <p className={`mt-2 text-sm leading-relaxed ${a ? "text-burgundy/70" : "text-burgundy/50"}`}>{a || "Your answer"}</p>
       </details>
     </PreviewFrame>
   );
@@ -230,13 +231,13 @@ function ReviewPreview({ values }: { values: Values }) {
         </>
       }
     >
-      <div className="rounded-2xl border border-fg/10 bg-white p-5 shadow-sm">
-        <p className="text-lg tracking-wider text-amber-500" aria-label={`${rating} stars`}>
+      <div className="rounded-2xl border border-burgundy/15 bg-bone p-5 shadow-sm">
+        <p className="text-lg tracking-wider text-marigold" aria-label={`${rating} stars`}>
           {"★".repeat(rating)}
-          <span className="text-fg/20">{"★".repeat(5 - rating)}</span>
+          <span className="text-burgundy/20">{"★".repeat(5 - rating)}</span>
         </p>
-        <p className={`mt-2 text-sm leading-relaxed ${text ? "text-fg/80" : "text-fg/35"}`}>{text ? `“${text}”` : "“What the customer said”"}</p>
-        <p className={`mt-3 text-sm font-semibold ${name ? "text-fg" : "text-fg/35"}`}>{name || "Customer name"}</p>
+        <p className={`mt-2 text-sm leading-relaxed ${text ? "text-burgundy/80" : "text-burgundy/50"}`}>{text ? `“${text}”` : "“What the customer said”"}</p>
+        <p className={`mt-3 text-sm font-semibold ${name ? "text-burgundy" : "text-burgundy/50"}`}>{name || "Customer name"}</p>
       </div>
     </PreviewFrame>
   );
@@ -262,12 +263,17 @@ function EntryForm({
   const [error, setError] = useState("");
   const set = (name: string, value: unknown) => setValues((all) => ({ ...all, [name]: value }));
 
+  function fail(text: string) {
+    setError(text);
+    toast.error(text, "entry");
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     for (const f of cfg.fields) {
       const v = values[f.name];
-      if ((f.type === "text" || f.type === "textarea") && !String(v ?? "").trim()) return setError(`Please fill in “${f.label}”.`);
-      if (f.type === "photo" && !v) return setError("Please add a photo.");
+      if ((f.type === "text" || f.type === "textarea") && !String(v ?? "").trim()) return fail(`Please fill in “${f.label}”.`);
+      if (f.type === "photo" && !v) return fail("Please add a photo.");
     }
     setBusy(true);
     setError("");
@@ -278,7 +284,7 @@ function EntryForm({
     }
     const res = entry ? await api("PUT", `/api/admin/${kind}/${entry._id}`, body) : await api<{ id: string }>("POST", `/api/admin/${kind}`, body);
     setBusy(false);
-    if (!res.ok) return setError(res.error);
+    if (!res.ok) return fail(res.error);
     const id = entry ? entry._id : String((res.data as { id?: string }).id ?? "");
     onDone({ id, values, isNew: !entry });
   }
@@ -296,11 +302,11 @@ function EntryForm({
             return (
               <div key={f.name}>
                 {f.type === "checkbox" ? (
-                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-fg/10 bg-canvas-alt/50 p-3.5">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-burgundy/15 bg-bone p-3.5">
                     <input type="checkbox" checked={Boolean(values[f.name])} onChange={(e) => set(f.name, e.target.checked)} className="mt-0.5 h-6 w-6 shrink-0 accent-burgundy" />
                     <span>
-                      <span className="block text-base font-semibold text-fg">{f.label}</span>
-                      {f.hint && <span className="block text-sm text-fg/60">{f.hint}</span>}
+                      <span className="block text-base font-semibold text-burgundy">{f.label}</span>
+                      {f.hint && <span className="block text-sm text-burgundy/70">{f.hint}</span>}
                     </span>
                   </label>
                 ) : (
@@ -336,8 +342,8 @@ function EntryForm({
                                 onClick={() => set(f.name, s)}
                                 className={`rounded-full border px-3 py-1 text-sm font-semibold transition ${
                                   String(values[f.name] ?? "").trim().toLowerCase() === s.toLowerCase()
-                                    ? "border-burgundy bg-burgundy text-white"
-                                    : "border-fg/15 bg-white text-fg/75 hover:border-burgundy/40"
+                                    ? "border-burgundy bg-burgundy text-bone"
+                                    : "border-burgundy/20 bg-bone text-burgundy/80 hover:border-burgundy/40"
                                 }`}
                               >
                                 {s}
@@ -360,7 +366,7 @@ function EntryForm({
                             aria-checked={Number(values[f.name]) === n}
                             aria-label={`${n} star${n > 1 ? "s" : ""}`}
                             onClick={() => set(f.name, n)}
-                            className={`h-12 w-12 rounded-xl text-3xl leading-none transition ${n <= Number(values[f.name]) ? "text-amber-500" : "text-fg/20"}`}
+                            className={`h-12 w-12 rounded-xl text-3xl leading-none transition ${n <= Number(values[f.name]) ? "text-marigold" : "text-burgundy/20"}`}
                           >
                             ★
                           </button>
@@ -378,11 +384,11 @@ function EntryForm({
       </div>
 
       {error && (
-        <p className={`${ui.error} mt-5`} role="alert">
+        <p className={`${ui.error} mt-5`}>
           {error}
         </p>
       )}
-      <div className="mt-6 flex flex-wrap gap-2 border-t border-fg/10 pt-5">
+      <div className="mt-6 flex flex-wrap gap-2 border-t border-burgundy/15 pt-5">
         <button type="submit" disabled={busy || uploading} className={ui.btn}>
           {busy ? "Saving…" : uploading ? "Uploading photo…" : "Save to website"}
         </button>
@@ -412,16 +418,16 @@ function Actions({ onEdit, onRemove, busy }: { onEdit: () => void; onRemove: () 
 function GalleryTile({ entry, fresh, busy, onEdit, onRemove }: { entry: Entry; fresh: boolean; busy: boolean; onEdit: () => void; onRemove: () => void }) {
   const image = (entry.photo as PhotoRef | null)?.url || (entry.fallbackImage as string | undefined);
   return (
-    <li className={`overflow-hidden rounded-2xl border bg-white shadow-[0_1px_3px_rgba(80,30,30,0.06)] transition ${fresh ? "border-emerald-400 ring-4 ring-emerald-100" : "border-fg/10"} ${busy ? "opacity-50" : ""}`}>
-      <button type="button" onClick={onEdit} className="relative block aspect-square w-full bg-canvas-alt" aria-label={`Edit ${String(entry.caption ?? "photo")}`}>
+    <li className={`overflow-hidden rounded-2xl border bg-bone shadow-sm transition ${fresh ? "border-emerald-400 ring-4 ring-emerald-500/20" : "border-burgundy/15"} ${busy ? "opacity-50" : ""}`}>
+      <button type="button" onClick={onEdit} className="relative block aspect-square w-full bg-burgundy/[0.06]" aria-label={`Edit ${String(entry.caption ?? "photo")}`}>
         {image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={thumb(image, 500)} alt="" className={`h-full w-full ${entry.square ? "object-contain" : "object-cover"}`} loading="lazy" />
         )}
-        {fresh && <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white shadow">Just saved</span>}
+        {fresh && <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-bone shadow">Just saved</span>}
       </button>
       <div className="p-3">
-        <p className="line-clamp-2 min-h-[2.5rem] text-[15px] font-semibold leading-snug text-fg">{String(entry.caption ?? "")}</p>
+        <p className="line-clamp-2 min-h-[2.5rem] text-[15px] font-semibold leading-snug text-burgundy">{String(entry.caption ?? "")}</p>
         <div className="mt-2.5">
           <Actions onEdit={onEdit} onRemove={onRemove} busy={busy} />
         </div>
@@ -453,7 +459,9 @@ export default function SimpleManager({ kind, items }: { kind: KindName; items: 
   function done(result: { id: string; values: Values; isNew: boolean } | null) {
     setEditing(null);
     if (result) {
-      setNotice(cfg.saved(result.values, result.isNew));
+      const saved = cfg.saved(result.values, result.isNew);
+      setNotice(saved);
+      toast.success(saved.text, "entry");
       setFreshId(result.id);
       router.refresh();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -465,7 +473,8 @@ export default function SimpleManager({ kind, items }: { kind: KindName; items: 
     setBusyId(entry._id);
     const res = await api("DELETE", `/api/admin/${kind}/${entry._id}`);
     setBusyId(null);
-    if (!res.ok) return window.alert(res.error);
+    if (!res.ok) return toast.error(res.error, "entry");
+    toast.success(`${cfg.noun[0].toUpperCase()}${cfg.noun.slice(1)} removed from your website`, "entry");
     setNotice({ text: "Removed from your website.", place: cfg.places[0] });
     setFreshId(null);
     router.refresh();
@@ -504,7 +513,7 @@ export default function SimpleManager({ kind, items }: { kind: KindName; items: 
       />
 
       {notice && (
-        <div className={`${ui.success} mb-5 flex flex-wrap items-center justify-between gap-3`} role="status">
+        <div className={`${ui.success} mb-5 flex flex-wrap items-center justify-between gap-3`}>
           <span className="inline-flex items-center gap-2 font-semibold">
             <CheckIcon className="h-5 w-5 shrink-0" /> {notice.text}
           </span>
@@ -513,7 +522,7 @@ export default function SimpleManager({ kind, items }: { kind: KindName; items: 
           </a>
         </div>
       )}
-      {notice && <p className="-mt-3 mb-5 text-sm text-fg/55">It can take up to a minute to show on the live website.</p>}
+      {notice && <p className="-mt-3 mb-5 text-sm text-burgundy/70">It can take up to a minute to show on the live website.</p>}
 
       {(editing === "new" || (kind === "gallery" && editing)) && (
         <div ref={formRef} className="mb-8 scroll-mt-20">
@@ -536,11 +545,11 @@ export default function SimpleManager({ kind, items }: { kind: KindName; items: 
               <div className="mb-3">
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <h2 className="text-2xl">{g.name}</h2>
-                  <span className="text-sm font-semibold text-fg/55">
+                  <span className="text-sm font-semibold text-burgundy/70">
                     {g.entries.length} photo{g.entries.length === 1 ? "" : "s"}
                   </span>
                 </div>
-                <p className="text-sm text-fg/55">Shown under the “{g.name}” button on the Gallery page</p>
+                <p className="text-sm text-burgundy/70">Shown under the “{g.name}” button on the Gallery page</p>
               </div>
               <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
                 {g.entries.map((entry) => (
@@ -564,25 +573,25 @@ export default function SimpleManager({ kind, items }: { kind: KindName; items: 
             return (
               <li
                 key={entry._id}
-                className={`${ui.card} flex flex-wrap items-start justify-between gap-x-4 gap-y-3 !p-4 transition ${fresh ? "!border-emerald-400 ring-4 ring-emerald-100" : ""} ${busyId === entry._id ? "opacity-50" : ""}`}
+                className={`${ui.card} flex flex-wrap items-start justify-between gap-x-4 gap-y-3 !p-4 transition ${fresh ? "!border-emerald-400 ring-4 ring-emerald-500/20" : ""} ${busyId === entry._id ? "opacity-50" : ""}`}
               >
                 <div className="min-w-0 flex-1 basis-64">
                   {kind === "faqs" ? (
                     <>
-                      {entry.group ? <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-accent">{String(entry.group)}</p> : null}
-                      <p className="text-base font-semibold text-fg">{String(entry.question ?? "")}</p>
-                      <p className="mt-1 line-clamp-2 text-sm text-fg/60">{String(entry.answer ?? "")}</p>
+                      {entry.group ? <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-burgundy">{String(entry.group)}</p> : null}
+                      <p className="text-base font-semibold text-burgundy">{String(entry.question ?? "")}</p>
+                      <p className="mt-1 line-clamp-2 text-sm text-burgundy/70">{String(entry.answer ?? "")}</p>
                     </>
                   ) : (
                     <>
-                      <p className="text-lg tracking-wider text-amber-500" aria-label={`${entry.rating} stars`}>
+                      <p className="text-lg tracking-wider text-marigold" aria-label={`${entry.rating} stars`}>
                         {"★".repeat(Number(entry.rating) || 5)}
                       </p>
-                      <p className="mt-1 line-clamp-3 text-[15px] text-fg/80">{String(entry.text ?? "")}</p>
-                      <p className="mt-1.5 text-sm font-semibold text-fg">{String(entry.name ?? "")}</p>
+                      <p className="mt-1 line-clamp-3 text-[15px] text-burgundy/80">{String(entry.text ?? "")}</p>
+                      <p className="mt-1.5 text-sm font-semibold text-burgundy">{String(entry.name ?? "")}</p>
                     </>
                   )}
-                  {fresh && <p className="mt-2 inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white">Just saved</p>}
+                  {fresh && <p className="mt-2 inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-bone">Just saved</p>}
                 </div>
                 <Actions onEdit={() => open(entry._id)} onRemove={() => remove(entry)} busy={busyId === entry._id} />
               </li>

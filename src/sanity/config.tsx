@@ -6,30 +6,30 @@ import { structureTool } from "sanity/structure";
 import { dataset, projectId } from "./env";
 import { schemaTypes } from "./schemas";
 
-const maroon = "#800000";
-const cream = "#FEF5E9";
+const burgundy = "#5A1722";
+const bone = "#F0E6D9";
 
-// Same cream and maroon as the website.
+// Same bone and burgundy as the website; the rest are Tailwind's default colours.
 const theme = buildLegacyTheme({
-  "--black": "#2B161A",
-  "--white": "#FFFCF7",
-  "--gray": "#7A6466",
-  "--gray-base": "#7A6466",
-  "--component-bg": "#FFFCF7",
-  "--component-text-color": "#2B161A",
-  "--brand-primary": maroon,
-  "--default-button-color": "#7A6466",
-  "--default-button-primary-color": maroon,
-  "--default-button-success-color": "#3F7D4E",
-  "--default-button-warning-color": "#A66B00",
-  "--default-button-danger-color": "#B42318",
-  "--state-info-color": maroon,
-  "--state-success-color": "#3F7D4E",
-  "--state-warning-color": "#A66B00",
-  "--state-danger-color": "#B42318",
-  "--main-navigation-color": maroon,
-  "--main-navigation-color--inverted": cream,
-  "--focus-color": maroon,
+  "--black": burgundy,
+  "--white": bone,
+  "--gray": "#78716C",
+  "--gray-base": "#78716C",
+  "--component-bg": bone,
+  "--component-text-color": burgundy,
+  "--brand-primary": burgundy,
+  "--default-button-color": "#78716C",
+  "--default-button-primary-color": burgundy,
+  "--default-button-success-color": "#15803D",
+  "--default-button-warning-color": "#B45309",
+  "--default-button-danger-color": "#B91C1C",
+  "--state-info-color": burgundy,
+  "--state-success-color": "#15803D",
+  "--state-warning-color": "#B45309",
+  "--state-danger-color": "#B91C1C",
+  "--main-navigation-color": burgundy,
+  "--main-navigation-color--inverted": bone,
+  "--focus-color": burgundy,
 });
 
 function Icon() {

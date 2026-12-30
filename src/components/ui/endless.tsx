@@ -154,7 +154,7 @@ export function Endless({
   return (
     <div
       ref={rootRef}
-      className={cn("relative h-full w-full select-none overflow-hidden bg-canvas", className)}
+      className={cn("relative h-full w-full select-none overflow-hidden bg-burgundy", className)}
       style={{ perspective: "1100px" }}
     >
       <div
@@ -168,7 +168,7 @@ export function Endless({
             key={`${item.src}-${index}`}
             data-endless-plane
             // Hidden until the script puts each photo in its place; it then sets the opacity itself.
-            className={cn("absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-3xl bg-canvas opacity-0 will-change-transform", PLANE_SIZE)}
+            className={cn("absolute left-1/2 top-1/2 origin-center overflow-hidden rounded-3xl bg-burgundy opacity-0 will-change-transform", PLANE_SIZE)}
             style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
           >
             <Image
@@ -179,7 +179,8 @@ export function Endless({
               // At the top of the page and always in view, so there is nothing to gain from lazy loading.
               loading="eager"
               quality={80}
-              unoptimized={item.src.startsWith("http")}
+              // Photos from the CDN are already the right size, and drawings (SVG) need no resizing.
+              unoptimized={item.src.startsWith("http") || item.src.endsWith(".svg")}
               className="object-cover"
             />
           </div>
@@ -192,7 +193,7 @@ export function Endless({
         </div>
       ) : (
         title && (
-          <h1 className="pointer-events-none absolute left-1/2 top-1/2 z-50 w-max max-w-[85vw] -translate-x-1/2 -translate-y-1/2 text-center font-display text-2xl font-semibold leading-tight tracking-[0.04em] text-fg md:text-4xl lg:text-5xl">
+          <h1 className="pointer-events-none absolute left-1/2 top-1/2 z-50 w-max max-w-[85vw] -translate-x-1/2 -translate-y-1/2 text-center font-display text-2xl font-semibold leading-tight tracking-[0.04em] text-bone md:text-4xl lg:text-5xl">
             {title.split("\n").map((line, index) => (
               <span key={index} className="block">
                 {line}
@@ -206,7 +207,7 @@ export function Endless({
         <div className="pointer-events-none absolute bottom-8 left-1/2 z-50 flex w-max max-w-[88vw] -translate-x-1/2 flex-col items-center gap-2 md:bottom-8">
           {icon}
           {caption && (
-            <p className="text-center font-sans text-xs font-medium tracking-wide text-fg/70 sm:text-sm">
+            <p className="text-center font-sans text-xs font-medium tracking-wide text-bone/70 sm:text-sm">
               {caption}
             </p>
           )}

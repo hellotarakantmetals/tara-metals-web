@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { STATUS_INFO, ORDER_STATUSES, type OrderStatus } from "@/lib/orders";
+import { toast } from "@/lib/toast";
 import { api } from "../client";
 import { ui } from "../ui";
 
@@ -20,7 +21,6 @@ export default function OrderActions({ id, status, courier: c0, trackingNo: t0 }
   const [trackingNo, setTrackingNo] = useState(t0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState("");
   const next = NEXT[status];
   // Courier details are typed while the order is packed or on its way; once it is finished they are only shown.
   const showCourier = status === "packed" || status === "dispatched";
@@ -29,24 +29,26 @@ export default function OrderActions({ id, status, courier: c0, trackingNo: t0 }
   async function save(change: { status?: OrderStatus }, done: string) {
     setBusy(true);
     setError("");
-    setSaved("");
     const res = await api("PUT", `/api/admin/orders/${id}`, { ...change, ...(showCourier ? { courier, trackingNo } : {}) });
     setBusy(false);
-    if (!res.ok) return setError(res.error);
-    setSaved(done);
+    if (!res.ok) {
+      setError(res.error);
+      return toast.error(res.error, "order");
+    }
+    toast.success(`${done}. The buyer can see it now.`, "order");
     router.refresh();
   }
 
   return (
     <section className={`${ui.card} space-y-4`}>
-      <h2 className="text-lg font-semibold text-fg">Update this order</h2>
+      <h2 className="text-lg font-semibold text-burgundy">Update this order</h2>
       {finished ? (
         <div className="space-y-1 text-sm">
-          <p className={status === "delivered" ? ui.success : "text-fg/75"}>
+          <p className={status === "delivered" ? ui.success : "text-burgundy/80"}>
             {status === "delivered" ? "This order is delivered. Nothing more to do." : "This order is cancelled."}
           </p>
           {(c0 || t0) && (
-            <p className="text-fg/75">
+            <p className="text-burgundy/80">
               {c0 && (
                 <>
                   Courier: <b>{c0}</b>
@@ -62,7 +64,7 @@ export default function OrderActions({ id, status, courier: c0, trackingNo: t0 }
           )}
         </div>
       ) : (
-        <p className="text-sm text-fg/65">The buyer sees every change in their account on the website.</p>
+        <p className="text-sm text-burgundy/70">The buyer sees every change in their account on the website.</p>
       )}
 
       {showCourier && (
@@ -96,7 +98,7 @@ export default function OrderActions({ id, status, courier: c0, trackingNo: t0 }
       </div>
 
       <details className="text-sm">
-        <summary className="cursor-pointer font-semibold text-fg/70">{finished ? "Made a mistake? Change the step" : "Change to another step or cancel"}</summary>
+        <summary className="cursor-pointer font-semibold text-burgundy/70">{finished ? "Made a mistake? Change the step" : "Change to another step or cancel"}</summary>
         <div className="mt-3 flex flex-wrap gap-2">
           {ORDER_STATUSES.filter((s) => s !== status).map((s) => (
             <button
@@ -115,12 +117,7 @@ export default function OrderActions({ id, status, courier: c0, trackingNo: t0 }
         </div>
       </details>
 
-      {saved && <p className={ui.success}>{saved}. The buyer can see it now.</p>}
-      {error && (
-        <p className={ui.error} role="alert">
-          {error}
-        </p>
-      )}
+      {error && <p className={ui.error}>{error}</p>}
     </section>
   );
 }

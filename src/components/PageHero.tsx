@@ -17,27 +17,25 @@ export default function PageHero({
 }) {
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
   return (
-    <section className="relative overflow-hidden border-b border-fg/[0.14]">
-      <div className="pointer-events-none absolute inset-0 bg-burgundy-glow" />
-      <div className="pointer-events-none absolute inset-0 bg-gold-glow opacity-40" />
-      <Mandala className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] text-accent/[0.06]" />
+    <section className="relative overflow-hidden border-b border-burgundy/15">
+      <Mandala className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] text-burgundy/[0.06]" />
       <div className="container relative py-16 md:py-24">
-        <nav aria-label="Breadcrumb" className="mb-8 text-xs uppercase tracking-[0.1em] text-fg/55">
+        <nav aria-label="Breadcrumb" className="mb-8 text-xs uppercase tracking-[0.1em] text-burgundy/70">
           <ol className="flex flex-wrap items-center gap-2">
             {trail.map((c, i) => (
               <li key={c.path} className="flex items-center gap-2">
                 {i < trail.length - 1 ? (
-                  <Link href={c.path} className="hover:text-fg">{c.name}</Link>
+                  <Link href={c.path} className="hover:text-burgundy">{c.name}</Link>
                 ) : (
-                  <span aria-current="page" className="text-fg/90">{c.name}</span>
+                  <span aria-current="page" className="text-burgundy">{c.name}</span>
                 )}
-                {i < trail.length - 1 && <span aria-hidden className="text-fg/55">/</span>}
+                {i < trail.length - 1 && <span aria-hidden className="text-burgundy/70">/</span>}
               </li>
             ))}
           </ol>
         </nav>
         <h1 className="mt-5 max-w-3xl text-[2.6rem] leading-[1.08] tracking-tight md:text-[3.4rem]">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg/70">{intro}</p>}
+        {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-burgundy/70">{intro}</p>}
         {children && <div className="mt-8">{children}</div>}
       </div>
       <JsonLd data={breadcrumbSchema(trail)} />

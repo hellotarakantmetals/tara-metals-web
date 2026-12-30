@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import CheckoutForm from "@/components/shop/CheckoutForm";
 import ShopTitle from "@/components/shop/ShopTitle";
+import { getBoxInfo } from "@/lib/catalog";
 import { getCustomer } from "@/lib/customer-session";
 import { EMPTY_CUSTOMER } from "@/lib/orders";
 import { getSavedDetails } from "@/lib/orders-db";
@@ -14,7 +15,7 @@ export default async function CheckoutPage() {
   if (!customer) redirect("/login?next=/checkout");
 
   // Details from the last order, so repeat buyers don't type them again.
-  const saved = await getSavedDetails(customer.uid).catch(() => null);
+  const [saved, live] = await Promise.all([getSavedDetails(customer.uid).catch(() => null), getBoxInfo()]);
   const initial = {
     ...EMPTY_CUSTOMER,
     name: customer.name,
@@ -27,7 +28,7 @@ export default async function CheckoutPage() {
     <>
       <ShopTitle title="Checkout" />
       <section className="container py-10 md:py-14">
-        <CheckoutForm initial={initial} />
+        <CheckoutForm initial={initial} live={live} />
       </section>
     </>
   );

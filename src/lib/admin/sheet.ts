@@ -9,6 +9,7 @@ export type PlanItem = {
   sizes: string;
   unit: string;
   moq: number;
+  piecesPerBox: number;
   color: string;
   rows: number[];
   status: "new" | "update" | "same" | "skip";
@@ -31,6 +32,7 @@ type Existing = {
   sizes: string | null;
   unit: string | null;
   moq: number | null;
+  piecesPerBox: number | null;
   color: string | null;
   sku: string | null;
   visible: boolean | null;
@@ -44,7 +46,7 @@ async function buildPlan(products: SheetProduct[]) {
   const [existing, categories] = await Promise.all([
     client.fetch<Existing[]>(
       `*[_type == "product" && ${published}] | order(_createdAt asc) {
-        _id, name, "categoryId": category._ref, description, metal, sizes, unit, moq, color, sku, visible
+        _id, name, "categoryId": category._ref, description, metal, sizes, unit, moq, piecesPerBox, color, sku, visible
       }`,
     ),
     client.fetch<{ _id: string; name: string; slug: string | null }[]>(
@@ -76,7 +78,7 @@ async function buildPlan(products: SheetProduct[]) {
   const writes: { item: PlanItem; id?: string; fields: Record<string, unknown> }[] = [];
   const seen = new Set<string>();
   const items: PlanItem[] = products.map((p) => {
-    const item: PlanItem = { name: p.name, category: p.category, sizes: p.sizes, unit: p.unit, moq: p.moq, color: p.color, rows: p.rows, status: "same", changes: [] };
+    const item: PlanItem = { name: p.name, category: p.category, sizes: p.sizes, unit: p.unit, moq: p.moq, piecesPerBox: p.piecesPerBox, color: p.color, rows: p.rows, status: "same", changes: [] };
     if (seen.has(key(p.name))) return { ...item, status: "skip", reason: "This name is already earlier in the sheet." };
     seen.add(key(p.name));
     const match = productByName.get(key(p.name));
@@ -89,6 +91,7 @@ async function buildPlan(products: SheetProduct[]) {
     if (catId) fields.category = { _type: "reference", _ref: catId };
     for (const f of ["description", "metal", "sizes", "unit", "color", "sku"] as const) if (p[f]) fields[f] = p[f];
     if (p.moq > 0) fields.moq = p.moq;
+    if (p.piecesPerBox > 0) fields.piecesPerBox = p.piecesPerBox;
 
     if (!match) {
       if (!catId) return { ...item, status: "skip", reason: "No category, so it can't be added as a new product." };

@@ -7,6 +7,7 @@ import faqsJson from "@/data/faqs.json";
 import galleryJson from "@/data/gallery.json";
 import reviewsJson from "@/data/reviews.json";
 import { dataset, apiVersion, IMPORT_MARKER_ID, projectId } from "@/sanity/env";
+import { defaultPiecesPerBox } from "./box";
 import {
   mapFallbackCategory,
   mapFallbackProduct,
@@ -78,6 +79,7 @@ type RawProduct = {
   sizes: string | null;
   unit: string | null;
   moq: number | null;
+  piecesPerBox: number | null;
   color: string | null;
   finish: string | null;
   description: string | null;
@@ -92,7 +94,7 @@ type RawProduct = {
 export async function getSanityProducts(): Promise<StoreProduct[] | null> {
   const rows = await query<RawProduct[]>(
     `*[_type == "product" && defined(name) && visible != false] | order(coalesce(order, 0) asc, _createdAt desc) {
-      _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, color, finish, description, uses, featured, inStock, fallbackImage,
+      _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, piecesPerBox, color, finish, description, uses, featured, inStock, fallbackImage,
       // Photos from the first import (17 Dec) were AI/stock stand-ins; only the owner's own uploads are shown.
       "photos": photos[asset->_createdAt >= "2026-12-18"].asset->url,
       "category": category->{ name, "slug": slug.current }
@@ -113,6 +115,7 @@ export async function getSanityProducts(): Promise<StoreProduct[] | null> {
           sizes: p.sizes || "On request",
           unit: p.unit ?? undefined,
           moq: p.moq ?? undefined,
+          piecesPerBox: p.piecesPerBox || defaultPiecesPerBox(p.name, p.category?.name ?? ""),
           color: p.color ?? undefined,
           finish: p.finish ?? "",
           description: p.description ?? "",

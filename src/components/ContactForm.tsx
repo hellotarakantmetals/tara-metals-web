@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { toast } from "@/lib/toast";
 import { MailIcon } from "./Icons";
 
 const buyerTypes = ["Individual shopper", "Retailer / shop", "Corporate gifting", "Temple / trust", "Hotel / restaurant / caterer", "Event / wedding planner", "Other"];
@@ -17,6 +18,7 @@ export default function ContactForm({ categories }: { categories: { slug: string
     e.preventDefault();
     if (!form.name.trim() || !form.message.trim()) {
       setError("Please add your name and message.");
+      toast.error("Please add your name and message.", "contact");
       return;
     }
     setError("");
@@ -29,10 +31,11 @@ export default function ContactForm({ categories }: { categories: { slug: string
     const subject = encodeURIComponent(`Store Enquiry — ${form.interest}`);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
     setSent(true);
+    toast.success("Opening your email app with your enquiry…", "contact");
   };
 
-  const field = "mt-2 w-full rounded-xl border border-fg/15 bg-canvas-alt px-4 py-3 text-base text-fg placeholder:text-fg/55 focus:border-accent focus:outline-none";
-  const label = "block text-sm text-fg/80";
+  const field = "mt-2 w-full rounded-xl border border-burgundy/20 bg-bone px-4 py-3 text-base text-burgundy focus:border-burgundy focus:outline-none";
+  const label = "block text-sm text-burgundy/80";
 
   return (
     <form onSubmit={submit} className="card space-y-5 p-6 md:p-8" noValidate>
@@ -50,17 +53,17 @@ export default function ContactForm({ categories }: { categories: { slug: string
             <option>Order support</option>
           </select>
         </label>
-        <label className={label}>Approx. quantity (optional)<input value={form.quantity} onChange={set("quantity")} className={field} placeholder="e.g. 10 pcs" /></label>
+        <label className={label}>Approx. quantity (optional)<input value={form.quantity} onChange={set("quantity")} className={field} placeholder="e.g. 10 boxes" /></label>
       </div>
       <label className={label}>How can we help? *
         <textarea required rows={4} value={form.message} onChange={set("message")} className={field} placeholder="Products, sizes, order ID, delivery date…" />
       </label>
-      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
-      {sent && <p role="status" className="text-sm text-accent">Opening your email client addressed to {site.email}.</p>}
-      <button type="submit" className="btn-burgundy w-full sm:w-auto">
+      {error && <p className="text-sm text-red-800">{error}</p>}
+      {sent && <p className="text-sm text-burgundy">Opening your email client addressed to {site.email}.</p>}
+      <button type="submit" className="btn-primary w-full sm:w-auto">
         <MailIcon className="h-4 w-4" /> Send Email Enquiry
       </button>
-      <p className="text-xs text-fg/55">Opens your email client with your details pre-filled. We don&apos;t store form data on this website.</p>
+      <p className="text-xs text-burgundy/70">Opens your email client with your details pre-filled. We don&apos;t store form data on this website.</p>
     </form>
   );
 }

@@ -47,7 +47,7 @@ export async function listProducts(q: string, page: number) {
 }
 
 export type ProductExport = Pick<ProductRow, "_id" | "name" | "slug" | "sku" | "visible" | "inStock" | "category"> &
-  Pick<ProductDetail, "metal" | "sizes" | "unit" | "moq" | "color" | "finish" | "description" | "uses" | "featured"> & {
+  Pick<ProductDetail, "metal" | "sizes" | "unit" | "moq" | "piecesPerBox" | "color" | "finish" | "description" | "uses" | "featured"> & {
     photos: string[] | null;
     _createdAt: string;
     _updatedAt: string;
@@ -57,7 +57,7 @@ export type ProductExport = Pick<ProductRow, "_id" | "name" | "slug" | "sku" | "
 export const listAllProducts = () =>
   writeClient().fetch<ProductExport[]>(
     `*[_type == "product" && ${published}] | order(coalesce(order, 0) asc, _createdAt desc) {
-      _id, _createdAt, _updatedAt, name, "slug": slug.current, sku, metal, sizes, unit, moq, color, finish, description, uses, visible, inStock, featured,
+      _id, _createdAt, _updatedAt, name, "slug": slug.current, sku, metal, sizes, unit, moq, piecesPerBox, color, finish, description, uses, visible, inStock, featured,
       "category": category->name,
       "photos": photos[defined(asset)].asset->url
     }`,
@@ -72,6 +72,7 @@ export type ProductDetail = {
   sizes: string | null;
   unit: string | null;
   moq: number | null;
+  piecesPerBox: number | null;
   color: string | null;
   finish: string | null;
   description: string | null;
@@ -86,7 +87,7 @@ export type ProductDetail = {
 export const getProduct = (id: string) =>
   writeClient().fetch<ProductDetail | null>(
     `*[_id == $id && _type == "product"][0] {
-      _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, color, finish, description, uses, visible, inStock, featured,
+      _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, piecesPerBox, color, finish, description, uses, visible, inStock, featured,
       "categoryId": category._ref,
       "photos": photos[defined(asset)] { _key, "assetId": asset._ref, "url": asset->url }
     }`,

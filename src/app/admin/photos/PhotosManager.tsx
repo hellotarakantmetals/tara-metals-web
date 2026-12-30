@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import type { SlotGroup } from "@/lib/site-photo-slots";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
 import { CameraIcon, TrashIcon } from "../AdminIcons";
@@ -16,6 +17,11 @@ export default function PhotosManager({ groups, urls, texts }: { groups: SlotGro
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
+  function fail(text: string) {
+    setError(text);
+    toast.error(text, "photos");
+  }
+
   async function replace(slot: string, files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
@@ -24,10 +30,11 @@ export default function PhotosManager({ groups, urls, texts }: { groups: SlotGro
     try {
       const photo = await uploadPhoto(file);
       const res = await api("PUT", "/api/admin/site-photos", { slot, assetId: photo.assetId });
-      if (!res.ok) setError(res.error);
-      else router.refresh();
+      if (!res.ok) return fail(res.error);
+      toast.success("Photo saved. The website shows it within a minute.", "photos");
+      router.refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "The photo could not be uploaded.");
+      fail(e instanceof Error ? e.message : "The photo could not be uploaded.");
     } finally {
       setBusy("");
     }
@@ -39,19 +46,19 @@ export default function PhotosManager({ groups, urls, texts }: { groups: SlotGro
     setError("");
     const res = await api("DELETE", `/api/admin/site-photos?slot=${encodeURIComponent(slot)}`);
     setBusy("");
-    if (!res.ok) setError(res.error);
-    else router.refresh();
+    if (!res.ok) return fail(res.error);
+    toast.success("Photo removed", "photos");
+    router.refresh();
   }
 
   async function saveText(key: string, value: string, before: string) {
     if (value.trim() === before) return;
     setError("");
     const res = await api("PATCH", "/api/admin/site-photos", { key, value });
-    if (!res.ok) setError(res.error);
-    else {
-      setSaved(key);
-      router.refresh();
-    }
+    if (!res.ok) return fail(res.error);
+    setSaved(key);
+    toast.success("Heading saved. The website shows it within a minute.", "photos");
+    router.refresh();
   }
   const [saved, setSaved] = useState("");
 
@@ -90,7 +97,7 @@ export default function PhotosManager({ groups, urls, texts }: { groups: SlotGro
               const url = urls[s.id];
               return (
                 <div key={s.id} className="flex flex-col gap-2">
-                  <div className={`relative overflow-hidden border border-black/10 bg-[#ece6dc] ${shapeClass[s.shape]}`}>
+                  <div className={`relative overflow-hidden border border-burgundy/15 bg-bone ${shapeClass[s.shape]}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={url ? `${url}?w=600&auto=format` : PLACEHOLDER} alt="" className="absolute inset-0 h-full w-full object-cover" />
                   </div>

@@ -269,7 +269,7 @@ export function TiltedGridHero({
               {Array.from({ length: SLICES }, (_, k) => (
                 <div
                   key={k}
-                  className="absolute top-0 overflow-hidden bg-surface"
+                  className="absolute top-0 overflow-hidden bg-bone"
                   style={{
                     // Every strip starts at the tile's centre and is turned
                     // round the axis to its own place on the arc.

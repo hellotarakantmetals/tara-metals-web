@@ -7,7 +7,7 @@ import { toXlsx, type Cell, type Column } from "./xlsx";
 const yesNo = (v: boolean) => (v ? "Yes" : "No");
 
 /**
- * Every product, hidden ones too, as an Excel file. The first ten columns have the headings "Upload Excel" reads
+ * Every product, hidden ones too, as an Excel file. The first eleven columns have the headings "Upload Excel" reads
  * (src/lib/sheet-import.ts), so the file can be changed and uploaded again; the rest are for information.
  */
 export async function productsWorkbook(): Promise<Buffer> {
@@ -22,7 +22,8 @@ export async function productsWorkbook(): Promise<Buffer> {
     { heading: "Metal", width: 16 },
     { heading: "Sizes", width: 24 },
     { heading: "Unit", width: 8 },
-    { heading: "MOQ", width: 8 },
+    { heading: "Pieces per box", width: 14 },
+    { heading: "MOQ (pieces)", width: 13 },
     { heading: "Color", width: 14 },
     { heading: "Product code", width: 15 },
     { heading: "Finish", width: 20 },
@@ -44,6 +45,7 @@ export async function productsWorkbook(): Promise<Buffer> {
     p.metal ?? "",
     p.sizes ?? "",
     p.unit ?? "",
+    p.piecesPerBox || "", // empty: the website uses 1 for bottles, 2 for everything else
     p.moq || "",
     p.color ?? "",
     p.sku ?? "",

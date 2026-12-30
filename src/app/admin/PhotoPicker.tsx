@@ -1,9 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "@/lib/toast";
 import { CameraIcon, DownloadIcon } from "./AdminIcons";
 import { downloadUrl, thumb, uploadPhoto, type PhotoRef } from "./client";
 import { ui } from "./ui";
+
+/** The photos here are part of a form, so nothing on the website changes until it is saved. */
+const SAVE_NOTE = "Press Save to update your website.";
 
 /** Add, remove and reorder photos. The first photo is the main one. */
 export default function PhotoPicker({
@@ -27,7 +31,9 @@ export default function PhotoPicker({
   const [errors, setErrors] = useState<string[]>([]);
   // The latest list, so photos that finish uploading one after another don't overwrite each other.
   const latest = useRef(photos);
-  latest.current = photos;
+  useEffect(() => {
+    latest.current = photos;
+  }, [photos]);
 
   async function add(files: FileList | null) {
     if (!files?.length) return;
@@ -36,16 +42,23 @@ export default function PhotoPicker({
     setUploading((n) => n + list.length);
     onBusyChange?.(true);
     let pending = list.length;
+    let added = 0;
+    let failed = "";
     await Promise.all(
       list.map(async (file) => {
         try {
           const photo = await uploadPhoto(file);
-          if (multiple && latest.current.some((x) => x.assetId === photo.assetId)) return; // the same photo twice
+          if (multiple && latest.current.some((x) => x.assetId === photo.assetId)) {
+            toast.info("That photo is already added", "photo");
+            return;
+          }
           const next = multiple ? [...latest.current, photo] : [photo];
           latest.current = next;
           onChange(next);
+          added++;
         } catch (e) {
-          setErrors((all) => [...all, e instanceof Error ? e.message : "The photo could not be uploaded."]);
+          failed = e instanceof Error ? e.message : "The photo could not be uploaded.";
+          setErrors((all) => [...all, failed]);
         } finally {
           pending--;
           setUploading((n) => n - 1);
@@ -54,16 +67,25 @@ export default function PhotoPicker({
       }),
     );
     if (input.current) input.current.value = "";
+    if (added) toast.success(`${added} ${added === 1 ? "photo" : "photos"} added. ${SAVE_NOTE}`, "photo");
+    if (failed) toast.error(failed, "photo-failed");
   }
 
-  const makeMain = (i: number) => onChange([photos[i], ...photos.filter((_, j) => j !== i)]);
-  const remove = (i: number) => onChange(photos.filter((_, j) => j !== i));
+  const makeMain = (i: number) => {
+    onChange([photos[i], ...photos.filter((_, j) => j !== i)]);
+    toast.success(`Main photo changed. ${SAVE_NOTE}`, "photo");
+  };
+  const remove = (i: number) => {
+    onChange(photos.filter((_, j) => j !== i));
+    toast.success(`Photo removed. ${SAVE_NOTE}`, "photo");
+  };
   const hasPhotos = photos.length > 0;
   const [downloading, setDownloading] = useState(false);
 
   /** Each photo gets its own hidden frame, so the downloads don't cancel each other and the page keeps its unsaved changes. */
   function downloadAll() {
     setDownloading(true);
+    toast.info(`Downloading ${photos.length} photos…`, "photo");
     photos.forEach((p, i) => {
       const frame = document.createElement("iframe");
       frame.hidden = true;
@@ -79,12 +101,12 @@ export default function PhotoPicker({
       {hasPhotos && (
         <ul className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {photos.map((p, i) => (
-            <li key={p.assetId} className="overflow-hidden rounded-xl border border-fg/15 bg-white">
-              <div className="relative aspect-square bg-canvas-alt">
+            <li key={p.assetId} className="overflow-hidden rounded-xl border border-burgundy/20 bg-bone">
+              <div className="relative aspect-square bg-burgundy/[0.06]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={thumb(p.url, 400)} alt="" className="h-full w-full object-cover" />
                 {i === 0 && multiple && (
-                  <span className="absolute left-2 top-2 rounded-full bg-burgundy px-2.5 py-1 text-xs font-semibold text-white">Main photo</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-burgundy px-2.5 py-1 text-xs font-semibold text-bone">Main photo</span>
                 )}
               </div>
               <div className="flex flex-wrap gap-1 p-1.5">
@@ -99,12 +121,13 @@ export default function PhotoPicker({
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Download photo ${i + 1}`}
+                    data-toast={`Downloading photo ${i + 1}…`}
                     className="inline-flex min-h-[40px] flex-auto items-center justify-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-burgundy hover:bg-burgundy/10"
                   >
                     <DownloadIcon className="h-4 w-4" /> Download
                   </a>
                 )}
-                <button type="button" onClick={() => remove(i)} className="min-h-[40px] flex-auto rounded-lg px-1 text-sm font-semibold text-red-800 hover:bg-red-50">
+                <button type="button" onClick={() => remove(i)} className="min-h-[40px] flex-auto rounded-lg px-1 text-sm font-semibold text-red-800 hover:bg-red-600/10">
                   Remove
                 </button>
               </div>
@@ -127,7 +150,7 @@ export default function PhotoPicker({
           <span className="text-base font-semibold">
             {uploading ? `Uploading ${uploading} photo${uploading > 1 ? "s" : ""}…` : addLabel ?? (multiple ? "Tap to add photos" : "Tap to add a photo")}
           </span>
-          {!uploading && <span className="text-sm text-fg/55">From your phone or computer. Big photos are made smaller automatically.</span>}
+          {!uploading && <span className="text-sm text-burgundy/70">From your phone or computer. Big photos are made smaller automatically.</span>}
         </label>
       )}
       {downloadName !== undefined && photos.length > 1 && (
