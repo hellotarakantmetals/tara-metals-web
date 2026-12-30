@@ -111,7 +111,6 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">Order by</p>
           <div className="mt-3">
             <UnitChoice
-              large
               value={unit}
               onChange={(u) => {
                 setUnit(u);

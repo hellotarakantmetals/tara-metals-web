@@ -6,7 +6,8 @@ import ProductCard from "@/components/ProductCard";
 import OrderProgress from "@/components/shop/OrderProgress";
 import { getProductsLike } from "@/lib/catalog";
 import { getCustomer } from "@/lib/customer-session";
-import { qtyText } from "@/lib/box";
+import { qtyText, totalQty } from "@/lib/box";
+import { pieces } from "@/lib/format";
 import {
   STATUS_INFO,
   formatDate,
@@ -131,10 +132,16 @@ export default async function OrderPage(props: {
                       </p>
                     </div>
                     <span className="shrink-0 text-sm text-fg/80">
-                      {qtyText(i.qty)}
+                      {pieces(i.qty)}
                     </span>
                   </li>
                 ))}
+                <li className="flex justify-between gap-3 pt-3 text-sm font-semibold text-fg">
+                  <span>Total</span>
+                  <span className="text-right">
+                    {qtyText(totalQty(order.items))}
+                  </span>
+                </li>
               </ul>
             </div>
           </div>

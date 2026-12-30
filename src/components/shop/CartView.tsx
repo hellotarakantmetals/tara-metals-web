@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { cart, useCart } from "@/lib/cart";
-import { BOX_NOTE, minPieces, qtyText } from "@/lib/box";
+import { BOX_NOTE, minPieces, missingPieces, qtyText, totalQty } from "@/lib/box";
+import { pieces } from "@/lib/format";
 import { CartIcon, TrashIcon } from "../Icons";
 import QtyStepper from "./QtyStepper";
 
 export default function CartView() {
   const items = useCart();
-  const totalPieces = items.reduce((n, i) => n + i.qty, 0);
+  const totalPieces = totalQty(items);
 
   if (items.length === 0) {
     return (
@@ -66,10 +67,7 @@ export default function CartView() {
                 ) : null}
                 <QtyStepper value={i.qty} min={minPieces(i.moq)} onChange={(n) => cart.setQty(i, n)} label={i.name} />
               </div>
-              <p className="mt-2 text-xs text-fg/65">
-                {qtyText(i.qty)}
-                {minPieces(i.moq) > 1 && ` · Minimum order: ${qtyText(i.moq)}`}
-              </p>
+              {minPieces(i.moq) > 1 && <p className="mt-2 text-xs text-fg/65">Minimum order: {pieces(i.moq)}</p>}
             </div>
           </li>
         ))}
@@ -82,13 +80,14 @@ export default function CartView() {
             <dt className="text-fg/60">Products</dt>
             <dd className="font-semibold">{items.length}</dd>
           </div>
-          <div className="flex justify-between">
-            <dt className="text-fg/60">Total pieces</dt>
-            <dd className="font-semibold">{totalPieces}</dd>
+          <div className="flex justify-between gap-3">
+            <dt className="text-fg/60">Total</dt>
+            <dd className="text-right font-semibold">{qtyText(totalPieces)}</dd>
           </div>
         </dl>
         <p className="mt-4 text-sm text-fg/75">
           <b>Note:</b> {BOX_NOTE}
+          {missingPieces(totalPieces) > 0 && ` Add any ${missingPieces(totalPieces)} more to complete your box.`}
         </p>
         <p className="mt-4 rounded-xl bg-accent/10 p-3 text-sm text-fg/75">
           No online payment. After you place the order, send it to us on WhatsApp and we confirm the wholesale price and delivery with you.

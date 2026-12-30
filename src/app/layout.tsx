@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BoxBar from "@/components/BoxBar";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
 import HideOnAdmin from "@/components/HideOnAdmin";
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <HideOnAdmin>
           <Footer />
           <WhatsAppFloat />
+          <BoxBar />
           {process.env.VERCEL_ENV === "production" && (
             <Script id="microsoft-clarity" strategy="afterInteractive">
               {`(function(c,l,a,r,i,t,y){

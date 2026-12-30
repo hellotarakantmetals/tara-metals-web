@@ -3,7 +3,8 @@
  * the order as "Waiting for confirmation" and sends the buyer to WhatsApp. The shop agrees the price there, then
  * moves the order along in the admin, and the buyer sees each step in their account.
  */
-import { qtyText } from "./box";
+import { qtyText, totalQty } from "./box";
+import { pieces } from "./format";
 import { site } from "./site";
 
 export const ORDER_STATUSES = ["placed", "confirmed", "packed", "dispatched", "delivered", "cancelled"] as const;
@@ -70,7 +71,8 @@ export function orderWhatsappMessage(order: Pick<Order, "id" | "number" | "items
   const lines = [
     `Hello TARA METAL, I've placed order ${order.number} on your website. Please confirm it.`,
     ``,
-    ...order.items.map((i, n) => `${n + 1}. ${i.name}${i.sku ? ` (${i.sku})` : ""}${i.size ? ` · Size: ${i.size}` : ""} · Qty: ${qtyText(i.qty)}`),
+    ...order.items.map((i, n) => `${n + 1}. ${i.name}${i.sku ? ` (${i.sku})` : ""}${i.size ? ` · Size: ${i.size}` : ""} · Qty: ${pieces(i.qty)}`),
+    `Total: ${qtyText(totalQty(order.items))}`,
     ``,
     c.businessName ? `Business: ${c.businessName}` : null,
     `Name: ${c.name} · Phone: ${c.phone}`,

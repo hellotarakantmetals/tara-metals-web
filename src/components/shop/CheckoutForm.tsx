@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { cart, useCart } from "@/lib/cart";
 import type { OrderCustomer } from "@/lib/orders";
-import { qtyText } from "@/lib/box";
+import { qtyText, totalQty } from "@/lib/box";
+import { pieces } from "@/lib/format";
 import { WhatsAppIcon } from "../Icons";
 
 const input =
@@ -133,9 +134,13 @@ export default function CheckoutForm({ initial }: { initial: OrderCustomer }) {
                 <span className="block font-semibold text-fg">{i.name}</span>
                 {i.size && <span className="text-fg/60">Size: {i.size}</span>}
               </span>
-              <span className="shrink-0 text-fg/80">{qtyText(i.qty)}</span>
+              <span className="shrink-0 text-fg/80">{pieces(i.qty)}</span>
             </li>
           ))}
+          <li className="flex justify-between gap-3 py-2.5 font-semibold text-fg">
+            <span>Total</span>
+            <span className="text-right">{qtyText(totalQty(items))}</span>
+          </li>
         </ul>
         <Link href="/cart" className="btn-link mt-2">
           Change the cart

@@ -5,10 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "@/lib/cart";
 import { mainNav } from "@/lib/site";
-import { CART_ADDED_EVENT } from "./AddToCartButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
-import { CartIcon, CheckIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
+import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./Icons";
 
 const iconBtn = "relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-fg/15 text-fg transition hover:border-fg/40 min-[360px]:h-10 min-[360px]:w-10 sm:h-11 sm:w-11";
 
@@ -17,7 +16,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const items = useCart();
-  const [added, setAdded] = useState("");
   const router = useRouter();
   const [searchOpen, setSearchOpen] = useState(false);
   const [term, setTerm] = useState("");
@@ -34,21 +32,6 @@ export default function Header() {
   useEffect(() => {
     if (searchOpen) searchRef.current?.focus();
   }, [searchOpen]);
-
-  // "Added to cart" note under the cart icon for a few seconds.
-  useEffect(() => {
-    let timer: number | undefined;
-    const onAdded = (e: Event) => {
-      setAdded((e as CustomEvent<{ name: string }>).detail?.name ?? "Product");
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setAdded(""), 3500);
-    };
-    window.addEventListener(CART_ADDED_EVENT, onAdded);
-    return () => {
-      window.removeEventListener(CART_ADDED_EVENT, onAdded);
-      window.clearTimeout(timer);
-    };
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -129,19 +112,6 @@ export default function Header() {
                 </span>
               )}
             </Link>
-            {added && (
-              <div role="status" className="absolute right-0 top-full z-50 mt-3 w-72 rounded-xl border border-fg/15 bg-canvas p-4 text-sm shadow-lift">
-                <p className="flex items-start gap-2 text-fg">
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <span>
-                    <b className="font-semibold">Added to cart:</b> {added}
-                  </span>
-                </p>
-                <Link href="/cart" className="btn-primary mt-3 w-full !py-2.5">
-                  View cart
-                </Link>
-              </div>
-            )}
             <button
               type="button"
               onClick={() => {

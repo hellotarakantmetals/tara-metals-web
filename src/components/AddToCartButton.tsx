@@ -6,8 +6,9 @@ import { cart } from "@/lib/cart";
 import type { StoreProduct } from "@/lib/shopify/types";
 import { CartIcon, CheckIcon } from "./Icons";
 
-/** Fired after something is added, so the header can say "Added to cart". */
+/** Fired after something is added, so the bar at the bottom of the page can show what is in the box. */
 export const CART_ADDED_EVENT = "tm:cart-added";
+export type CartAdded = { slug: string; size: string };
 
 /** Adds a product (in the chosen size and quantity) to the cart. */
 export default function AddToCartButton({
@@ -26,18 +27,19 @@ export default function AddToCartButton({
   const disabled = !product.availableForSale;
 
   function add() {
+    const chosen = sizes.length ? size || sizes[0] : "";
     cart.add({
       slug: product.slug,
       name: product.name,
       sku: product.sku,
-      size: sizes.length ? size || sizes[0] : "",
+      size: chosen,
       sizes,
       moq: minPieces(product.moq),
       qty,
       image: product.photo ?? product.image,
     });
     setAdded(true);
-    window.dispatchEvent(new CustomEvent(CART_ADDED_EVENT, { detail: { name: product.name } }));
+    window.dispatchEvent(new CustomEvent<CartAdded>(CART_ADDED_EVENT, { detail: { slug: product.slug, size: chosen } }));
     window.setTimeout(() => setAdded(false), 1800);
   }
 
