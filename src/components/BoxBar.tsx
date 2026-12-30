@@ -46,6 +46,13 @@ export default function BoxBar() {
   }, [shown]);
 
   const full = Math.floor(total / BOX_SIZE);
+  const extra = total % BOX_SIZE;
+  // Full boxes are named before the missing piece, so a buyer who just added a whole box sees that it counted.
+  const [title, detail] = complete
+    ? [full === 1 ? "1 box added to cart" : `${boxes(full)} in your cart`, "MOQ complete!"]
+    : full
+      ? [`${boxes(full)} complete + ${extra} extra item`, `Add any ${missing} more to fill the next box`]
+      : [`Add any ${missing} more to complete your box`, `Your box has ${extra} of ${BOX_SIZE} items`];
   const action = "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-canvas px-3 text-[13px] font-semibold text-accent transition hover:bg-surface sm:px-4 sm:text-sm";
 
   return (
@@ -63,10 +70,10 @@ export default function BoxBar() {
           </span>
           <p className="min-w-0 flex-1 leading-tight">
             <span className="block text-[13px] font-semibold sm:text-sm">
-              {complete ? (full === 1 ? "1 box added to cart" : `${boxes(full)} in your cart`) : `Add any ${missing} more to complete your box`}
+              {title}
             </span>
             {/* Left out on phones, so the bar stays two lines tall. */}
-            <span className={`mt-0.5 truncate text-xs opacity-75 ${complete ? "block" : "hidden sm:block"}`}>{complete ? "MOQ complete!" : `Your box has ${BOX_SIZE - missing} of ${BOX_SIZE} items`}</span>
+            <span className={`mt-0.5 truncate text-xs opacity-75 ${complete ? "block" : "hidden sm:block"}`}>{detail}</span>
           </p>
           {complete ? (
             <Link href="/cart" className={action}>

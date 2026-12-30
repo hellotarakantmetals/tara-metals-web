@@ -70,10 +70,12 @@ export default function SizePicker({ options, value, onChange, label }: { option
         aria-activedescendant={open ? `${id}-${active}` : undefined}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
-        className={`inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-fg/90 transition ${open ? "bg-accent/[0.12]" : "bg-accent/[0.06] hover:bg-accent/[0.12]"}`}
+        className={`flex h-10 w-full items-center justify-between gap-1 rounded-full pl-3 pr-2.5 text-sm font-medium text-fg/90 transition ${open ? "bg-accent/[0.12]" : "bg-accent/[0.06] hover:bg-accent/[0.12]"}`}
       >
-        {value}
-        <svg aria-hidden viewBox="0 0 12 12" className={`h-2.5 w-2.5 text-accent transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <span className="min-w-0 truncate">
+          <span className="font-normal text-fg/55">Size</span> {value}
+        </span>
+        <svg aria-hidden viewBox="0 0 12 12" className={`h-2.5 w-2.5 shrink-0 text-accent transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
           <path d="M2 4l4 4 4-4" />
         </svg>
       </button>
@@ -83,7 +85,7 @@ export default function SizePicker({ options, value, onChange, label }: { option
           id={`${id}-list`}
           role="listbox"
           aria-label={`Sizes of ${label}`}
-          className="absolute bottom-full left-0 z-30 mb-2 max-h-52 min-w-[8.5rem] overflow-y-auto overscroll-contain rounded-2xl bg-canvas p-1.5 text-left text-sm shadow-[0_16px_40px_-10px_rgba(60,0,0,0.35)] ring-1 ring-fg/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="absolute bottom-full left-0 z-30 mb-2 max-h-52 min-w-full overflow-y-auto overscroll-contain rounded-2xl bg-canvas p-1.5 text-left text-sm shadow-[0_16px_40px_-10px_rgba(60,0,0,0.35)] ring-1 ring-fg/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {options.map((o, i) => {
             const selected = o.title === value;
