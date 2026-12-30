@@ -31,7 +31,7 @@ npm run dev                    # http://localhost:3000
 tara-metals/
 ├── .env.example            ← all settings (WhatsApp number, domain, maps, socials, GA)
 ├── next.config.mjs         ← image hosts, security headers
-├── tailwind.config.ts      ← brand theme: cream, burgundy, black (+ gold on dark zones); colours are CSS variables in globals.css
+├── tailwind.config.ts      ← brand theme: burgundy, bone and marigold; colours are CSS variables in globals.css
 ├── public/images/          ← product, gallery and brand artwork (replace with real photos)
 ├── docs/                   ← plan, research, structure, content, SEO, deployment, QA
 └── src/

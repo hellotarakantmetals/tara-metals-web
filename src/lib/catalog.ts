@@ -13,6 +13,7 @@ import {
   type FallbackProductJson,
 } from "./shopify/mappers";
 import type { StoreCollection, StoreProduct } from "./shopify/types";
+import { boxInfo, type BoxInfo } from "./box";
 import { getSanityCategories, getSanityProducts } from "./content";
 
 export type Category = StoreCollection;
@@ -59,6 +60,11 @@ export async function getProducts(): Promise<StoreProduct[]> {
     }
   }
   return (await getSanityProducts()) ?? fallbackProducts;
+}
+
+/** The box size and minimum order of every product, by slug: what the cart and new orders are counted with. */
+export async function getBoxInfo(): Promise<Record<string, BoxInfo>> {
+  return Object.fromEntries((await getProducts()).map((p) => [p.slug, boxInfo(p)]));
 }
 
 export async function getProduct(slug: string): Promise<StoreProduct | undefined> {

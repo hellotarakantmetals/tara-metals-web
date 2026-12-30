@@ -47,7 +47,10 @@ export const fixedGroups: SlotGroup[] = [
     where: "Home page and About page",
     href: "/about",
     size: "Square photo, 1200 × 1200, item in the centre",
-    texts: [{ key: "legacy-heading", label: "Heading next to the dish", default: "Makers of premium kitchen essentials" }],
+    texts: [
+      { key: "legacy-heading", label: "Heading next to the dish", default: "products crafted by professional artisans" },
+      { key: "legacy-subheading", label: "Subheading next to the dish", default: "Makers of premium kitchen essentials since 2000" },
+    ],
     slots: [{ id: "dish", label: "Dish", shape: "round" }],
   },
   {
@@ -71,13 +74,14 @@ fixedGroups.unshift({
   slots: [],
   texts: [
     { key: "hero-heading", label: "Big heading on the top banner", default: "Brass, Copper & Kansa" },
-    { key: "shop-heading", label: "Shop section heading", default: "What are you shopping for today?" },
-    { key: "shop-subheading", label: "Shop section line below", default: "Find the right piece for your kitchen, table and mandir" },
+    { key: "shop-heading", label: "Shop section heading", default: "Bulk Orders Only" },
+    { key: "shop-subheading", label: "Shop section line below", default: "Select from our range of premium products" },
     { key: "categories-heading", label: "Categories heading", default: "Everything TARA METAL Offers" },
     { key: "reviews-heading", label: "Reviews heading", default: "Customers Are Saying" },
     { key: "buyers-heading", label: "Who we supply heading", default: "Crafted for homes, temples & businesses" },
     { key: "steps-heading", label: "How it works heading", default: "From our store to your doorstep" },
     { key: "faq-heading", label: "Questions heading", default: "Common questions" },
+    
   ],
 });
 fixedGroups.push(
@@ -86,7 +90,7 @@ fixedGroups.push(
     where: "Home page",
     href: "/",
     size: "Wide photo, 1600 × 1200",
-    texts: [{ key: "metals-heading", label: "Heading", default: "Cook in brass. Eat in kansa. Drink from copper." }],
+    texts: [{ key: "metals-heading", label: "Heading", default: "Cook in brass, Eat in kansa, & Drink from copper" }],
     slots: [{ id: "metals-guide", label: "Photo", shape: "wide" }],
   },
   {

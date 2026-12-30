@@ -48,17 +48,17 @@ export default async function AccountPage() {
   return (
     <>
       {/* Header: who is logged in, how, and their order counts */}
-      <div className="border-b border-fg/[0.14] bg-canvas-alt/40">
+      <div className="border-b border-burgundy/15 bg-bone">
         <div className="container py-8 md:py-12">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="flex min-w-0 items-center gap-4 sm:gap-5">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xl text-canvas sm:h-16 sm:w-16 sm:text-2xl">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-burgundy font-display text-xl text-bone sm:h-16 sm:w-16 sm:text-2xl">
                 {initials(name || saved?.businessName || "") || "TM"}
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fg/55">My account</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-burgundy/70">My account</p>
                 <h1 className="text-3xl md:text-4xl">{firstName ? `Namaste, ${firstName}` : "Namaste"}</h1>
-                <p className="mt-1 flex items-center gap-1.5 truncate text-sm text-fg/65">
+                <p className="mt-1 flex items-center gap-1.5 truncate text-sm text-burgundy/70">
                   {customer.phone ? <PhoneIcon className="h-4 w-4 shrink-0" /> : <MailIcon className="h-4 w-4 shrink-0" />}
                   <span className="truncate">{customer.phone ? prettyPhone(customer.phone) : customer.email}</span>
                 </p>
@@ -74,9 +74,9 @@ export default async function AccountPage() {
                 ["In progress", active.length],
                 ["Delivered", delivered],
               ].map(([label, n]) => (
-                <div key={label} className="rounded-2xl border border-fg/[0.14] bg-surface/70 px-4 py-3">
-                  <dd className="font-display text-2xl text-fg md:text-3xl">{n}</dd>
-                  <dt className="whitespace-nowrap text-[11px] uppercase tracking-[0.08em] text-fg/55 sm:text-xs sm:tracking-[0.12em]">{label}</dt>
+                <div key={label} className="rounded-2xl border border-burgundy/15 bg-bone px-4 py-3">
+                  <dd className="font-display text-2xl text-burgundy md:text-3xl">{n}</dd>
+                  <dt className="whitespace-nowrap text-[11px] uppercase tracking-[0.08em] text-burgundy/70 sm:text-xs sm:tracking-[0.12em]">{label}</dt>
                 </div>
               ))}
             </dl>
@@ -87,14 +87,14 @@ export default async function AccountPage() {
       <section className="container grid items-start gap-8 py-10 md:py-14 lg:grid-cols-[1fr_21rem]">
         <div className="space-y-10">
           {orders === null ? (
-            <p className="rounded-xl border border-burgundy-500/30 bg-burgundy-700/10 p-4">Your orders couldn&apos;t be loaded. Please reload the page.</p>
+            <p className="rounded-xl border border-red-600/30 bg-red-600/10 text-red-800 p-4">Your orders couldn&apos;t be loaded. Please reload the page.</p>
           ) : orders.length === 0 ? (
-            <div className="rounded-[1.75rem] border border-dashed border-fg/25 p-10 text-center">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-accent">
+            <div className="rounded-[1.75rem] border border-dashed border-burgundy/30 p-10 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-burgundy/10 text-burgundy">
                 <BoxIcon className="h-7 w-7" />
               </span>
               <h2 className="mt-4 text-2xl">No orders yet</h2>
-              <p className="mx-auto mt-2 max-w-sm text-fg/65">Add products to your cart and check out. Your orders and where they are will show here.</p>
+              <p className="mx-auto mt-2 max-w-sm text-burgundy/70">Add products to your cart and check out. Your orders and where they are will show here.</p>
               <Link href="/products" className="btn-primary mt-6">
                 Browse products
               </Link>
@@ -104,7 +104,7 @@ export default async function AccountPage() {
               {active.length > 0 && (
                 <div>
                   <h2 className="mb-4 text-2xl">
-                    In progress <span className="text-fg/45">({active.length})</span>
+                    In progress <span className="text-burgundy/70">({active.length})</span>
                   </h2>
                   <ul className="grid gap-4">
                     {active.map((o) => (
@@ -116,7 +116,7 @@ export default async function AccountPage() {
               {past.length > 0 && (
                 <div>
                   <h2 className="mb-4 text-2xl">
-                    Past orders <span className="text-fg/45">({past.length})</span>
+                    Past orders <span className="text-burgundy/70">({past.length})</span>
                   </h2>
                   <ul className="grid gap-4">
                     {past.map((o) => (
@@ -130,46 +130,46 @@ export default async function AccountPage() {
         </div>
 
         <aside className="space-y-5 lg:sticky lg:top-28">
-          <div className="rounded-[1.75rem] border border-fg/[0.14] bg-surface/70 p-6">
+          <div className="rounded-[1.75rem] border border-burgundy/15 bg-bone p-6">
             <h2 className="text-xl">Delivery details</h2>
             {saved && (saved.name || address) ? (
               <>
                 <dl className="mt-4 space-y-3 text-sm">
                   {saved.businessName && (
                     <div>
-                      <dt className="text-fg/55">Business</dt>
-                      <dd className="font-semibold text-fg">{saved.businessName}</dd>
+                      <dt className="text-burgundy/70">Business</dt>
+                      <dd className="font-semibold text-burgundy">{saved.businessName}</dd>
                     </div>
                   )}
                   {(saved.name || saved.phone) && (
                     <div>
-                      <dt className="text-fg/55">Contact</dt>
-                      <dd className="text-fg">{[saved.name, saved.phone].filter(Boolean).join(" · ")}</dd>
+                      <dt className="text-burgundy/70">Contact</dt>
+                      <dd className="text-burgundy">{[saved.name, saved.phone].filter(Boolean).join(" · ")}</dd>
                     </div>
                   )}
                   {address && (
                     <div>
-                      <dt className="text-fg/55">Address</dt>
-                      <dd className="text-fg">{address}</dd>
+                      <dt className="text-burgundy/70">Address</dt>
+                      <dd className="text-burgundy">{address}</dd>
                     </div>
                   )}
                   {saved.gst && (
                     <div>
-                      <dt className="text-fg/55">GST</dt>
-                      <dd className="font-mono text-fg">{saved.gst}</dd>
+                      <dt className="text-burgundy/70">GST</dt>
+                      <dd className="font-mono text-burgundy">{saved.gst}</dd>
                     </div>
                   )}
                 </dl>
-                <p className="mt-4 text-xs text-fg/55">We fill these in for you at checkout. You can change them there on your next order.</p>
+                <p className="mt-4 text-xs text-burgundy/70">We fill these in for you at checkout. You can change them there on your next order.</p>
               </>
             ) : (
-              <p className="mt-2 text-sm text-fg/65">Your business name and address are saved with your first order, so you don&apos;t have to type them again.</p>
+              <p className="mt-2 text-sm text-burgundy/70">Your business name and address are saved with your first order, so you don&apos;t have to type them again.</p>
             )}
           </div>
 
-          <div className="rounded-[1.75rem] border border-fg/[0.14] bg-surface/70 p-6">
+          <div className="rounded-[1.75rem] border border-burgundy/15 bg-bone p-6">
             <h2 className="text-xl">Need help?</h2>
-            <p className="mt-2 text-sm text-fg/65">Questions about an order, price or delivery? Message us on WhatsApp.</p>
+            <p className="mt-2 text-sm text-burgundy/70">Questions about an order, price or delivery? Message us on WhatsApp.</p>
             <a
               href={whatsappLink("Hello TARA METAL, I have a question about my order.")}
               target="_blank"

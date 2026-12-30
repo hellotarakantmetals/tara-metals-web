@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { toast } from "@/lib/toast";
 import { CameraIcon, CheckIcon, TrashIcon } from "../AdminIcons";
 import { api, uploadPhoto } from "../client";
 import { ui } from "../ui";
@@ -24,7 +25,7 @@ function photoSize(file: File): Promise<{ w: number; h: number } | null> {
   });
 }
 
-/** A small copy of the real banner: dark red band, photos on both sides, the heading in the middle. */
+/** A small copy of the real banner: burgundy band, photos on both sides, the heading in the middle. */
 function BannerPreview({ photos }: { photos: string[] }) {
   const left = photos.filter((_, i) => i % 2 === 0).slice(0, 2);
   const right = photos.filter((_, i) => i % 2 === 1).slice(0, 2);
@@ -43,16 +44,16 @@ function BannerPreview({ photos }: { photos: string[] }) {
     </div>
   );
   return (
-    <div className="relative h-44 overflow-hidden rounded-xl bg-[#7a0000] px-2 sm:h-48">
+    <div className="relative h-44 overflow-hidden rounded-xl bg-burgundy px-2 sm:h-48">
       <div className="grid h-full grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-center gap-1.5">
         {side(left, false)}
         <div className="text-center">
-          <p className="font-display text-[13px] font-semibold leading-tight text-amber-200">
+          <p className="font-display text-[13px] font-semibold leading-tight text-marigold">
             Brass, Copper
             <br />
             &amp; Kansa
           </p>
-          <p className="mx-auto mt-1.5 w-max rounded-full bg-[#fdf6ea] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-[#7a0000]">Shop →</p>
+          <p className="mx-auto mt-1.5 w-max rounded-full bg-bone px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-burgundy">Shop →</p>
         </div>
         {side(right, true)}
       </div>
@@ -64,12 +65,10 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
 
   async function add(files: FileList | null) {
     if (!files?.length) return;
-    setMessage(null);
     const notes: string[] = [];
     setBusy("upload");
     let added = 0;
@@ -90,7 +89,8 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
     }
     setBusy(null);
     setWarnings(notes);
-    if (added) setMessage({ ok: true, text: `${added} ${added === 1 ? "photo" : "photos"} added. The home page shows ${added === 1 ? "it" : "them"} within a minute.` });
+    if (added) toast.success(`${added} ${added === 1 ? "photo" : "photos"} added. The home page shows ${added === 1 ? "it" : "them"} within a minute.`, "hero");
+    else toast.error("The photos could not be added. See the note on this page.", "hero");
     if (fileRef.current) fileRef.current.value = "";
     router.refresh();
   }
@@ -98,7 +98,6 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
   async function replace(row: Row, files: FileList | null) {
     const file = files?.[0];
     if (!file) return;
-    setMessage(null);
     setBusy(row.id);
     const size = await photoSize(file);
     const notes: string[] = [];
@@ -108,9 +107,11 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
       const photo = await uploadPhoto(file);
       const res = await api("PUT", `/api/admin/hero/${row.id}`, { photo });
       if (!res.ok) throw new Error(res.error);
-      setMessage({ ok: true, text: "Photo replaced. The home page shows it within a minute." });
+      toast.success("Photo replaced. The home page shows it within a minute.", "hero");
     } catch (error) {
-      setMessage({ ok: false, text: error instanceof Error ? error.message : "The photo could not be replaced." });
+      const text = error instanceof Error ? error.message : "The photo could not be replaced.";
+      notes.push(text);
+      toast.error(text, "hero");
     }
     setWarnings(notes);
     setBusy(null);
@@ -122,8 +123,8 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
     setBusy(row.id);
     const res = await api("DELETE", `/api/admin/hero/${row.id}`);
     setBusy(null);
-    if (!res.ok) return setMessage({ ok: false, text: res.error });
-    setMessage({ ok: true, text: "Photo removed from the banner." });
+    if (!res.ok) return toast.error(res.error, "hero");
+    toast.success("Photo removed from the banner", "hero");
     router.refresh();
   }
 
@@ -131,16 +132,17 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
   async function saveAlt(row: Row, alt: string) {
     if (alt.trim() === row.alt) return;
     const res = await api("PUT", `/api/admin/hero/${row.id}`, { alt });
-    if (!res.ok) setMessage({ ok: false, text: res.error });
-    else router.refresh();
+    if (!res.ok) return toast.error(res.error, "hero");
+    toast.success("Photo description saved", "hero");
+    router.refresh();
   }
 
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="space-y-5">
         <div className={ui.card}>
-          <h2 className="text-lg font-semibold text-fg">Photo guide, for a perfect fit</h2>
-          <ul className="mt-3 space-y-2.5 text-[15px] text-fg/80">
+          <h2 className="text-lg font-semibold text-burgundy">Photo guide, for a perfect fit</h2>
+          <ul className="mt-3 space-y-2.5 text-[15px] text-burgundy/80">
             {[
               <>
                 <b>Shape:</b> tall (portrait), 3 : 4. For example 1200 × 1600 px. Phone camera photos taken upright are already this shape.
@@ -170,7 +172,7 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
         </div>
         {/* Upload */}
         <div className={ui.card}>
-          <h2 className="text-xl font-semibold text-fg">Add photos</h2>
+          <h2 className="text-xl font-semibold text-burgundy">Add photos</h2>
           <p className={ui.hint}>You can pick several photos at once. New photos go to the end of the list.</p>
           <input ref={fileRef} type="file" accept="image/*" multiple className="sr-only" id="hero-upload" onChange={(e) => add(e.target.files)} />
           <label htmlFor="hero-upload" className={`${ui.btn} mt-4 w-full cursor-pointer sm:w-auto ${busy === "upload" ? "pointer-events-none opacity-60" : ""}`}>
@@ -178,13 +180,8 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
           </label>
         </div>
 
-        {message && (
-          <p role="status" className={message.ok ? ui.success : ui.error}>
-            {message.text}
-          </p>
-        )}
         {warnings.length > 0 && (
-          <ul className="space-y-1 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[15px] text-amber-900">
+          <ul className="space-y-1 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-3 text-[15px] text-amber-900">
             {warnings.map((w) => (
               <li key={w}>{w}</li>
             ))}
@@ -193,7 +190,7 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
 
         {/* Current photos */}
         <div className={ui.card}>
-          <h2 className="text-xl font-semibold text-fg">Banner photos ({rows.length})</h2>
+          <h2 className="text-xl font-semibold text-burgundy">Banner photos ({rows.length})</h2>
           {rows.length === 0 ? (
             <p className={ui.hint}>No photos yet. Upload some above; until then the website shows its built-in photos.</p>
           ) : (
@@ -201,22 +198,22 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
               <p className={ui.hint}>Use Replace to swap a photo, or Remove to take it out.</p>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {rows.map((row, i) => (
-                  <li key={row.id} className="overflow-hidden rounded-xl border border-fg/10 bg-canvas-alt/40">
+                  <li key={row.id} className="overflow-hidden rounded-xl border border-burgundy/15 bg-bone">
                     <div className="flex gap-2 p-2">
                       <figure className="flex-[3]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={cdn(row.url, 300, 400)} alt="" className="aspect-[3/4] w-full rounded-lg object-cover" />
-                        <figcaption className="mt-1 text-center text-xs text-fg/55">On a phone</figcaption>
+                        <figcaption className="mt-1 text-center text-xs text-burgundy/70">On a phone</figcaption>
                       </figure>
                       <figure className="flex-[4] self-start">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={cdn(row.url, 400, 400)} alt="" className="aspect-square w-full rounded-lg object-cover" />
-                        <figcaption className="mt-1 text-center text-xs text-fg/55">On a computer</figcaption>
+                        <figcaption className="mt-1 text-center text-xs text-burgundy/70">On a computer</figcaption>
                       </figure>
                     </div>
-                    <div className="space-y-2 border-t border-fg/10 p-3">
+                    <div className="space-y-2 border-t border-burgundy/15 p-3">
                       <label className="block">
-                        <span className="text-sm font-semibold text-fg">What the photo shows</span>
+                        <span className="text-sm font-semibold text-burgundy">What the photo shows</span>
                         <input
                           defaultValue={row.alt}
                           maxLength={160}
@@ -234,7 +231,7 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
                           type="button"
                           onClick={() => remove(row)}
                           disabled={!!busy}
-                          className={`${small} !text-red-700 hover:!border-red-300 hover:!bg-red-50`}
+                          className={`${small} !text-red-700 hover:!border-red-600/50 hover:!bg-red-600/10`}
                         >
                           <TrashIcon className="h-4 w-4" /> {busy === row.id ? "…" : "Remove"}
                         </button>
@@ -250,7 +247,7 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
 
       <aside className="space-y-5">
         <div className={ui.card}>
-          <h2 className="text-lg font-semibold text-fg">Where these photos show</h2>
+          <h2 className="text-lg font-semibold text-burgundy">Where these photos show</h2>
           <p className={ui.hint}>The top of your home page. The photos float in from the back on both sides of the heading.</p>
           <div className="mt-3">
             <BannerPreview photos={rows.map((r) => r.url)} />

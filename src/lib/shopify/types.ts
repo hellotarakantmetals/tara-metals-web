@@ -51,6 +51,8 @@ export type StoreProduct = {
   unit?: string;
   /** Minimum order quantity, in pieces. Not set (or 0) when the shop hasn't given one. */
   moq?: number;
+  /** How many pieces are in one box. Buyers order in boxes. */
+  piecesPerBox: number;
   color?: string;
   finish: string;
   description: string;

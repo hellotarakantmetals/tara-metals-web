@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { MAX_PIECES_PER_BOX, boxes, boxesOf, defaultPiecesPerBox, minBoxes } from "@/lib/box";
+import { pieces } from "@/lib/format";
+import { toast } from "@/lib/toast";
 import { ExternalIcon, ImageIcon } from "./AdminIcons";
 import { api, thumb, type PhotoRef } from "./client";
 import PhotoGuide from "./PhotoGuide";
@@ -19,6 +22,8 @@ export type ProductFormValues = {
   unit: string;
   /** Typed as text so the box can be empty; saved as a whole number of pieces. */
   moq: string;
+  /** As text too; empty means the usual box size for this kind of product. */
+  piecesPerBox: string;
   color: string;
   finish: string;
   description: string;
@@ -37,6 +42,7 @@ export const emptyProduct: ProductFormValues = {
   sizes: "",
   unit: "",
   moq: "",
+  piecesPerBox: "",
   color: "",
   finish: "",
   description: "",
@@ -51,33 +57,99 @@ const NEW_CATEGORY = "__new__";
 /** The units the shop measures sizes in. */
 const UNITS = ["inch", "cm", "kg", "litre"];
 
+/** A whole number typed in a field: 0 when it is empty, null when it isn't a whole number. */
+const whole = (text: string) => (/^\d*$/.test(text.trim()) ? Number(text) : null);
+
+/** The shop types pieces; this shows what customers will see in boxes. */
+function BoxFields({ v, categoryName, set }: { v: ProductFormValues; categoryName?: string; set: (key: "piecesPerBox" | "moq", value: string) => void }) {
+  const usual = defaultPiecesPerBox(v.name, categoryName);
+  const typed = whole(v.piecesPerBox);
+  const moq = whole(v.moq);
+  const perBox = typed || usual;
+  const valid = typed !== null && typed <= MAX_PIECES_PER_BOX && moq !== null;
+  const min = minBoxes(moq, perBox);
+  return (
+    <section className={ui.card}>
+      <h2 className="mb-1 text-lg font-semibold text-burgundy">Boxes and minimum order</h2>
+      <p className={`${ui.hint} mb-4 !mt-0`}>Customers order in boxes. Type the pieces here and the website works out the boxes.</p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="piecesPerBox" className={ui.label}>
+            Pieces in one box
+          </label>
+          <input
+            id="piecesPerBox"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={MAX_PIECES_PER_BOX}
+            step={1}
+            value={v.piecesPerBox}
+            onChange={(e) => set("piecesPerBox", e.target.value)}
+            className={ui.input}
+            placeholder={String(usual)}
+          />
+          <p className={ui.hint}>If you leave this empty, it is 1 for bottles and 2 for everything else.</p>
+        </div>
+        <div>
+          <label htmlFor="moq" className={ui.label}>
+            Minimum order (pieces)
+          </label>
+          <input
+            id="moq"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            step={1}
+            value={v.moq}
+            onChange={(e) => set("moq", e.target.value)}
+            className={ui.input}
+            placeholder={String(perBox)}
+          />
+          <p className={ui.hint}>If you leave this empty, it is one box.</p>
+        </div>
+      </div>
+      {valid && (
+        <p className="mt-4 rounded-xl bg-burgundy/[0.06] px-4 py-3 text-[15px] text-burgundy" aria-live="polite">
+          Customers see: <b>1 box = {pieces(perBox)}</b>, minimum order <b>{boxesOf(min, perBox)}</b>. If they order {boxes(min + 1)}, that is {pieces((min + 1) * perBox)}.
+          {moq > 0 && moq % perBox !== 0 && (
+            <span className="mt-1 block text-sm text-amber-900">
+              {pieces(moq)} doesn&apos;t fill whole boxes, so the minimum is rounded up to {boxesOf(min, perBox)}.
+            </span>
+          )}
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** Shows the product the way a customer will see it, and where on the website it will appear. */
 function ProductPreview({ v, categoryName, viewHref }: { v: ProductFormValues; categoryName?: string; viewHref?: string }) {
   const photo = v.photos[0];
   return (
     <aside className="lg:sticky lg:top-6" aria-label="Preview">
-      <p className="mb-2 text-sm font-semibold text-fg/70">How it will look on your website</p>
-      <div className="overflow-hidden rounded-2xl border border-fg/15 bg-canvas shadow-sm">
+      <p className="mb-2 text-sm font-semibold text-burgundy/70">How it will look on your website</p>
+      <div className="overflow-hidden rounded-2xl border border-burgundy/20 bg-bone shadow-sm">
         <div className="p-4">
-          <div className="relative aspect-square overflow-hidden bg-canvas-alt">
+          <div className="relative aspect-square overflow-hidden bg-burgundy/[0.06]">
             {photo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={thumb(photo.url, 600)} alt="" className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-2 text-fg/40">
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-burgundy/50">
                 <ImageIcon className="h-10 w-10" />
                 <span className="text-sm">Your photo appears here</span>
               </div>
             )}
-            {!v.inStock && <span className="absolute left-2 top-2 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900">Out of stock</span>}
+            {!v.inStock && <span className="absolute left-2 top-2 rounded-full bg-marigold px-2.5 py-1 text-xs font-semibold text-burgundy">Out of stock</span>}
           </div>
-          <p className={`mt-3 text-center text-[15px] ${v.name.trim() ? "text-fg/90" : "text-fg/35"}`}>{v.name.trim() || "Product name"}</p>
-          <p className="mt-0.5 text-center text-sm text-fg/60">{v.metal.trim() || "Metal"}</p>
+          <p className={`mt-3 text-center text-[15px] ${v.name.trim() ? "text-burgundy" : "text-burgundy/50"}`}>{v.name.trim() || "Product name"}</p>
+          <p className="mt-0.5 text-center text-sm text-burgundy/70">{v.metal.trim() || "Metal"}</p>
         </div>
       </div>
 
-      <div className="mt-3 space-y-2 rounded-2xl border border-fg/10 bg-white p-4 text-sm text-fg/75">
-        <p className="font-semibold text-fg">Where customers will find it</p>
+      <div className="mt-3 space-y-2 rounded-2xl border border-burgundy/15 bg-bone p-4 text-sm text-burgundy/80">
+        <p className="font-semibold text-burgundy">Where customers will find it</p>
         {v.visible ? (
           <ul className="space-y-1.5">
             <li className="flex gap-2">
@@ -100,7 +172,7 @@ function ProductPreview({ v, categoryName, viewHref }: { v: ProductFormValues; c
             )}
           </ul>
         ) : (
-          <p className="rounded-lg bg-fg/[0.06] px-3 py-2 font-semibold text-fg/70">Hidden: customers will not see this product anywhere.</p>
+          <p className="rounded-lg bg-burgundy/[0.06] px-3 py-2 font-semibold text-burgundy/70">Hidden: customers will not see this product anywhere.</p>
         )}
         {viewHref && v.visible && (
           <a href={viewHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 pt-1 font-semibold text-burgundy underline underline-offset-2">
@@ -138,32 +210,42 @@ export default function ProductForm({
   const set = <K extends keyof ProductFormValues>(key: K, value: ProductFormValues[K]) => setV((all) => ({ ...all, [key]: value }));
   const choosingNewCategory = v.categoryId === NEW_CATEGORY;
 
+  /** Shown above the save button as well, so it stays until it is fixed. */
+  function fail(text: string) {
+    setError(text);
+    toast.error(text, "product");
+  }
+
   async function createCategory() {
     if (!newCategory.trim()) return;
     setAddingCategory(true);
     setError("");
     const res = await api<{ id: string; name: string }>("POST", "/api/admin/categories", { name: newCategory });
     setAddingCategory(false);
-    if (!res.ok) return setError(res.error);
+    if (!res.ok) return fail(res.error);
     setCategories((all) => (all.some((c) => c.id === res.data.id) ? all : [...all, { id: res.data.id, name: res.data.name }]));
     set("categoryId", res.data.id);
     setNewCategory("");
+    toast.success(`Category “${res.data.name}” added`, "product");
   }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    if (!v.name.trim()) return setError("Please type the product name.");
-    if (!v.categoryId || choosingNewCategory) return setError("Please choose a category.");
-    if (v.moq.trim() && !/^\d+$/.test(v.moq.trim())) return setError("Minimum order must be a whole number of pieces, for example 2.");
+    if (!v.name.trim()) return fail("Please type the product name.");
+    if (!v.categoryId || choosingNewCategory) return fail("Please choose a category.");
+    const perBox = whole(v.piecesPerBox);
+    if (perBox === null || perBox > MAX_PIECES_PER_BOX) return fail(`Pieces in one box must be a whole number up to ${MAX_PIECES_PER_BOX}, for example 2.`);
+    if (whole(v.moq) === null) return fail("Minimum order must be a whole number of pieces, for example 2.");
 
     setSaving(true);
     const body = { ...v, photos: v.photos.map((p) => ({ assetId: p.assetId })) };
     const res = id ? await api("PUT", `/api/admin/products/${id}`, body) : await api("POST", "/api/admin/products", body);
     if (!res.ok) {
       setSaving(false);
-      return setError(res.error);
+      return fail(res.error);
     }
+    toast.success(`Saved “${v.name.trim()}”`, "product");
     router.push("/admin?saved=1");
     router.refresh();
   }
@@ -180,7 +262,7 @@ export default function ProductForm({
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_21rem]">
       <div className="min-w-0 space-y-6">
       <section className={ui.card}>
-        <h2 className="mb-1 text-lg font-semibold text-fg">Photos</h2>
+        <h2 className="mb-1 text-lg font-semibold text-burgundy">Photos</h2>
         <p className={`${ui.hint} mb-3 !mt-0`}>The first photo is the one customers see first. Best size: square, 1200 × 1200 px, with the product in the centre.</p>
         <PhotoPicker photos={v.photos} onChange={(photos) => set("photos", photos)} onBusyChange={setUploading} downloadName={id ? v.name : undefined} />
         <PhotoGuide name={v.name} metal={v.metal} className="mt-5" />
@@ -243,8 +325,10 @@ export default function ProductForm({
         </div>
       </section>
 
-      <details className={ui.card} open={Boolean(v.sku || v.sizes || v.unit || v.moq || v.color || v.finish || v.description || v.uses)}>
-        <summary className="cursor-pointer text-lg font-semibold text-fg">More details (optional)</summary>
+      <BoxFields v={v} categoryName={categories.find((c) => c.id === v.categoryId)?.name} set={set} />
+
+      <details className={ui.card} open={Boolean(v.sku || v.sizes || v.unit || v.color || v.finish || v.description || v.uses)}>
+        <summary className="cursor-pointer text-lg font-semibold text-burgundy">More details (optional)</summary>
         <div className="mt-4 space-y-5">
           <div>
             <label htmlFor="description" className={ui.label}>
@@ -274,29 +358,11 @@ export default function ProductForm({
               </select>
             </div>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="moq" className={ui.label}>
-                Minimum order (pieces)
-              </label>
-              <input
-                id="moq"
-                type="number"
-                inputMode="numeric"
-                min={0}
-                step={1}
-                value={v.moq}
-                onChange={(e) => set("moq", e.target.value)}
-                className={ui.input}
-                placeholder="For example 2"
-              />
-            </div>
-            <div>
-              <label htmlFor="color" className={ui.label}>
-                Color
-              </label>
-              <input id="color" value={v.color} onChange={(e) => set("color", e.target.value)} className={ui.input} placeholder="For example Gold, Antique" maxLength={80} />
-            </div>
+          <div>
+            <label htmlFor="color" className={ui.label}>
+              Color
+            </label>
+            <input id="color" value={v.color} onChange={(e) => set("color", e.target.value)} className={ui.input} placeholder="For example Gold, Antique" maxLength={80} />
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
@@ -323,7 +389,7 @@ export default function ProductForm({
       </details>
 
       <section className={`${ui.card} space-y-1`}>
-        <h2 className="mb-2 text-lg font-semibold text-fg">On the website</h2>
+        <h2 className="mb-2 text-lg font-semibold text-burgundy">On the website</h2>
         {(
           [
             ["visible", "Show this product on the website", "Turn off to hide it without deleting it."],
@@ -334,8 +400,8 @@ export default function ProductForm({
           <label key={key} className="flex min-h-[52px] cursor-pointer items-start gap-3 rounded-xl px-1 py-2.5">
             <input type="checkbox" checked={v[key]} onChange={(e) => set(key, e.target.checked)} className="mt-0.5 h-6 w-6 shrink-0 accent-burgundy" />
             <span>
-              <span className="block text-base font-semibold text-fg">{label}</span>
-              <span className="block text-sm text-fg/60">{hint}</span>
+              <span className="block text-base font-semibold text-burgundy">{label}</span>
+              <span className="block text-sm text-burgundy/70">{hint}</span>
             </span>
           </label>
         ))}
@@ -349,12 +415,10 @@ export default function ProductForm({
       />
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-fg/10 bg-white/95 px-4 py-3 backdrop-blur lg:left-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-burgundy/15 bg-bone/95 px-4 py-3 backdrop-blur lg:left-64">
         <div className="space-y-2 lg:px-6">
           {error && (
-            <p className={ui.error} role="alert">
-              {error}
-            </p>
+            <p className={ui.error}>{error}</p>
           )}
           <button type="submit" disabled={saving || uploading} className={`${ui.btn} w-full`}>
             {saving ? "Saving…" : uploading ? "Wait for the photos to upload…" : "Save to website"}

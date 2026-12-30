@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import { api } from "../client";
 import { ui } from "../ui";
 
@@ -15,10 +16,12 @@ export default function LoginForm() {
     setError("");
     const res = await api("POST", "/api/admin/login", { password });
     if (res.ok) {
+      toast.afterReload("success", "You're logged in");
       window.location.href = "/admin"; // full reload so the page picks up the new login
       return;
     }
     setError(res.error);
+    toast.error(res.error, "login");
     setBusy(false);
   }
 

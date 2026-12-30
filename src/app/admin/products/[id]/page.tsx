@@ -25,6 +25,7 @@ export default async function EditProductPage(props: { params: Promise<{ id: str
         sizes: product.sizes ?? "",
         unit: product.unit ?? "",
         moq: product.moq ? String(product.moq) : "",
+        piecesPerBox: product.piecesPerBox ? String(product.piecesPerBox) : "",
         color: product.color ?? "",
         finish: product.finish ?? "",
         description: product.description ?? "",

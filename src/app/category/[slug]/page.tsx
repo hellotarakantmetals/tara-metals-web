@@ -62,7 +62,7 @@ export default async function CategoryPage({ params }: Props) {
       <section className="section !pt-10">
         <div className="container">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-3xl space-y-3 text-fg/75">
+            <div className="max-w-3xl space-y-3 text-burgundy/80">
               {seo.intro.slice(1).map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -75,7 +75,7 @@ export default async function CategoryPage({ params }: Props) {
           </div>
 
           <h2 className="mt-12 text-2xl md:text-3xl">
-            {category.name} <span className="text-fg/55">({products.length})</span>
+            {category.name} <span className="text-burgundy/70">({products.length})</span>
           </h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((p, i) => (
@@ -86,7 +86,7 @@ export default async function CategoryPage({ params }: Props) {
       </section>
 
       {seo.faqs.length > 0 && (
-        <section className="section bg-canvas-alt !pt-14" aria-labelledby="category-faqs">
+        <section className="section !pt-14" aria-labelledby="category-faqs">
           <div className="container">
             <h2 id="category-faqs" className="mb-4 text-2xl">
               {category.name}: questions buyers ask
@@ -105,7 +105,7 @@ export default async function CategoryPage({ params }: Props) {
             <ul className="mt-6 flex flex-wrap gap-2.5">
               {others.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/category/${c.slug}`} className="inline-flex rounded-full border border-fg/15 px-4 py-2 text-sm font-semibold text-fg/80 transition hover:border-accent hover:text-accent">
+                  <Link href={`/category/${c.slug}`} className="inline-flex rounded-full border border-burgundy/20 px-4 py-2 text-sm font-semibold text-burgundy/80 transition hover:border-burgundy hover:text-burgundy">
                     {c.name}
                   </Link>
                 </li>

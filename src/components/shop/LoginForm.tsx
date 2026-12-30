@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ConfirmationResult, RecaptchaVerifier as Verifier, User } from "firebase/auth";
 import { firebaseAuth, firebaseConfigured } from "@/lib/firebase/client";
+import { toast } from "@/lib/toast";
 import { PhoneIcon } from "../Icons";
 
 /** Firebase error codes → what the buyer should do. */
@@ -44,8 +45,14 @@ export default function LoginForm({ next }: { next: string }) {
 
   useEffect(() => () => verifier.current?.clear(), []);
 
+  /** Shown under the form as well, so it stays readable after the message in the corner is gone. */
+  function fail(text: string) {
+    setError(text);
+    toast.error(text, "login");
+  }
+
   if (!firebaseConfigured) {
-    return <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">Login isn&apos;t switched on yet. Please send your order on WhatsApp for now.</p>;
+    return <p className="rounded-xl border border-amber-500/40 bg-amber-500/15 p-4 text-amber-950">Login isn&apos;t switched on yet. Please send your order on WhatsApp for now.</p>;
   }
 
   /** Swaps the Firebase login for this website's session cookie, then goes back to where the buyer was. */
@@ -59,8 +66,9 @@ export default function LoginForm({ next }: { next: string }) {
     if (!res?.ok) {
       setBusy("");
       const data = await res?.json().catch(() => ({}));
-      return setError(data?.error || "Login failed. Please try again.");
+      return fail(data?.error || "Login failed. Please try again.");
     }
+    toast.success("You're logged in", "login");
     router.replace(next);
     router.refresh();
   }
@@ -74,7 +82,7 @@ export default function LoginForm({ next }: { next: string }) {
       await finish(result.user);
     } catch (e) {
       setBusy("");
-      setError(message(e));
+      fail(message(e));
     }
   }
 
@@ -82,7 +90,7 @@ export default function LoginForm({ next }: { next: string }) {
     e.preventDefault();
     setError("");
     const digits = phone.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
-    if (!/^[6-9]\d{9}$/.test(digits)) return setError("Please type a 10-digit mobile number.");
+    if (!/^[6-9]\d{9}$/.test(digits)) return fail("Please type a 10-digit mobile number.");
     setBusy("send");
     try {
       const { RecaptchaVerifier, signInWithPhoneNumber } = await import("firebase/auth");
@@ -90,8 +98,9 @@ export default function LoginForm({ next }: { next: string }) {
       verifier.current ??= new RecaptchaVerifier(auth, "recaptcha-box", { size: "invisible" });
       setSent(await signInWithPhoneNumber(auth, `+91${digits}`, verifier.current));
       setCode("");
+      toast.success(`OTP sent to +91 ${digits}`, "login");
     } catch (err) {
-      setError(message(err));
+      fail(message(err));
       // A used reCAPTCHA can't be reused: start fresh next time.
       verifier.current?.clear();
       verifier.current = null;
@@ -104,14 +113,14 @@ export default function LoginForm({ next }: { next: string }) {
     e.preventDefault();
     if (!sent) return;
     setError("");
-    if (!/^\d{6}$/.test(code)) return setError("Please type the 6-digit OTP.");
+    if (!/^\d{6}$/.test(code)) return fail("Please type the 6-digit OTP.");
     setBusy("verify");
     try {
       const result = await sent.confirm(code);
       await finish(result.user);
     } catch (err) {
       setBusy("");
-      setError(message(err));
+      fail(message(err));
     }
   }
 
@@ -121,8 +130,8 @@ export default function LoginForm({ next }: { next: string }) {
         <GoogleLogo /> {busy === "google" ? "Opening Google…" : "Continue with Google"}
       </button>
 
-      <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-widest text-fg/45">
-        <span className="h-px flex-1 bg-fg/15" /> or <span className="h-px flex-1 bg-fg/15" />
+      <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-widest text-burgundy/70">
+        <span className="h-px flex-1 bg-burgundy/15" /> or <span className="h-px flex-1 bg-burgundy/15" />
       </div>
 
       {!sent ? (
@@ -130,8 +139,8 @@ export default function LoginForm({ next }: { next: string }) {
           <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold">
             Mobile number
           </label>
-          <div className="flex items-center rounded-xl border border-fg/20 bg-canvas focus-within:border-accent">
-            <span className="pl-4 pr-2 text-fg/60">+91</span>
+          <div className="flex items-center rounded-xl border border-burgundy/30 bg-bone focus-within:border-burgundy">
+            <span className="pl-4 pr-2 text-burgundy/70">+91</span>
             <input
               id="phone"
               type="tel"
@@ -160,7 +169,7 @@ export default function LoginForm({ next }: { next: string }) {
             autoComplete="one-time-code"
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-            className="w-full rounded-xl border border-fg/20 bg-canvas px-4 py-3 text-center text-xl tracking-[0.5em] focus:border-accent focus:outline-none"
+            className="w-full rounded-xl border border-burgundy/30 bg-bone px-4 py-3 text-center text-xl tracking-[0.5em] focus:border-burgundy focus:outline-none"
             autoFocus
           />
           <button type="submit" disabled={!!busy} className="btn-primary mt-4 w-full">
@@ -172,14 +181,14 @@ export default function LoginForm({ next }: { next: string }) {
         </form>
       )}
 
-      {busy === "session" && !sent && <p className="mt-4 text-center text-sm text-fg/65">Logging in…</p>}
+      {busy === "session" && !sent && <p className="mt-4 text-center text-sm text-burgundy/70">Logging in…</p>}
       {error && (
-        <p role="alert" className="mt-4 rounded-xl border border-burgundy-500/30 bg-burgundy-700/10 p-3 text-sm text-burgundy-800">
+        <p className="mt-4 rounded-xl border border-red-600/30 bg-red-600/10 p-3 text-sm text-red-800">
           {error}
         </p>
       )}
       <div id="recaptcha-box" />
-      <p className="mt-6 text-center text-xs text-fg/50">We use your number or Google account only to show you your orders.</p>
+      <p className="mt-6 text-center text-xs text-burgundy/70">We use your number or Google account only to show you your orders.</p>
     </div>
   );
 }

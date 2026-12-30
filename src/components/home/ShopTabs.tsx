@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { StoreProduct } from "@/lib/shopify/types";
+import { toast } from "@/lib/toast";
 import CategoryBubble from "../CategoryBubble";
 import CategoryStrip from "../CategoryStrip";
 import CardQuote from "../CardQuote";
@@ -26,7 +27,10 @@ export default function ShopTabs({ tabs }: { tabs: ShopTab[] }) {
             photo={t.photo}
             fallback={t.image}
             selected={t.slug === current.slug}
-            onClick={() => setActive(t.slug)}
+            onClick={() => {
+              setActive(t.slug);
+              toast.info(`Showing ${t.slug === "all" ? "all products" : t.name}: ${t.products.length} ${t.products.length === 1 ? "product" : "products"}`, "filter");
+            }}
           />
         ))}
       </CategoryStrip>
@@ -50,20 +54,20 @@ function ShopCard({ product }: { product: StoreProduct }) {
 
   return (
     <article className="flex h-full flex-col text-center">
-      <Link href={href} className="group relative block aspect-square overflow-hidden bg-surface">
+      <Link href={href} className="group relative block aspect-square overflow-hidden bg-burgundy/[0.06]">
         <SmartImage
           src={product.photo}
           fallback={product.image}
           alt={product.name}
           sizes="(max-width: 640px) 72vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition duration-700 group-hover:scale-105"
+          className="object-cover rounded-xl transition duration-700 group-hover:scale-110"
         />
       </Link>
-      <h3 className="mt-4 font-sans text-[15px] font-normal text-fg/90">
-        <Link href={href} className="hover:text-fg">{product.name}</Link>
+      <h3 className="mt-4 font-sans text-[15px] font-normal text-burgundy">
+        <Link href={href} className="underline-offset-4 hover:underline">{product.name}</Link>
       </h3>
-      <p className="mt-1 text-sm text-fg/65">{product.metal}</p>
-      <CardQuote product={product} />
+      <p className="mt-1 text-sm text-burgundy/70">{product.metal}</p>
+      <CardQuote product={product} bold />
     </article>
   );
 }

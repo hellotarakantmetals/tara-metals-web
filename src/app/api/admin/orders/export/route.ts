@@ -1,5 +1,5 @@
 import { deny, fail } from "@/lib/admin/api";
-import { STATUS_INFO, formatDate } from "@/lib/orders";
+import { STATUS_INFO, formatDate, type OrderItem } from "@/lib/orders";
 import { listOrders } from "@/lib/orders-db";
 
 export const dynamic = "force-dynamic";
@@ -18,13 +18,13 @@ export async function GET() {
     const orders = await listOrders(10000);
     const head = [
       "Order no", "Placed on", "Status", "Last updated", "Business name", "Contact name", "Phone", "Email", "GST",
-      "Address", "City", "State", "Pincode", "Product", "SKU", "Size", "Qty", "Products in order", "Buyer note", "Courier", "Tracking no",
+      "Address", "City", "State", "Pincode", "Product", "SKU", "Size", "Boxes", "Pieces per box", "Total pieces", "Products in order", "Buyer note", "Courier", "Tracking no",
     ];
     const rows = orders.flatMap((o) => {
       const c = o.customer;
-      const base = (i: { name: string; sku: string; size: string; qty: number } | null) => [
+      const base = (i: OrderItem | null) => [
         o.number, formatDate(o.createdAt), STATUS_INFO[o.status].label, formatDate(o.updatedAt), c.businessName, c.name, c.phone, c.email, c.gst,
-        c.address, c.city, c.state, c.pincode, i?.name ?? "", i?.sku ?? "", i?.size ?? "", i?.qty ?? "", o.items.length, o.note, o.courier, o.trackingNo,
+        c.address, c.city, c.state, c.pincode, i?.name ?? "", i?.sku ?? "", i?.size ?? "", i?.piecesPerBox ? i.qty / i.piecesPerBox : "", i?.piecesPerBox ?? "", i?.qty ?? "", o.items.length, o.note, o.courier, o.trackingNo,
       ];
       return o.items.length ? o.items.map(base) : [base(null)];
     });

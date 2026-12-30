@@ -4,15 +4,15 @@ import { WhatsAppIcon } from "./Icons";
 type Props = {
   message?: string;
   label?: string;
-  variant?: "red" | "gold" | "outline";
+  variant?: "primary" | "marigold" | "outline";
   className?: string;
   /** Short label for analytics / accessibility, e.g. product name */
   context?: string;
 };
 
 /** Every "Get a Quote" on the site goes through this — opens WhatsApp with a pre-filled message. */
-export default function EnquireButton({ message, label = "Get a Quote", variant = "gold", className = "", context }: Props) {
-  const cls = variant === "gold" ? "btn-gold" : variant === "outline" ? "btn-outline" : "btn-burgundy";
+export default function EnquireButton({ message, label = "Get a Quote", variant = "primary", className = "", context }: Props) {
+  const cls = variant === "marigold" ? "btn-marigold" : variant === "outline" ? "btn-outline" : "btn-primary";
   return (
     <a
       href={whatsappLink(message)}

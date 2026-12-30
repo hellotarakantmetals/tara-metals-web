@@ -6,7 +6,7 @@ export type ShownOn = { label: string; href: string };
 export function ShownOnChips({ places, intro = "Shows on your website:" }: { places: ShownOn[]; intro?: string }) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="inline-flex items-center gap-1.5 text-fg/60">
+      <span className="inline-flex items-center gap-1.5 text-burgundy/70">
         <GlobeIcon className="h-4 w-4" /> {intro}
       </span>
       {places.map((p) => (
@@ -39,7 +39,7 @@ export default function PageHeader({
     <header className="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
       <div className="min-w-0 flex-1 basis-72">
         <h1 className="text-[1.9rem] leading-tight sm:text-4xl">{title}</h1>
-        {description && <p className="mt-1.5 max-w-xl text-[15px] text-fg/65">{description}</p>}
+        {description && <p className="mt-1.5 max-w-xl text-[15px] text-burgundy/70">{description}</p>}
         {places && places.length > 0 && (
           <div className="mt-3">
             <ShownOnChips places={places} />

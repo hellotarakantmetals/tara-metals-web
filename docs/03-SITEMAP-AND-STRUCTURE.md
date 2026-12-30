@@ -154,25 +154,29 @@ SKU prefixes: **CW** cookware · **KW** kitchenware · **ID** idols · **PJ** po
 
 ## 7. Theme tokens (`tailwind.config.ts`)
 
-The theme is **cream, burgundy & black** (light, in the style of P-TAL). Colours are CSS variables defined in
-`src/app/globals.css`: `:root` holds the light values, and the `.theme-dark` class (also applied by
-`.panel-burgundy`) flips them for the hero, footer and burgundy bands, so the same utility classes work in both.
+The website uses three colours: two quiet ones and one loud one. They are CSS variables in `src/app/globals.css`
+(written as "R G B", so `text-burgundy/70` works) and Tailwind colour names in `tailwind.config.ts`.
 
-| Token (Tailwind) | Light (default) | Dark zones (`.theme-dark`) | Use |
-|---|---|---|---|
-| `canvas` | #FEF5E9 cream | #0A0708 | page background |
-| `canvas-alt` | #F8ECDB | #110B0D | alternate sections, image wells |
-| `surface` | #FFFCF6 | #1B1114 | cards |
-| `fg` | #2B161A wine-brown | #FFFFFF | text and hairlines (`text-fg/80`, `border-fg/15`) |
-| `heading` | #8E1B2E burgundy | #FFFFFF | h1–h4 |
-| `accent` | #8E1B2E burgundy | #C6A058 gold | links, icons, small accents |
-| `cta` / `cta-fg` | #8E1B2E / white | #C6A058 / #0A0708 | primary buttons (`btn-primary`, `btn-burgundy`, `btn-gold`) |
-| `burgundy` | #5E1022 (+ 200–950 scale) | — | bands, footer (`burgundy-900`), badges |
-| `gold` | #C6A058 (+ 50–700 scale) | — | decorative rules; accent on dark zones |
-| `ink` | #0A0708 (static) | — | hero banner; text on gold fills |
+| Token (Tailwind) | Value | Use |
+|---|---|---|
+| `burgundy` | #5A1722 · 90 23 34 | text, headings, borders and main buttons on bone; background of the hero, metals band, footer, box bar and messages |
+| `bone` | #F0E6D9 · 240 230 217 | the page and card background, and the only white: text and buttons on burgundy |
+| `marigold` | #F2A52E · 242 165 46 | the loud colour, in small amounts: highlights, cart count, stars, text selection, hovers, `btn-marigold` |
 
-Rules: gold is never used as text on cream (low contrast) — use `accent`. Burgundy 500–950 are fill colours only on
-dark backgrounds. White text on burgundy is ~13:1; `#8E1B2E` on cream is ~8.9:1.
+Every other colour is a Tailwind default and carries a meaning: red for errors and out of stock, green for WhatsApp and
+in stock, amber or sky for order statuses.
+
+Rules:
+
+- Softer text is burgundy at `/70` or more on bone, and bone at `/70` or more on burgundy. Anything lighter is hard to read.
+- Marigold text only on burgundy (6.5:1). On bone it is unreadable (1.7:1), so use it there as a fill with burgundy text.
+- Do not use `white`, `black` or other reds and creams from Tailwind for the design.
+
+Buttons: `btn-primary` (burgundy, for bone areas), `btn-bone` (for burgundy areas), `btn-marigold` (both),
+`btn-outline`, `btn-link`.
+
+Messages in the bottom right corner: call `toast.success("…")`, `toast.info("…")` or `toast.error("…")` from
+`src/lib/toast.ts`. In a server component, put `data-toast="…"` on the link or button instead.
 
 | Other | Value | Via |
 |---|---|---|

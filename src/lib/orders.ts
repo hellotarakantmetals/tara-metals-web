@@ -3,7 +3,7 @@
  * the order as "Waiting for confirmation" and sends the buyer to WhatsApp. The shop agrees the price there, then
  * moves the order along in the admin, and the buyer sees each step in their account.
  */
-import { qtyText, totalQty } from "./box";
+import { boxesOf, totalText } from "./box";
 import { pieces } from "./format";
 import { site } from "./site";
 
@@ -11,12 +11,12 @@ export const ORDER_STATUSES = ["placed", "confirmed", "packed", "dispatched", "d
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const STATUS_INFO: Record<OrderStatus, { label: string; customer: string; badge: string }> = {
-  placed: { label: "Waiting for confirmation", customer: "We have your order. We'll confirm it with you on WhatsApp.", badge: "bg-amber-100 text-amber-900" },
-  confirmed: { label: "Confirmed", customer: "Your order is confirmed and is being prepared.", badge: "bg-sky-100 text-sky-900" },
-  packed: { label: "Packed", customer: "Your order is packed and ready to go.", badge: "bg-indigo-100 text-indigo-900" },
-  dispatched: { label: "Dispatched", customer: "Your order is on its way.", badge: "bg-violet-100 text-violet-900" },
-  delivered: { label: "Delivered", customer: "Your order has been delivered.", badge: "bg-emerald-100 text-emerald-900" },
-  cancelled: { label: "Cancelled", customer: "This order was cancelled.", badge: "bg-fg/10 text-fg/70" },
+  placed: { label: "Waiting for confirmation", customer: "We have your order. We'll confirm it with you on WhatsApp.", badge: "bg-amber-500/20 text-amber-900" },
+  confirmed: { label: "Confirmed", customer: "Your order is confirmed and is being prepared.", badge: "bg-sky-500/20 text-sky-900" },
+  packed: { label: "Packed", customer: "Your order is packed and ready to go.", badge: "bg-indigo-500/20 text-indigo-900" },
+  dispatched: { label: "Dispatched", customer: "Your order is on its way.", badge: "bg-violet-500/20 text-violet-900" },
+  delivered: { label: "Delivered", customer: "Your order has been delivered.", badge: "bg-emerald-500/20 text-emerald-900" },
+  cancelled: { label: "Cancelled", customer: "This order was cancelled.", badge: "bg-burgundy/10 text-burgundy/70" },
 };
 
 /** The steps shown as a progress line; "cancelled" is shown separately. */
@@ -27,7 +27,10 @@ export type OrderItem = {
   name: string;
   sku: string;
   size: string;
+  /** Pieces. Always whole boxes, except in orders from before 30 Dec 2026. */
   qty: number;
+  /** The product's box size when it was ordered. Orders from before 30 Dec 2026 don't have it. */
+  piecesPerBox?: number;
   image: string;
 };
 
@@ -60,6 +63,15 @@ export type Order = {
   updatedAt: string;
 };
 
+/** "2 boxes (4 pieces)", or "3 pieces" in an order from before products had a box size. */
+export const itemQty = (i: Pick<OrderItem, "qty" | "piecesPerBox">) => (i.piecesPerBox ? boxesOf(i.qty / i.piecesPerBox, i.piecesPerBox) : pieces(i.qty));
+
+/** The whole order, counted the same way as its products. */
+export function orderQty(items: Pick<OrderItem, "qty" | "piecesPerBox">[]) {
+  const boxed = items.flatMap((i) => (i.piecesPerBox ? [{ boxes: i.qty / i.piecesPerBox, piecesPerBox: i.piecesPerBox }] : []));
+  return boxed.length === items.length ? totalText(boxed) : pieces(items.reduce((n, i) => n + i.qty, 0));
+}
+
 export const EMPTY_CUSTOMER: OrderCustomer = { businessName: "", name: "", phone: "", email: "", gst: "", address: "", city: "", state: "", pincode: "" };
 
 export const formatDate = (iso: string) =>
@@ -71,8 +83,8 @@ export function orderWhatsappMessage(order: Pick<Order, "id" | "number" | "items
   const lines = [
     `Hello TARA METAL, I've placed order ${order.number} on your website. Please confirm it.`,
     ``,
-    ...order.items.map((i, n) => `${n + 1}. ${i.name}${i.sku ? ` (${i.sku})` : ""}${i.size ? ` · Size: ${i.size}` : ""} · Qty: ${pieces(i.qty)}`),
-    `Total: ${qtyText(totalQty(order.items))}`,
+    ...order.items.map((i, n) => `${n + 1}. ${i.name}${i.sku ? ` (${i.sku})` : ""}${i.size ? ` · Size: ${i.size}` : ""} · Qty: ${itemQty(i)}`),
+    `Total: ${orderQty(order.items)}`,
     ``,
     c.businessName ? `Business: ${c.businessName}` : null,
     `Name: ${c.name} · Phone: ${c.phone}`,

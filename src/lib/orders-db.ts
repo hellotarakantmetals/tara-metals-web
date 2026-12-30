@@ -1,5 +1,6 @@
 import "server-only";
 import { FieldValue, type DocumentSnapshot } from "firebase-admin/firestore";
+import { MAX_BOXES, MAX_PIECES_PER_BOX, type BoxInfo } from "./box";
 import { db } from "./firebase/admin";
 import { EMPTY_CUSTOMER, ORDER_STATUSES, type Order, type OrderCustomer, type OrderItem, type OrderStatus } from "./orders";
 
@@ -11,7 +12,7 @@ import { EMPTY_CUSTOMER, ORDER_STATUSES, type Order, type OrderCustomer, type Or
  * Lists are sorted here rather than in Firestore, so no database indexes have to be set up.
  */
 
-const LIMITS = { text: 200, address: 500, note: 1000, items: 100, qty: 100_000 };
+const LIMITS = { text: 200, address: 500, note: 1000, items: 100 };
 
 const clean = (v: unknown, max = LIMITS.text) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
@@ -73,15 +74,19 @@ export function cleanCustomer(input: unknown): { ok: true; customer: OrderCustom
   return { ok: true, customer };
 }
 
-/** Checks the cart sent at checkout. */
-export function cleanItems(input: unknown): OrderItem[] | null {
+const isCount = (n: number, max: number) => Number.isInteger(n) && n >= 1 && n <= max;
+
+/** Checks the cart sent at checkout. The box size comes from the shop's own catalogue (`live`); what the browser sent is only used for a product no longer in it. */
+export function cleanItems(input: unknown, live: Record<string, BoxInfo>): OrderItem[] | null {
   if (!Array.isArray(input) || input.length === 0 || input.length > LIMITS.items) return null;
   const items: OrderItem[] = [];
   for (const raw of input) {
     const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-    const qty = Number(r.qty);
-    const item = { slug: clean(r.slug), name: clean(r.name), sku: clean(r.sku, 60), size: clean(r.size, 60), qty, image: cleanImage(r.image) };
-    if (!item.slug || !item.name || !Number.isInteger(qty) || qty < 1 || qty > LIMITS.qty) return null;
+    const slug = clean(r.slug);
+    const boxes = Number(r.boxes);
+    const piecesPerBox = Object.hasOwn(live, slug) ? live[slug].piecesPerBox : Number(r.piecesPerBox);
+    const item = { slug, name: clean(r.name), sku: clean(r.sku, 60), size: clean(r.size, 60), qty: boxes * piecesPerBox, piecesPerBox, image: cleanImage(r.image) };
+    if (!slug || !item.name || !isCount(boxes, MAX_BOXES) || !isCount(piecesPerBox, MAX_PIECES_PER_BOX)) return null;
     items.push(item);
   }
   return items;

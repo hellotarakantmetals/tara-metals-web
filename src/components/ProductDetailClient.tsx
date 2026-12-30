@@ -4,19 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import type { StoreProduct } from "@/lib/shopify/types";
 import AddToCartButton from "./AddToCartButton";
-import { CheckIcon, MinusIcon, PlusIcon } from "./Icons";
+import { CheckIcon } from "./Icons";
 import ProductImageZoom from "./ProductImageZoom";
+import QtyStepper from "./shop/QtyStepper";
 import SmartImage from "./SmartImage";
-import UnitChoice from "./UnitChoice";
-import { BOX_NOTE, BOX_SIZE, minBoxes, qtyText, type Unit } from "@/lib/box";
+import { boxInfo, boxesOf } from "@/lib/box";
+import { pieces } from "@/lib/format";
+import { toast } from "@/lib/toast";
 
 export default function ProductDetailClient({ product }: { product: StoreProduct }) {
   const [selectedVariantId, setSelectedVariantId] = useState<string>(product.variants[0]?.id ?? "");
-  // The stepper counts boxes or single pieces, whichever the buyer picked. It starts at the minimum order.
-  const [unit, setUnit] = useState<Unit>("box");
-  const minQty = unit === "box" ? minBoxes(product.moq) : 1;
-  const [quantity, setQuantity] = useState(minQty);
-  const totalPieces = unit === "box" ? quantity * BOX_SIZE : quantity;
+  // Whole boxes, starting at the minimum order.
+  const { piecesPerBox, minBoxes } = boxInfo(product);
+  const [quantity, setQuantity] = useState(minBoxes);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   const selectedVariant =
@@ -50,8 +50,8 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
                 key={`${img.url}-${i}`}
                 type="button"
                 onClick={() => setActiveImageIdx(i)}
-                className={`relative aspect-square overflow-hidden border bg-canvas-alt transition ${
-                  i === activeImageIdx ? "border-accent ring-1 ring-accent" : "border-fg/15 hover:border-accent/50"
+                className={`relative aspect-square overflow-hidden border bg-burgundy/[0.06] transition ${
+                  i === activeImageIdx ? "border-burgundy ring-1 ring-burgundy" : "border-burgundy/20 hover:border-burgundy/50"
                 }`}
               >
                 <SmartImage src={img.url} fallback={product.image} alt={img.altText || product.name} sizes="120px" />
@@ -63,25 +63,25 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
 
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm uppercase tracking-widest text-fg/55">
+          <p className="text-sm uppercase tracking-widest text-burgundy/70">
             SKU {selectedVariant?.sku || product.sku}
           </p>
           <span
             className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
               selectedVariant?.availableForSale
-                ? "border border-accent/40 bg-accent/10 text-accent"
-                : "border border-burgundy-500/40 bg-burgundy-700/10 text-burgundy-700"
+                ? "border border-green-700/40 bg-green-600/10 text-green-800"
+                : "border border-red-600/40 bg-red-600/10 text-red-800"
             }`}
           >
             {selectedVariant?.availableForSale ? "In Stock" : "Out of Stock"}
           </span>
         </div>
 
-        <p className="mt-4 text-lg leading-relaxed text-fg/80">{product.description}</p>
+        <p className="mt-4 text-lg leading-relaxed text-burgundy/80">{product.description}</p>
 
         {hasMultipleVariants && (
           <div className="mt-7">
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            <p className="text-xs font-semibold uppercase tracking-widest text-burgundy">
               Select Option / Size
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -91,12 +91,15 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
                   <button
                     key={v.id}
                     type="button"
-                    onClick={() => setSelectedVariantId(v.id)}
+                    onClick={() => {
+                      setSelectedVariantId(v.id);
+                      toast.info(`Size ${v.title} selected`, "choice");
+                    }}
                     disabled={!v.availableForSale}
                     className={`min-h-[40px] rounded-full border px-4 py-2 text-sm transition ${
                       active
-                        ? "border-cta bg-cta font-semibold text-cta-fg"
-                        : "border-fg/15 text-fg/90 hover:border-accent/60 hover:text-accent"
+                        ? "border-burgundy bg-burgundy font-semibold text-bone"
+                        : "border-burgundy/20 text-burgundy hover:border-burgundy/60 hover:bg-burgundy/10"
                     } disabled:cursor-not-allowed disabled:opacity-40`}
                   >
                     {v.title}
@@ -108,97 +111,69 @@ export default function ProductDetailClient({ product }: { product: StoreProduct
         )}
 
         <div className="mt-7">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Order by</p>
-          <div className="mt-3">
-            <UnitChoice
-              value={unit}
-              onChange={(u) => {
-                setUnit(u);
-                setQuantity(u === "box" ? minBoxes(product.moq) : 1);
-              }}
-              moq={product.moq}
-              label={product.name}
-            />
-          </div>
-          <p className="mt-3 text-sm text-fg/65">
-            MOQ: {qtyText(minBoxes(product.moq) * BOX_SIZE)}. {BOX_NOTE}
+          <p className="text-xs font-semibold uppercase tracking-widest text-burgundy">Boxes</p>
+          <p className="mt-2 text-sm text-burgundy/70">
+            1 box = {pieces(piecesPerBox)}. MOQ: {boxesOf(minBoxes, piecesPerBox)}.
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4">
-          <div className="inline-flex h-12 items-center rounded-full border border-fg/15 bg-canvas-alt px-1">
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.max(minQty, q - 1))}
-              aria-label="Decrease quantity"
-              className="flex h-10 w-10 items-center justify-center text-fg/80 hover:text-accent"
-            >
-              <MinusIcon className="h-4 w-4" />
-            </button>
-            <input
-              type="number"
-              min={minQty}
-              max={Math.max(999, minQty)}
-              value={quantity}
-              onChange={(e) => setQuantity(Math.max(minQty, Math.min(Math.max(999, minQty), Number(e.target.value) || minQty)))}
-              aria-label={unit === "box" ? "Number of boxes" : "Number of pieces"}
-              className="w-12 bg-transparent text-center text-sm font-semibold text-fg focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.min(Math.max(999, minQty), q + 1))}
-              aria-label="Increase quantity"
-              className="flex h-10 w-10 items-center justify-center text-fg/80 hover:text-accent"
-            >
-              <PlusIcon className="h-4 w-4" />
-            </button>
-          </div>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <QtyStepper
+            value={quantity}
+            min={minBoxes}
+            onChange={(n) => {
+              setQuantity(n);
+              toast.info(`Quantity set to ${boxesOf(n, piecesPerBox)}`, "choice");
+            }}
+            label={product.name}
+          />
 
           <AddToCartButton
             product={product}
             size={hasMultipleVariants ? selectedVariant?.title : undefined}
-            qty={totalPieces}
+            boxes={quantity}
             className="min-h-[48px] flex-1 sm:flex-initial"
           />
         </div>
-        <p className="mt-3 text-sm text-fg/65" aria-live="polite">
-          You are adding: <span className="font-semibold text-fg/90">{qtyText(totalPieces)}</span>
+        <p className="mt-3 text-sm text-burgundy/70" aria-live="polite">
+          You are adding: <span className="font-semibold text-burgundy">{boxesOf(quantity, piecesPerBox)}</span>
         </p>
 
-        <dl className="mt-8 divide-y divide-fg/15 rounded-2xl border border-fg/15 bg-surface/60">
+        <dl className="mt-8 divide-y divide-burgundy/20 rounded-2xl border border-burgundy/20 bg-bone">
           {[
             ["Metal", product.metal],
             ["Sizes / capacity", product.sizes],
             ["Color", product.color],
             ["Finish", product.finish],
-            ["Minimum order", qtyText(minBoxes(product.moq) * BOX_SIZE)],
+            ["Box", `1 box = ${pieces(piecesPerBox)}`],
+            ["Minimum order", boxesOf(minBoxes, piecesPerBox)],
             ["Dispatch", "Pan-India dispatch · GST invoice with every order"],
           ]
             .filter(([, v]) => v)
             .map(([k, v]) => (
             <div key={k} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] gap-4 px-5 py-3.5 text-sm">
-              <dt className="text-fg/55">{k}</dt>
-              <dd className="text-fg/90">{v}</dd>
+              <dt className="text-burgundy/70">{k}</dt>
+              <dd className="text-burgundy">{v}</dd>
             </div>
           ))}
         </dl>
 
         {product.uses.length > 0 && (
           <>
-            <h2 className="mt-8 font-sans text-sm font-semibold uppercase tracking-widest text-accent">Ideal for</h2>
+            <h2 className="mt-8 font-sans text-sm font-semibold uppercase tracking-widest text-burgundy">Ideal for</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {product.uses.map((u) => (
-                <li key={u} className="flex items-center gap-1.5 rounded-full border border-fg/15 px-3 py-1.5 text-sm text-fg/80">
-                  <CheckIcon className="h-3.5 w-3.5 text-accent" /> {u}
+                <li key={u} className="flex items-center gap-1.5 rounded-full border border-burgundy/20 px-3 py-1.5 text-sm text-burgundy/80">
+                  <CheckIcon className="h-3.5 w-3.5 text-burgundy" /> {u}
                 </li>
               ))}
             </ul>
           </>
         )}
 
-        <p className="mt-5 text-xs text-fg/55">
+        <p className="mt-5 text-xs text-burgundy/70">
           Looking for custom engraving or large institutional orders? Visit our{" "}
-          <Link href="/bulk-orders" className="text-accent underline-offset-4 hover:underline">
+          <Link href="/bulk-orders" className="text-burgundy underline-offset-4 hover:underline">
             Bulk Orders
           </Link>{" "}
           page.

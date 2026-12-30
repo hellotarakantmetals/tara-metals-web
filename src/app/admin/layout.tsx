@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-canvas-alt/60 text-fg">
+    <div className="min-h-screen bg-bone text-burgundy">
       {(await isAdmin()) ? <AdminShell>{children}</AdminShell> : <div className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6">{children}</div>}
     </div>
   );

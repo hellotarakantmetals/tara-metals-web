@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getSitePhotos } from "@/lib/content";
 import { brandTerms } from "@/data/search-terms";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
+import { SectionTitle } from "@/components/home/HomeSections";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us — Brass & Copper Wholesaler, Pune",
@@ -67,7 +68,7 @@ export default async function AboutPage() {
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl md:text-4xl">Rooted in Pune&apos;s utensil market</h2>
-            <div className="mt-6 space-y-4 leading-relaxed text-fg/80">
+            <div className="mt-6 space-y-4 leading-relaxed text-burgundy/80">
               <p>
                 TARA METAL, also known as Tarakant or Tara Metals, has been trading in metalware since 2000. It is run by {site.owner} from {site.address.street},
                 in the heart of Pune&apos;s traditional utensil and metalware market. We work as a manufacturer, supplier and
@@ -86,32 +87,32 @@ export default async function AboutPage() {
             {/* VERIFY with Tarakant: who founded the business and whether it is family-run across generations. Add that story here once confirmed. */}
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div className="relative col-span-2 aspect-[16/10] overflow-hidden border border-accent/30">
+            <div className="relative col-span-2 aspect-[16/10] overflow-hidden border border-burgundy/30">
               {/* The photo has the logo in its top-right corner; anchoring the crop left keeps it out of frame. */}
               <SmartImage src={photos["about-1"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Brass cow and calf idols in three sizes, lit by diyas" sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-left" />
             </div>
-            <div className="relative aspect-square overflow-hidden border border-accent/30">
+            <div className="relative aspect-square overflow-hidden border border-burgundy/30">
               <SmartImage src={photos["about-2"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Antique-finish copper vase with a hand-engraved floral band" sizes="25vw" />
             </div>
-            <div className="relative aspect-square overflow-hidden border border-accent/30">
+            <div className="relative aspect-square overflow-hidden border border-burgundy/30">
               <SmartImage src={photos["about-3"] ?? PLACEHOLDER} fallback={PLACEHOLDER} alt="Hammered copper drinking glasses with brass bases" sizes="25vw" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section bg-canvas-alt" aria-labelledby="legacy-heading">
+      <section className="section" aria-labelledby="legacy-heading">
         <div className="container">
-          <SectionHeading
+          <SectionTitle
             title="Our legacy"
-            intro="A legacy is what a business has built and carried forward. Ours is more than 25 years of trade in copper, brass and bronze, and the clients who have trusted us with their orders."
+            subtitle="A legacy is what a business has built and carried forward. Ours is more than 25 years of trade in copper, brass and bronze, and the clients who have trusted us with their orders."
           />
           <dl className="mx-auto mt-12 grid max-w-4xl gap-8 text-center sm:grid-cols-3">
             {legacy.map((l) => (
-              <div key={l.label} className="border-accent/30 sm:border-l sm:first:border-l-0">
-                <dt className="font-display text-[3rem] font-medium leading-none text-heading md:text-[3.5rem]">{l.value}</dt>
-                <dd className="mt-3 font-display text-xl text-heading">{l.label}</dd>
-                <dd className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-fg/65">{l.text}</dd>
+              <div key={l.label} className="border-burgundy/30 sm:border-l sm:first:border-l-0">
+                <dt className="font-display text-[3rem] font-medium leading-none text-burgundy md:text-[3.5rem]">{l.value}</dt>
+                <dd className="mt-3 font-display text-xl text-burgundy">{l.label}</dd>
+                <dd className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-burgundy/70">{l.text}</dd>
               </div>
             ))}
           </dl>
@@ -127,29 +128,29 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section bg-burgundy">
         <div className="container">
-          <SectionHeading title="Manufacturer, Supplier & Trader" intro="Three ways we work, so you can buy the way that suits your business." />
+          <SectionTitle title="Manufacturer, Supplier & Trader" subtitle="Three ways we work, so you can buy the way that suits your business." bg="dark" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {roles.map((r) => (
               <div key={r.title} className="card p-7">
-                <h3 className="text-2xl text-accent">{r.title}</h3>
-                <p className="mt-3 leading-relaxed text-fg/70">{r.text}</p>
+                <h3 className="text-2xl text-burgundy">{r.title}</h3>
+                <p className="mt-3 leading-relaxed text-burgundy/70">{r.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section bg-canvas-alt">
+      <section className="section">
         <div className="container">
           <SectionHeading title="How a piece is made" intro="Metalware is a craft. This is what goes into the pieces we supply." />
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {craft.map((c, i) => (
               <li key={c.title} className="card p-7">
                 <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-xl text-accent">{c.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-fg/70">{c.text}</p>
+                <h3 className="mt-3 text-xl text-burgundy">{c.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-burgundy/70">{c.text}</p>
               </li>
             ))}
           </ol>
@@ -161,22 +162,22 @@ export default async function AboutPage() {
           <SectionHeading title="Who we work with" />
           <ul className="mx-auto mt-10 grid max-w-3xl gap-3 sm:grid-cols-2">
             {buyers.map((b) => (
-              <li key={b} className="flex items-center gap-3 rounded-xl border border-fg/[0.14] bg-surface/50 px-4 py-3 text-fg/80">
-                <CheckIcon className="h-4 w-4 shrink-0 text-accent" /> {b}
+              <li key={b} className="flex items-center gap-3 rounded-xl border border-burgundy/15 bg-bone px-4 py-3 text-burgundy/80">
+                <CheckIcon className="h-4 w-4 shrink-0 text-burgundy" /> {b}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section bg-canvas-alt">
+      <section className="section">
         <div className="container">
           <SectionHeading title="How we do business" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {values.map((v) => (
               <div key={v.title} className="card p-7">
-                <h3 className="text-xl text-accent">{v.title}</h3>
-                <p className="mt-3 leading-relaxed text-fg/70">{v.text}</p>
+                <h3 className="text-xl text-burgundy">{v.title}</h3>
+                <p className="mt-3 leading-relaxed text-burgundy/70">{v.text}</p>
               </div>
             ))}
           </div>
@@ -196,7 +197,7 @@ export default async function AboutPage() {
                 "Kitchen storage — masala dabbas, ghee pots, glass jars",
                 "Corporate & festive gift sets with engraving and gift boxes",
               ].map((t) => (
-                <li key={t} className="flex gap-3 text-fg/80"><CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" /> {t}</li>
+                <li key={t} className="flex gap-3 text-burgundy/80"><CheckIcon className="mt-1 h-4 w-4 shrink-0 text-burgundy" /> {t}</li>
               ))}
             </ul>
             <Link href="/products" className="btn-outline mt-8">See the catalogue <ArrowRightIcon className="h-4 w-4" /></Link>
@@ -204,23 +205,13 @@ export default async function AboutPage() {
           <div className="card self-start p-8">
             <h2 className="text-2xl">Business details</h2>
             <dl className="mt-6 space-y-4 text-sm">
-              <div><dt className="text-fg/55">Trade name</dt><dd className="mt-1 text-fg/90">{site.legalName}</dd></div>
-              <div><dt className="text-fg/55">Address</dt><dd className="mt-1 text-fg/90">{fullAddress}</dd></div>
-              <div><dt className="text-fg/55">GSTIN</dt><dd className="mt-1 text-fg/90">{site.gstin}</dd></div>
-              <div><dt className="text-fg/55">Nature of business</dt><dd className="mt-1 text-fg/90">Manufacturer, Supplier &amp; Trader</dd></div>
-              <div><dt className="text-fg/55">Contact</dt><dd className="mt-1 text-fg/90">{site.phoneDisplay} · {site.email}</dd></div>
+              <div><dt className="text-burgundy/70">Trade name</dt><dd className="mt-1 text-burgundy">{site.legalName}</dd></div>
+              <div><dt className="text-burgundy/70">Address</dt><dd className="mt-1 text-burgundy">{fullAddress}</dd></div>
+              <div><dt className="text-burgundy/70">GSTIN</dt><dd className="mt-1 text-burgundy">{site.gstin}</dd></div>
+              <div><dt className="text-burgundy/70">Nature of business</dt><dd className="mt-1 text-burgundy">Manufacturer, Supplier &amp; Trader</dd></div>
+              <div><dt className="text-burgundy/70">Contact</dt><dd className="mt-1 text-burgundy">{site.phoneDisplay} · {site.email}</dd></div>
             </dl>
-            <Link href="/products" className="btn-gold mt-8">Shop the Store <ArrowRightIcon className="h-4 w-4" /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section border-t border-fg/[0.14] bg-canvas-alt">
-        <div className="container text-center">
-          <SectionHeading title="Visit our shop in Pune" intro={`${fullAddress}. ${site.hours.map((h) => `${h.days}: ${h.time}`).join(" · ")}.`} />
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Get Directions</a>
-            <Link href="/contact" className="btn-outline">Contact Us</Link>
+            <Link href="/products" className="btn-primary mt-8">Shop the Store <ArrowRightIcon className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>

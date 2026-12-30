@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { toast } from "@/lib/toast";
 import SmartImage from "./SmartImage";
 import { CloseIcon } from "./Icons";
 
@@ -39,9 +40,13 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
         {tags.map((t) => (
           <button
             key={t}
-            onClick={() => setTag(t)}
+            onClick={() => {
+              setTag(t);
+              const n = t === "All" ? items.length : items.filter((i) => i.tag === t).length;
+              toast.info(`Showing ${t === "All" ? "all photos" : t}: ${n} ${n === 1 ? "photo" : "photos"}`, "filter");
+            }}
             aria-pressed={tag === t}
-            className={`min-h-[44px] rounded-full border px-4 text-sm transition ${tag === t ? "border-cta bg-cta text-cta-fg" : "border-fg/15 text-fg/80 hover:border-accent/60"}`}
+            className={`min-h-[44px] rounded-full border px-4 text-sm transition ${tag === t ? "border-burgundy bg-burgundy text-bone" : "border-burgundy/20 text-burgundy/80 hover:border-burgundy/60"}`}
           >
             {t}
           </button>
@@ -56,8 +61,8 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 <SmartImage src={it.src} fallback={it.fallback} alt={it.alt} className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 640px) 100vw, 33vw" />
               </div>
               <div className="flex items-center justify-between gap-3 px-4 py-3">
-                <span className="text-sm text-fg/90">{it.caption}</span>
-                <span className="shrink-0 text-[11px] uppercase tracking-widest text-accent">{it.tag}</span>
+                <span className="text-sm text-burgundy">{it.caption}</span>
+                <span className="shrink-0 text-[11px] uppercase tracking-widest text-burgundy">{it.tag}</span>
               </div>
             </button>
           </li>
@@ -65,18 +70,18 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
       </ul>
 
       {current && (
-        <div role="dialog" aria-modal="true" aria-label={current.caption} className="theme-dark fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4" onClick={close}>
+        <div role="dialog" aria-modal="true" aria-label={current.caption} className="fixed inset-0 z-[70] flex items-center justify-center bg-burgundy/95 p-4 text-bone" onClick={close}>
           <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <div className="relative aspect-[4/3] overflow-hidden border border-accent/30 bg-canvas">
+            <div className="relative aspect-[4/3] overflow-hidden border border-bone/30 bg-burgundy">
               <SmartImage src={current.src} fallback={current.fallback} alt={current.alt} className="object-contain" sizes="90vw" />
             </div>
-            <p className="mt-3 text-center text-fg/90">{current.caption}</p>
-            <button onClick={close} className="absolute -top-3 right-0 flex h-11 w-11 -translate-y-full items-center justify-center rounded-full border border-accent/40 text-accent" aria-label="Close">
+            <p className="mt-3 text-center text-bone">{current.caption}</p>
+            <button onClick={close} className="absolute -top-3 right-0 flex h-11 w-11 -translate-y-full items-center justify-center rounded-full border border-burgundy/40 text-burgundy" aria-label="Close">
               <CloseIcon />
             </button>
             <div className="mt-4 flex justify-center gap-3">
-              <button onClick={() => step(-1)} className="btn-outline !py-2">‹ Previous</button>
-              <button onClick={() => step(1)} className="btn-outline !py-2">Next ›</button>
+              <button onClick={() => step(-1)} className="btn-bone !py-2">‹ Previous</button>
+              <button onClick={() => step(1)} className="btn-bone !py-2">Next ›</button>
             </div>
           </div>
         </div>

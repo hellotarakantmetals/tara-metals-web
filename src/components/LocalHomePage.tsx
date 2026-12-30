@@ -55,7 +55,7 @@ export default async function LocalHomePage({ lang }: { lang: LocalLang }) {
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[...names].map(([name, slug]) => (
               <li key={slug}>
-                <Link href={`/category/${slug}`} className="card block h-full px-5 py-4 font-semibold text-fg/85 transition hover:text-accent">
+                <Link href={`/category/${slug}`} className="card block h-full px-5 py-4 font-semibold text-burgundy transition">
                   {name}
                 </Link>
               </li>
@@ -64,14 +64,14 @@ export default async function LocalHomePage({ lang }: { lang: LocalLang }) {
         </div>
       </section>
 
-      <section className="section bg-canvas-alt !pt-14">
+      <section className="section !pt-14">
         <div className="container">
           <h2 className="text-2xl md:text-3xl">{t.metalsHeading}</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {t.metals.map((m) => (
               <div key={m.name} className="card p-6">
-                <h3 className="text-xl text-accent">{m.name}</h3>
-                <p className="mt-2 leading-relaxed text-fg/75">{m.text}</p>
+                <h3 className="text-xl text-burgundy">{m.name}</h3>
+                <p className="mt-2 leading-relaxed text-burgundy/80">{m.text}</p>
               </div>
             ))}
           </div>
@@ -82,7 +82,7 @@ export default async function LocalHomePage({ lang }: { lang: LocalLang }) {
         <div className="container grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl md:text-3xl">{t.stepsHeading}</h2>
-            <ol className="mt-6 list-decimal space-y-3 pl-6 leading-relaxed text-fg/80">
+            <ol className="mt-6 list-decimal space-y-3 pl-6 leading-relaxed text-burgundy/80">
               {t.steps.map((s) => (
                 <li key={s}>{s}</li>
               ))}
@@ -90,12 +90,12 @@ export default async function LocalHomePage({ lang }: { lang: LocalLang }) {
           </div>
           <div>
             <h2 className="text-2xl md:text-3xl">{t.buyersHeading}</h2>
-            <p className="mt-6 leading-relaxed text-fg/80">{t.buyers}</p>
+            <p className="mt-6 leading-relaxed text-burgundy/80">{t.buyers}</p>
           </div>
         </div>
       </section>
 
-      <section className="section bg-canvas-alt !pt-14">
+      <section className="section !pt-14">
         <div className="container">
           <h2 className="mb-6 text-2xl md:text-3xl">{t.faqHeading}</h2>
           <FaqList faqs={t.faqs} />
@@ -105,12 +105,12 @@ export default async function LocalHomePage({ lang }: { lang: LocalLang }) {
       <section className="section !pt-14">
         <div className="container">
           <h2 className="text-2xl md:text-3xl">{t.visitHeading}</h2>
-          <address className="mt-4 not-italic leading-relaxed text-fg/80">
+          <address className="mt-4 not-italic leading-relaxed text-burgundy/80">
             {t.address}
             <br />
             {t.hours}
             <br />
-            <a href={`tel:${site.phoneE164}`} className="hover:text-accent">{site.phoneDisplay}</a>
+            <a href={`tel:${site.phoneE164}`} className="underline-offset-4 hover:underline">{site.phoneDisplay}</a>
           </address>
           <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline mt-6">{t.directions}</a>
         </div>

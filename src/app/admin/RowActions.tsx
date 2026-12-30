@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import { CopyIcon, EyeIcon, EyeOffIcon, TrashIcon } from "./AdminIcons";
 import { api } from "./client";
 import { ui } from "./ui";
@@ -14,7 +15,8 @@ export default function ToggleVisible({ id, visible }: { id: string; visible: bo
   async function toggle() {
     setBusy(true);
     const res = await api("PUT", `/api/admin/products/${id}`, { visible: !visible });
-    if (!res.ok) window.alert(res.error);
+    if (!res.ok) toast.error(res.error);
+    else toast.success(visible ? "Product hidden from your website" : "Product is showing on your website", `visible:${id}`);
     setBusy(false);
     router.refresh();
   }
@@ -38,7 +40,8 @@ export function DuplicateProduct({ id }: { id: string }) {
     setBusy(true);
     const res = await api<{ id: string }>("POST", `/api/admin/products/${id}`);
     setBusy(false);
-    if (!res.ok) return window.alert(res.error);
+    if (!res.ok) return toast.error(res.error);
+    toast.success("Copy made. It stays hidden until you show it.");
     router.push(`/admin/products/${res.data.id}`);
   }
 
@@ -59,12 +62,13 @@ export function DeleteProduct({ id, name }: { id: string; name: string }) {
     setBusy(true);
     const res = await api("DELETE", `/api/admin/products/${id}`);
     setBusy(false);
-    if (!res.ok) return window.alert(res.error);
+    if (!res.ok) return toast.error(res.error);
+    toast.success(`Deleted “${name}”`);
     router.refresh();
   }
 
   return (
-    <button type="button" onClick={remove} disabled={busy} className={`${small} !text-red-700 hover:!border-red-300 hover:!bg-red-50`}>
+    <button type="button" onClick={remove} disabled={busy} className={`${small} !text-red-700 hover:!border-red-600/50 hover:!bg-red-600/10`}>
       <TrashIcon className="h-4 w-4" /> {busy ? "…" : "Delete"}
     </button>
   );

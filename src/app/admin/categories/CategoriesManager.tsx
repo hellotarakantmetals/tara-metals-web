@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { toast } from "@/lib/toast";
 import { CheckIcon, PencilIcon, PlusIcon, TrashIcon } from "../AdminIcons";
 import { api } from "../client";
 import { ui } from "../ui";
@@ -16,20 +17,30 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [error, setError] = useState("");
+
+  /** Problems stay on the page as well, because they say what to do next. */
+  function fail(text: string) {
+    setError(text);
+    toast.error(text, "category");
+  }
+  function done(text: string) {
+    setError("");
+    toast.success(text, "category");
+    router.refresh();
+  }
 
   async function add(e: FormEvent) {
     e.preventDefault();
     const name = newName.trim();
     if (!name) return;
-    if (rows.some((r) => r.name.toLowerCase() === name.toLowerCase())) return setMessage({ ok: false, text: `“${name}” already exists.` });
+    if (rows.some((r) => r.name.toLowerCase() === name.toLowerCase())) return fail(`“${name}” already exists.`);
     setBusy("new");
     const res = await api("POST", "/api/admin/categories", { name });
     setBusy(null);
-    if (!res.ok) return setMessage({ ok: false, text: res.error });
+    if (!res.ok) return fail(res.error);
     setNewName("");
-    setMessage({ ok: true, text: `Added “${name}”.` });
-    router.refresh();
+    done(`Category “${name}” added`);
   }
 
   async function rename(row: CategoryRow) {
@@ -38,10 +49,9 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
     setBusy(row.id);
     const res = await api("PUT", `/api/admin/categories/${row.id}`, { name });
     setBusy(null);
-    if (!res.ok) return setMessage({ ok: false, text: res.error });
+    if (!res.ok) return fail(res.error);
     setEditing(null);
-    setMessage({ ok: true, text: `Renamed to “${name}”.` });
-    router.refresh();
+    done(`Category renamed to “${name}”`);
   }
 
   async function remove(row: CategoryRow) {
@@ -49,9 +59,8 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
     setBusy(row.id);
     const res = await api("DELETE", `/api/admin/categories/${row.id}`);
     setBusy(null);
-    if (!res.ok) return setMessage({ ok: false, text: res.error });
-    setMessage({ ok: true, text: `Deleted “${row.name}”.` });
-    router.refresh();
+    if (!res.ok) return fail(res.error);
+    done(`Category “${row.name}” deleted`);
   }
 
   return (
@@ -68,16 +77,12 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
         </button>
       </form>
 
-      {message && (
-        <p role="status" className={message.ok ? ui.success : ui.error}>
-          {message.text}
-        </p>
-      )}
+      {error && <p className={ui.error}>{error}</p>}
 
-      <p className="text-sm text-fg/60">{rows.length} categories</p>
-      <ul className="overflow-hidden rounded-2xl border border-fg/10 bg-white">
+      <p className="text-sm text-burgundy/70">{rows.length} categories</p>
+      <ul className="overflow-hidden rounded-2xl border border-burgundy/15 bg-bone">
         {rows.map((row) => (
-          <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-fg/10 p-4 last:border-b-0">
+          <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-burgundy/15 p-4 last:border-b-0">
             {editing === row.id ? (
               <form
                 onSubmit={(e) => {
@@ -108,8 +113,8 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
             ) : (
               <>
                 <div className="min-w-0">
-                  <p className="text-base font-semibold text-fg">{row.name}</p>
-                  <p className="text-sm text-fg/60">
+                  <p className="text-base font-semibold text-burgundy">{row.name}</p>
+                  <p className="text-sm text-burgundy/70">
                     {row.products} {row.products === 1 ? "product" : "products"}
                   </p>
                 </div>
@@ -119,7 +124,7 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
                     onClick={() => {
                       setEditing(row.id);
                       setEditName(row.name);
-                      setMessage(null);
+                      setError("");
                     }}
                     className={small}
                   >
@@ -130,7 +135,7 @@ export default function CategoriesManager({ rows }: { rows: CategoryRow[] }) {
                     onClick={() => remove(row)}
                     disabled={busy === row.id}
                     title={row.products > 0 ? "Move its products to another category first" : undefined}
-                    className={`${small} !text-red-700 hover:!border-red-300 hover:!bg-red-50`}
+                    className={`${small} !text-red-700 hover:!border-red-600/50 hover:!bg-red-600/10`}
                   >
                     <TrashIcon className="h-4 w-4" /> {busy === row.id ? "…" : "Delete"}
                   </button>

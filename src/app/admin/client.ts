@@ -1,5 +1,15 @@
 /** Browser-side helpers for the admin screens. */
+import { toast } from "@/lib/toast";
+
 export type PhotoRef = { assetId: string; url: string };
+
+/** Goes to the login page, which then says why. */
+export function loginExpired() {
+  const text = "Your login has expired. Please log in again.";
+  toast.afterReload("error", text);
+  window.location.href = "/admin/login";
+  return text;
+}
 
 export async function api<T = Record<string, unknown>>(
   method: "POST" | "PUT" | "PATCH" | "DELETE",
@@ -15,8 +25,7 @@ export async function api<T = Record<string, unknown>>(
     const data = await res.json().catch(() => ({}));
     // A 401 means the login has expired, except on the login form itself, where it means a wrong password.
     if (res.status === 401 && url !== "/api/admin/login") {
-      window.location.href = "/admin/login";
-      return { ok: false, error: "Your login has expired. Please log in again." };
+      return { ok: false, error: loginExpired() };
     }
     if (!res.ok) return { ok: false, error: data.error || "Something went wrong. Please try again." };
     return { ok: true, data };
@@ -60,8 +69,7 @@ export async function uploadPhoto(file: File): Promise<PhotoRef> {
     throw new Error("Could not connect. Please check your internet and try again.");
   }
   if (res.status === 401) {
-    window.location.href = "/admin/login";
-    throw new Error("Your login has expired. Please log in again.");
+    throw new Error(loginExpired());
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "The photo could not be uploaded.");

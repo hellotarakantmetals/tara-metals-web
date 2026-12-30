@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getBoxInfo } from "@/lib/catalog";
 import { getCustomer } from "@/lib/customer-session";
 import { cleanCustomer, cleanItems, createOrder } from "@/lib/orders-db";
 import { orderWhatsappMessage, shopWhatsappLink } from "@/lib/orders";
@@ -9,8 +10,8 @@ export async function POST(req: NextRequest) {
   if (!customer) return NextResponse.json({ error: "Please log in to place your order." }, { status: 401 });
 
   const body = ((await req.json().catch(() => null)) ?? {}) as { items?: unknown; details?: unknown; note?: unknown };
-  const items = cleanItems(body.items);
-  if (!items) return NextResponse.json({ error: "Your cart couldn't be read. Please check it and try again." }, { status: 400 });
+  const items = cleanItems(body.items, await getBoxInfo());
+  if (!items) return NextResponse.json({ error: "Your cart couldn't be read. Please reload the page and try again." }, { status: 400 });
   const details = cleanCustomer(body.details);
   if (!details.ok) return NextResponse.json({ error: details.error }, { status: 400 });
   // Google accounts carry the email; phone logins carry the verified number.

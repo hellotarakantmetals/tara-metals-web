@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { toast } from "@/lib/toast";
 import { CheckIcon, CopyIcon, ImageIcon } from "./AdminIcons";
 import { ui } from "./ui";
 
@@ -47,9 +48,9 @@ function ShapeDrawing({ shape }: { shape: Shape }) {
   const visible = Math.min(shape.width, shape.height) * scale;
   return (
     <span className="flex h-14 w-14 shrink-0 items-center justify-center" aria-hidden>
-      <span className="flex items-center justify-center rounded-[3px] bg-fg/15" style={{ width: shape.width * scale, height: shape.height * scale }}>
-        <span className="flex items-center justify-center rounded-[3px] bg-[#5b3420]" style={{ width: visible, height: visible }}>
-          <span className="h-1/3 w-1/2 rounded-b-full bg-[#d9a441]" />
+      <span className="flex items-center justify-center rounded-[3px] bg-burgundy/15" style={{ width: shape.width * scale, height: shape.height * scale }}>
+        <span className="flex items-center justify-center rounded-[3px] bg-burgundy" style={{ width: visible, height: visible }}>
+          <span className="h-1/3 w-1/2 rounded-b-full bg-marigold" />
         </span>
       </span>
     </span>
@@ -68,37 +69,39 @@ export default function PhotoGuide({ name = "", metal = "", className = "" }: { 
     try {
       await navigator.clipboard.writeText(prompt);
       setCopied("yes");
+      toast.success("Prompt copied. Paste it in your AI tool.", "copy");
       setTimeout(() => setCopied(""), 2500);
     } catch {
       setCopied("failed");
+      toast.error("It couldn't be copied. Tap the text and copy it yourself.", "copy");
     }
   }
 
   return (
     <section className={`rounded-2xl border border-burgundy/15 bg-burgundy/[0.03] p-4 sm:p-5 ${className}`} aria-label="Photo guidelines">
-      <h3 className="flex items-center gap-2 text-base font-semibold text-fg">
+      <h3 className="flex items-center gap-2 text-base font-semibold text-burgundy">
         <ImageIcon className="h-5 w-5 text-burgundy" /> Photo guidelines
       </h3>
-      <p className="mt-1 text-sm text-fg/70">
+      <p className="mt-1 text-sm text-burgundy/70">
         The website shows every product photo as a <b>square, cut from the middle</b>. Customers see the full photo only when they tap to zoom.
       </p>
 
       <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(17rem,100%),1fr))] gap-2.5">
         {SHAPES.map((s) => (
-          <li key={s.id} className={`flex items-center gap-3 rounded-xl border bg-white p-3 ${s.id === "square" ? "border-burgundy/50" : "border-fg/10"}`}>
+          <li key={s.id} className={`flex items-center gap-3 rounded-xl border bg-bone p-3 ${s.id === "square" ? "border-burgundy/50" : "border-burgundy/15"}`}>
             <ShapeDrawing shape={s} />
             <span className="min-w-0 text-sm">
-              <span className="block font-semibold text-fg">
+              <span className="block font-semibold text-burgundy">
                 {s.name} <span className="whitespace-nowrap">({s.ratio})</span>
               </span>
-              <span className="block whitespace-nowrap text-fg/80">{size(s)}</span>
-              <span className="block text-xs text-fg/60">{s.note}</span>
+              <span className="block whitespace-nowrap text-burgundy/80">{size(s)}</span>
+              <span className="block text-xs text-burgundy/70">{s.note}</span>
             </span>
           </li>
         ))}
       </ul>
 
-      <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))] gap-x-6 gap-y-1.5 text-sm text-fg/80">
+      <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))] gap-x-6 gap-y-1.5 text-sm text-burgundy/80">
         {TIPS.map((tip) => (
           <li key={tip} className="flex gap-2">
             <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-burgundy" /> {tip}
@@ -106,21 +109,21 @@ export default function PhotoGuide({ name = "", metal = "", className = "" }: { 
         ))}
       </ul>
 
-      <details className="mt-4 rounded-xl border border-fg/10 bg-white">
+      <details className="mt-4 rounded-xl border border-burgundy/15 bg-bone">
         <summary className="min-h-[44px] cursor-pointer px-4 py-3 text-[15px] font-semibold text-burgundy">Make the photo with an AI tool (ready prompt)</summary>
-        <div className="space-y-3 border-t border-fg/10 p-4">
-          <p className="text-sm text-fg/70">
+        <div className="space-y-3 border-t border-burgundy/15 p-4">
+          <p className="text-sm text-burgundy/70">
             Take a clear photo of the real product, attach it in the AI tool and paste this text. Before you upload the result, check that it looks exactly like
             the product you sell.
           </p>
           <fieldset>
-            <legend className="mb-1.5 text-sm font-semibold text-fg">Photo shape</legend>
+            <legend className="mb-1.5 text-sm font-semibold text-burgundy">Photo shape</legend>
             <div className="flex flex-wrap gap-2">
               {SHAPES.map((s) => (
                 <label
                   key={s.id}
                   className={`inline-flex min-h-[40px] cursor-pointer items-center rounded-full px-3.5 text-sm font-semibold ring-1 focus-within:ring-2 focus-within:ring-burgundy ${
-                    s.id === shapeId ? "bg-burgundy text-white ring-burgundy" : "bg-white text-fg/75 ring-fg/15"
+                    s.id === shapeId ? "bg-burgundy text-bone ring-burgundy" : "bg-bone text-burgundy/80 ring-burgundy/20"
                   }`}
                 >
                   <input
@@ -145,7 +148,7 @@ export default function PhotoGuide({ name = "", metal = "", className = "" }: { 
           <button type="button" onClick={copy} className={ui.btn2}>
             {copied === "yes" ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />} {copied === "yes" ? "Copied" : "Copy prompt"}
           </button>
-          <p className="text-sm text-fg/70" role="status">
+          <p className="text-sm text-burgundy/70" role="status">
             {copied === "failed" && "It couldn't be copied. Tap the text above and copy it yourself."}
           </p>
         </div>

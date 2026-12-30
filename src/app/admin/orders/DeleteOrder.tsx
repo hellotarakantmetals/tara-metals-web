@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import { TrashIcon } from "../AdminIcons";
 import { api } from "../client";
 import { ui } from "../ui";
@@ -16,7 +17,8 @@ export default function DeleteOrder({ id, number }: { id: string; number: string
     setBusy(true);
     const res = await api("DELETE", `/api/admin/orders/${id}`);
     setBusy(false);
-    if (!res.ok) return window.alert(res.error);
+    if (!res.ok) return toast.error(res.error);
+    toast.success(`Order ${number} deleted`);
     router.refresh();
   }
 
@@ -26,7 +28,7 @@ export default function DeleteOrder({ id, number }: { id: string; number: string
       onClick={remove}
       disabled={busy}
       aria-label={`Delete order ${number}`}
-      className={`${ui.btn2} !min-h-[40px] !px-3 !py-1.5 !text-sm !text-red-700 hover:!border-red-300 hover:!bg-red-50`}
+      className={`${ui.btn2} !min-h-[40px] !px-3 !py-1.5 !text-sm !text-red-700 hover:!border-red-600/50 hover:!bg-red-600/10`}
     >
       <TrashIcon className="h-4 w-4" /> {busy ? "…" : "Delete"}
     </button>

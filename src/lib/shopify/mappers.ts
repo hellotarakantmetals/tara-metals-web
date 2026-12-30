@@ -1,3 +1,4 @@
+import { defaultPiecesPerBox } from "../box";
 import type {
   Cart,
   CartLine,
@@ -66,6 +67,7 @@ export type FallbackProductJson = {
   sizes: string;
   unit?: string;
   moq?: number;
+  piecesPerBox?: number;
   color?: string;
   finish: string;
   description: string;
@@ -148,6 +150,7 @@ export function mapShopifyProduct(node: RawShopifyProduct): StoreProduct {
     categoryName: primaryCollection?.title,
     metal,
     sizes,
+    piecesPerBox: defaultPiecesPerBox(node.title, primaryCollection?.title ?? node.productType),
     finish,
     description: node.description,
     uses: uses.length > 0 ? uses : ["Home & kitchen", "Festive gifting", "Temples & hospitality"],
@@ -259,6 +262,7 @@ export function mapFallbackProduct(raw: FallbackProductJson, index: number): Sto
     sizes: describeSizes(raw.sizes, unit),
     unit,
     moq: raw.moq && raw.moq > 0 ? raw.moq : undefined,
+    piecesPerBox: raw.piecesPerBox || defaultPiecesPerBox(raw.name, raw.category),
     color: raw.color?.trim() || undefined,
     finish: raw.finish,
     description: raw.description,

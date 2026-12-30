@@ -3,66 +3,40 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light theme (default): cream page, maroon headings & buttons, dark wine text. Values are RGB triplets. */
+  /* The three brand colours, as RGB triplets so classes like bg-burgundy/10 work. Every page uses only these
+     (bg-bone, text-burgundy, border-marigold…) plus Tailwind's default colours for things like errors. */
   :root {
     color-scheme: light;
-    --canvas: 254 245 233; /* #FEF5E9 cream */
-    --canvas-alt: 248 236 219; /* alternate sections */
-    --surface: 255 252 246; /* cards */
-    --fg: 43 22 26; /* dark wine-brown text */
-    --heading: 128 0 0; /* #800000 maroon */
-    --accent: 128 0 0;
-    --cta: 128 0 0;
-    --cta-fg: 255 255 255;
-  }
-  /* Dark zones (hero, footer, burgundy bands): same classes, maroon background, cream text and accents. */
-  .theme-dark,
-  .panel-burgundy {
-    color-scheme: dark;
-    --canvas: 128 0 0;
-    --canvas-alt: 110 0 0;
-    --surface: 148 24 24;
-    --fg: 254 245 233;
-    --heading: 254 245 233;
-    --accent: 254 245 233;
-    --cta: 254 245 233;
-    --cta-fg: 128 0 0;
-    color: rgb(var(--fg) / 0.8);
-  }
-  /* Light island: a cream card sitting inside a dark zone. */
-  .theme-light {
-    color-scheme: light;
-    --canvas: 254 245 233;
-    --canvas-alt: 248 236 219;
-    --surface: 255 252 246;
-    --fg: 43 22 26;
-    --heading: 128 0 0;
-    --accent: 128 0 0;
-    --cta: 128 0 0;
-    --cta-fg: 255 255 255;
-    color: rgb(var(--fg) / 0.8);
+    --burgundy: 90 23 34; /* #5A1722 */
+    --bone: 240 230 217; /* #F0E6D9, the only white on the site */
+    --marigold: 242 165 46; /* #F2A52E, the one loud colour. As text, only on burgundy */
   }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
   }
   body {
-    @apply relative bg-canvas font-sans text-fg/80 antialiased;
+    @apply relative bg-bone font-sans text-burgundy antialiased;
   }
-  body::before {
-    content: "";
-    @apply pointer-events-none fixed inset-0 z-[1] bg-grain opacity-[0.035] mix-blend-overlay;
-  }
-  h1, h2, h3, h4 {
-    @apply font-display font-normal text-heading;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal;
     text-wrap: balance;
     letter-spacing: -0.01em;
   }
-  ::selection {
-    @apply bg-burgundy text-canvas;
+  /* Named by element, because Tailwind's own grey is set that way and would win over a bare ::placeholder. */
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-burgundy/70;
   }
+  ::selection {
+    @apply bg-marigold text-burgundy;
+  }
+  /* A burgundy ring with a bone gap: one of the two shows on every background. */
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas;
+    @apply outline-none ring-2 ring-burgundy ring-offset-2 ring-offset-bone;
   }
 }
 
@@ -86,93 +60,290 @@
     padding-right: 1.25rem;
   }
   @media (min-width: 640px) {
-    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
   }
   @media (min-width: 1024px) {
-    .container { padding-left: 2rem; padding-right: 2rem; }
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
   }
   @media (min-width: 1536px) {
-    .container { padding-left: 3rem; padding-right: 3rem; }
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
   }
 
   /* Category bubble row (CategoryStrip): swipe on touch screens with no
-     scrollbar; a thin maroon scrollbar for mouse users so they can scroll it. */
-  .category-strip { scrollbar-width: none; }
-  .category-strip::-webkit-scrollbar { display: none; }
+     scrollbar; a thin burgundy scrollbar for mouse users so they can scroll it. */
+  .category-strip {
+    scrollbar-width: none;
+  }
+  .category-strip::-webkit-scrollbar {
+    display: none;
+  }
   @media (hover: hover) and (pointer: fine) {
-    .category-strip { scrollbar-width: thin; scrollbar-color: rgb(var(--accent) / 0.45) transparent; }
-    .category-strip::-webkit-scrollbar { display: block; height: 6px; }
-    .category-strip::-webkit-scrollbar-thumb { background: rgb(var(--accent) / 0.45); border-radius: 9999px; }
-    .category-strip::-webkit-scrollbar-track { background: transparent; }
+    .category-strip {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(var(--burgundy) / 0.45) transparent;
+    }
+    .category-strip::-webkit-scrollbar {
+      display: block;
+      height: 6px;
+    }
+    .category-strip::-webkit-scrollbar-thumb {
+      background: rgb(var(--burgundy) / 0.45);
+      border-radius: 9999px;
+    }
+    .category-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
   }
 
-  .text-gold-sheen {
-    background-image: linear-gradient(135deg, #F1E3C2 0%, #C6A058 35%, #876530 70%, #D4B06C 100%);
-    @apply bg-clip-text text-transparent;
-  }
-
-  /* Buttons — the primary CTA is maroon on light sections and cream on maroon zones (via --cta) */
+  /* Buttons: btn-primary on bone, btn-bone on burgundy areas, btn-marigold (the loud one) on both. */
   .btn {
     @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] transition duration-300;
   }
   .btn-primary {
-    @apply btn border border-cta bg-cta text-cta-fg hover:bg-transparent hover:text-cta;
+    @apply btn border-2 border-burgundy bg-burgundy text-bone hover:bg-transparent hover:text-burgundy;
+  }
+  .btn-bone {
+    @apply text-xs sm:text-base btn border-2 border-bone bg-bone text-burgundy hover:bg-transparent hover:text-bone;
+  }
+  .btn-marigold {
+    @apply text-xs sm:text-base btn border-2 border-marigold bg-marigold text-burgundy hover:bg-burgundy hover:text-marigold;
   }
   .btn-outline {
-    @apply btn border border-fg/25 text-fg hover:border-fg/50 hover:bg-fg/[0.06];
-  }
-  .btn-dark {
-    @apply btn border border-fg/15 bg-transparent text-fg hover:border-fg/40;
+    @apply btn border border-burgundy/40 text-burgundy hover:border-burgundy hover:bg-burgundy/10;
   }
   .btn-link {
-    @apply inline-flex items-center gap-2 text-sm text-accent/90 underline-offset-[6px] transition hover:text-accent hover:underline;
-  }
-  /* Aliases kept so existing markup keeps working */
-  .btn-burgundy {
-    @apply btn-primary;
-  }
-  .btn-gold {
-    @apply btn-primary;
+    @apply inline-flex items-center gap-2 text-sm text-burgundy underline-offset-[6px] transition hover:underline;
   }
 
   .card {
-    @apply relative rounded-[1.75rem] border border-fg/[0.14] bg-surface/70 transition duration-500 before:absolute before:inset-x-6 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-gradient-to-r before:from-transparent before:via-accent before:to-transparent before:transition before:duration-500 hover:-translate-y-1 hover:border-accent/25 hover:shadow-lift hover:before:scale-x-100;
-  }
-  .hairline {
-    @apply border-fg/[0.14];
+    @apply relative rounded-[1.75rem] border border-burgundy/20 bg-bone transition duration-500 before:absolute before:inset-x-6 before:top-0 before:h-px before:origin-left before:scale-x-0 before:bg-gradient-to-r before:from-transparent before:via-marigold before:to-transparent before:transition before:duration-500 hover:-translate-y-1 hover:border-burgundy/40 hover:shadow-lift hover:before:scale-x-100;
   }
   .section {
     @apply py-20 md:py-28 lg:py-32;
   }
-  /* Burgundy band — a dark editorial panel between cream sections (dark zone, see :root above) */
-  .panel-burgundy {
-    @apply border-y border-accent/20 bg-burgundy-band;
-  }
-  .divider-gold {
-    @apply mx-auto h-px w-24 bg-gradient-to-r from-transparent via-accent to-transparent;
-  }
   .num {
-    @apply font-display text-2xl text-accent/80;
+    @apply font-display text-2xl text-burgundy/80;
   }
 
   .prose-legal h2 {
-    @apply mb-3 mt-10 text-2xl text-accent;
+    @apply mb-3 mt-10 text-2xl;
   }
   .prose-legal h3 {
-    @apply mb-2 mt-6 text-lg text-fg;
+    @apply mb-2 mt-6 text-lg;
   }
   .prose-legal p,
   .prose-legal li {
-    @apply leading-relaxed text-fg/80;
+    @apply leading-relaxed text-burgundy/80;
   }
   .prose-legal ul {
-    @apply my-3 list-disc space-y-1 pl-6 marker:text-accent;
+    @apply my-3 list-disc space-y-1 pl-6 marker:text-burgundy;
   }
   .prose-legal a {
-    @apply text-accent underline-offset-4 hover:underline;
+    @apply font-semibold text-burgundy underline underline-offset-4 hover:no-underline;
   }
 }
 
+/* ───────── Animations ─────────
+   Add a class to any element: animate-shake, hover:animate-shake, group-hover:animate-right-left, md:animate-fade-in…
+   - Wait before it starts: animate-delay-50 to animate-delay-2000 in steps of 50, or animate-delay-[1.2s].
+   - Change the speed: [animation-duration:5s]
+   - animate-slide-* moves in from outside, so give its parent overflow-hidden.
+   They sit in the components layer so the delay, the speed and animate-none can override them. The keyframes use
+   translate, scale and rotate instead of transform, so classes like -translate-x-1/2 and rotate-45 keep working. */
+@layer components {
+  /* Keep going */
+  .animate-up-down {
+    animation: up-down 3s ease-in-out infinite;
+  }
+  .animate-right-left {
+    animation: right-left 2s ease-in-out infinite;
+  }
+  .animate-swing {
+    animation: swing 2.5s ease-in-out infinite;
+    transform-origin: top center; /* like a hanging bell or lamp */
+  }
+  .animate-heartbeat {
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+  .animate-glow {
+    animation: glow 2s ease-out infinite;
+  }
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .animate-shimmer {
+    animation: shimmer 7s linear infinite;
+  }
+
+  /* Play once, to get attention */
+  .animate-shake {
+    animation: shake 2s ease-in-out both;
+  }
+  .animate-wiggle {
+    animation: wiggle 0.8s ease-in-out both;
+  }
+  .animate-pop {
+    animation: pop 0.5s ease-out both;
+  }
+
+  /* Play once, to appear or leave. slide-right moves to the right, slide-in-right comes in from the right. */
+  .animate-slide-right {
+    animation: slide-right 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-slide-left {
+    animation: slide-left 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-slide-up {
+    animation: slide-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-slide-down {
+    animation: slide-down 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-slide-in-left {
+    animation: slide-in-left 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-slide-in-right {
+    animation: slide-in-right 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: fade-in 1s ease-out both;
+  }
+  .animate-fade-out {
+    animation: fade-out 1s ease-in both;
+  }
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in-down {
+    animation: fade-in-down 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-zoom-in {
+    animation: zoom-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-zoom-out {
+    animation: zoom-out 1s ease-in both;
+  }
+}
+
+@keyframes up-down {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+@keyframes right-left {
+  0%, 100% { translate: 0 0; }
+  25% { translate: 10px 0; }
+  75% { translate: -10px 0; }
+}
+@keyframes swing {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 8deg; }
+  75% { rotate: -8deg; }
+}
+@keyframes heartbeat {
+  0%, 40%, 100% { scale: 1; }
+  15% { scale: 1.12; }
+  25% { scale: 1; }
+  32% { scale: 1.08; }
+}
+@keyframes glow {
+  0% { box-shadow: 0 0 0 0 rgb(var(--marigold) / 0.6); }
+  70%, 100% { box-shadow: 0 0 0 14px rgb(var(--marigold) / 0); }
+}
+@keyframes spin-slow {
+  to { rotate: 360deg; }
+}
+@keyframes marquee {
+  to { translate: -50% 0; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes shake {
+  0%, 100% { translate: 0 0; }
+  15%, 45%, 75% { translate: -6px 0; }
+  30%, 60% { translate: 6px 0; }
+  90% { translate: 3px 0; }
+}
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  20%, 60% { rotate: -6deg; }
+  40%, 80% { rotate: 6deg; }
+}
+@keyframes pop {
+  0% { opacity: 0; scale: 0.6; }
+  70% { opacity: 1; scale: 1.08; }
+  100% { scale: 1; }
+}
+@keyframes slide-right {
+  from { translate: -100% 0; }
+  to { translate: 0 0; }
+}
+@keyframes slide-left {
+  from { translate: 100% 0; }
+  to { translate: 0 0; }
+}
+@keyframes slide-up {
+  from { translate: 0 100%; }
+  to { translate: 0 0; }
+}
+@keyframes slide-down {
+  from { translate: 0 -100%; }
+  to { translate: 0 0; }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; translate: -32px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; translate: 32px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fade-in-down {
+  from { opacity: 0; translate: 0 -24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes zoom-in {
+  from { opacity: 0; scale: 0.92; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes zoom-out {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.92; }
+}
+
+/* Visitors who ask their device for less motion see the end state straight away. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -183,7 +354,6 @@
     scroll-behavior: auto !important;
   }
 }
-
 
 /* ───────── Google page translator (Marathi / Hindi) ─────────
    Our own switcher in the header replaces Google's toolbar, tooltips and highlight, so hide all of them
@@ -206,4 +376,27 @@ body > .skiptranslate,
 .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
   background: none !important;
   box-shadow: none !important;
+}
+
+/* Hide the browser scrollbar site-wide. Mouse wheel, trackpad, touch and keyboard scrolling still work.
+   Don't set `overflow` on html here: it stops the mobile menu and photo zoom from locking the page behind them. */
+html,
+body {
+  scrollbar-width: none; /* Firefox, Chrome, Edge, Safari 18.2+ */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* older Chrome, Edge and Safari */
+}
+
+/* This project uses Tailwind 3: write custom classes in @layer (not @utility), and put theme values
+   in tailwind.config.ts (not @theme). */
+@layer utilities {
+  /* Same treatment for a scroll area inside the page, such as a sideways card row. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

@@ -1,9 +1,11 @@
+import { MAX_PIECES_PER_BOX } from "./box";
+
 /**
  * Turns the rows of the shop's products sheet (Excel or CSV) into products. Used in the browser to read the file and
  * again on the server to check what was sent, so both always follow the same rules.
  *
  * Columns are found by their heading, in any order, so the shop's own sheet works as it is:
- *   Sr. No. · Title or Name · Description or Specification · Category · Metal · Sizes · Unit · MOQ · Color · Product code
+ *   Sr. No. · Title or Name · Description or Specification · Category · Metal · Sizes · Unit · Pieces per box · MOQ · Color · Product code
  * Only the name column is required.
  *
  * Rows are forgiving, because the sheet is typed by hand:
@@ -11,7 +13,7 @@
  *   - the same product on several rows (one row per size) becomes one product with all the sizes;
  *   - a row with no name but a size, directly under a product, adds that size to it;
  *   - sizes can be separated with commas or "/" ("7, 8, 9" or "S/M/L");
- *   - "2 pc", "2 pcs" and "2" are all a minimum order of 2.
+ *   - "2 pc", "2 pcs" and "2" are all 2 pieces, for the box as well as the minimum order.
  */
 
 export const UNITS = ["inch", "cm", "kg", "litre"] as const;
@@ -25,6 +27,8 @@ export type SheetProduct = {
   unit: string;
   /** Pieces; 0 when the sheet doesn't say. */
   moq: number;
+  /** Also 0 when the sheet doesn't say. */
+  piecesPerBox: number;
   color: string;
   sku: string;
   /** The sheet rows it came from, for messages ("row 4"). */
@@ -32,8 +36,10 @@ export type SheetProduct = {
 };
 
 type Field = Exclude<keyof SheetProduct, "rows">;
+type CountField = "moq" | "piecesPerBox";
+type TextField = Exclude<Field, CountField>;
 
-export const LIMITS: Record<Exclude<Field, "moq">, number> = {
+export const LIMITS: Record<TextField, number> = {
   name: 160,
   category: 80,
   description: 4000,
@@ -52,12 +58,13 @@ export const FIELD_LABELS: Record<Field, string> = {
   sizes: "Sizes",
   unit: "Unit",
   moq: "Minimum order",
+  piecesPerBox: "Pieces per box",
   color: "Color",
   sku: "Product code",
 };
 
 /** Headings for an empty sheet the shop can download and fill in. */
-export const TEMPLATE_HEADINGS = ["Sr. No.", "Title or Name", "Description or Specification", "Category", "Metal", "Sizes", "Unit", "MOQ", "Color"];
+export const TEMPLATE_HEADINGS = ["Sr. No.", "Title or Name", "Description or Specification", "Category", "Metal", "Sizes", "Unit", "Pieces per box", "MOQ (pieces)", "Color"];
 
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
@@ -69,6 +76,7 @@ function fieldForHeading(heading: string): Field | null {
   if (h.startsWith("categor")) return "category";
   if (h === "metal" || h === "material" || h.startsWith("metal")) return "metal";
   if (h === "size" || h === "sizes" || h.startsWith("size")) return "sizes";
+  if (h === "boxsize" || /^((pieces|piece|pcs|pc|units|unit|nos|qty|quantity)(per|in)?|per|in)(one|each|a)?box$/.test(h)) return "piecesPerBox";
   if (h.startsWith("unit")) return "unit";
   if (h.startsWith("moq") || h.startsWith("minimumorder") || h.startsWith("minorder")) return "moq";
   if (h === "color" || h === "colour" || h.startsWith("colo")) return "color";
@@ -90,7 +98,7 @@ export function normaliseUnit(raw: string): string {
 }
 
 /** "2 pc", "2 pcs", "2" → 2. Returns null when there is no number to read. */
-export function parseMoq(raw: string): number | null {
+export function parsePieces(raw: string): number | null {
   const m = raw.trim().match(/^(\d{1,6})(\s*(pc|pcs|piece|pieces|nos|no|units?)\.?)?$/i);
   return m ? Number.parseInt(m[1], 10) : null;
 }
@@ -161,7 +169,7 @@ export function parseSheetRows(rows: string[][]): ParseResult {
     const key = name.toLowerCase();
     target ??= byName.get(key) ?? null;
     if (!target) {
-      target = { name, category: "", description: "", metal: "", sizes: "", unit: "", moq: 0, color: "", sku: "", rows: [] };
+      target = { name, category: "", description: "", metal: "", sizes: "", unit: "", moq: 0, piecesPerBox: 0, color: "", sku: "", rows: [] };
       byName.set(key, target);
       products.push(target);
     }
@@ -181,9 +189,15 @@ export function parseSheetRows(rows: string[][]): ParseResult {
     }
 
     if (cells.moq) {
-      const moq = parseMoq(cells.moq);
+      const moq = parsePieces(cells.moq);
       if (moq === null) problems.push(`Row ${rowNumber}: MOQ “${cells.moq}” should be a number of pieces, like 2, so it was left empty.`);
       else setOnce(target, "moq", moq, rowNumber, problems);
+    }
+
+    if (cells.piecesPerBox) {
+      const n = parsePieces(cells.piecesPerBox);
+      if (n === null || n > MAX_PIECES_PER_BOX) problems.push(`Row ${rowNumber}: Pieces per box “${cells.piecesPerBox}” should be a number up to ${MAX_PIECES_PER_BOX}, like 2, so it was left empty.`);
+      else setOnce(target, "piecesPerBox", n, rowNumber, problems);
     }
 
     for (const field of ["category", "description", "metal", "color", "sku"] as const) {
@@ -220,10 +234,10 @@ export function cleanSentProducts(input: unknown, max = 5000): SheetProduct[] | 
   for (const item of input) {
     if (!item || typeof item !== "object") return null;
     const r = item as Record<string, unknown>;
-    const text = (k: Exclude<Field, "moq">) => (typeof r[k] === "string" ? (k === "description" ? (r[k] as string).trim() : oneLine(r[k] as string)).slice(0, LIMITS[k]) : "");
+    const count = (k: CountField, max: number) => (Number.isInteger(r[k]) && (r[k] as number) > 0 && (r[k] as number) <= max ? (r[k] as number) : 0);
+    const text = (k: TextField) => (typeof r[k] === "string" ? (k === "description" ? (r[k] as string).trim() : oneLine(r[k] as string)).slice(0, LIMITS[k]) : "");
     const name = text("name");
     if (!name) return null;
-    const moq = Number(r.moq ?? 0);
     out.push({
       name,
       category: text("category"),
@@ -231,7 +245,8 @@ export function cleanSentProducts(input: unknown, max = 5000): SheetProduct[] | 
       metal: text("metal"),
       sizes: splitSizes(text("sizes")).join(", ").slice(0, LIMITS.sizes),
       unit: normaliseUnit(text("unit")),
-      moq: Number.isInteger(moq) && moq > 0 && moq <= 1_000_000 ? moq : 0,
+      moq: count("moq", 1_000_000),
+      piecesPerBox: count("piecesPerBox", MAX_PIECES_PER_BOX),
       color: text("color"),
       sku: text("sku"),
       rows: Array.isArray(r.rows) ? r.rows.filter((n): n is number => Number.isInteger(n)).slice(0, 50) : [],

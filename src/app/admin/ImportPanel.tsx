@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "@/lib/toast";
+import { loginExpired } from "./client";
 import { ui } from "./ui";
 
 type Progress = { total: number; copied: number; failed: number; more: boolean; done: boolean; problems: string[] };
@@ -16,25 +18,33 @@ export default function ImportPanel() {
   async function start() {
     setBusy(true);
     setError("");
+    toast.info("Copying your products. Please keep this page open.", "import");
     try {
       // Large jobs run in rounds because hosting stops a single request after about a minute.
       for (let round = 0; round < 40; round++) {
         const res = await fetch("/api/admin/import", { method: "POST" });
         if (res.status === 401) {
-          window.location.href = "/admin/login";
+          loginExpired();
           return;
         }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || "The copy stopped. Please try again.");
         setProgress(data);
         if (data.done) {
+          toast.success("All products are copied", "import");
           router.refresh();
           return;
         }
-        if (!data.more) break; // stopped because something failed
+        if (!data.more) {
+          // Stopped because something failed.
+          toast.error("Some items could not be copied. Please try again.", "import");
+          break;
+        }
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "The copy stopped. Please try again.");
+      const text = e instanceof Error ? e.message : "The copy stopped. Please try again.";
+      setError(text);
+      toast.error(text, "import");
     }
     setBusy(false);
   }
@@ -48,11 +58,11 @@ export default function ImportPanel() {
         Your website&apos;s current products, photos, gallery and FAQs need to be copied into this admin once. After that you can change
         anything from here. It takes a few minutes. Please keep this page open.
       </p>
-      <p className="mt-2 text-[15px] text-fg/70">Nothing on your website changes until the copy finishes.</p>
+      <p className="mt-2 text-[15px] text-burgundy/70">Nothing on your website changes until the copy finishes.</p>
 
       {progress && (
         <div className="mt-4" aria-live="polite">
-          <div className="h-3 overflow-hidden rounded-full bg-fg/10">
+          <div className="h-3 overflow-hidden rounded-full bg-burgundy/10">
             <div className="h-full rounded-full bg-burgundy transition-all" style={{ width: `${percent}%` }} />
           </div>
           <p className="mt-2 text-sm">
