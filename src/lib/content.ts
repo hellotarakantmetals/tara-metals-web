@@ -2,6 +2,7 @@
  * Website content. Comes from Sanity (edited at /admin) once the one-time import has been run;
  * until then, or if Sanity can't be reached, it comes from the JSON files in src/data.
  */
+import { resized } from "./photo-url";
 import { textDefaults } from "./site-photo-slots";
 import faqsJson from "@/data/faqs.json";
 import galleryJson from "@/data/gallery.json";
@@ -35,8 +36,8 @@ async function query<T>(groq: string): Promise<T | null> {
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-/** Sanity's image CDN resizes and converts on the fly; SVGs are served as they are. */
-const sized = (url: string) => (url.endsWith(".svg") ? url : `${url}?w=1200&fit=max&auto=format`);
+/** The size used on the website's pages. */
+const sized = (url: string) => resized(url, 1200);
 
 const FALLBACK_IMAGE = "/images/products/brass-thali.svg";
 
@@ -96,7 +97,7 @@ export async function getSanityProducts(): Promise<StoreProduct[] | null> {
     `*[_type == "product" && defined(name) && visible != false] | order(coalesce(order, 0) asc, _createdAt desc) {
       _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, piecesPerBox, color, finish, description, uses, featured, inStock, fallbackImage,
       // Photos from the first import (17 Dec) were AI/stock stand-ins; only the owner's own uploads are shown.
-      "photos": photos[asset->_createdAt >= "2026-12-18"].asset->url,
+      "photos": photos[defined(cloudinary) || asset->_createdAt >= "2026-12-18"]{ "url": coalesce(cloudinary, asset->url) }.url,
       "category": category->{ name, "slug": slug.current }
     }`,
   );
@@ -147,17 +148,17 @@ const REAL_PHOTOS_FROM = "2026-12-28T12:15:00Z";
 
 export async function getGallery(): Promise<GalleryEntry[]> {
   const rows = await query<
-    { photo: string | null; uploaded: string | null; caption: string; alt: string | null; tag: string; square: boolean | null; fallbackImage: string | null }[]
+    { photo: string | null; own: boolean | null; caption: string; alt: string | null; tag: string; square: boolean | null; fallbackImage: string | null }[]
   >(
-    `*[_type == "galleryPhoto" && defined(photo.asset)] | order(coalesce(order, 0) asc, _createdAt desc) {
-      "photo": photo.asset->url, "uploaded": photo.asset->_createdAt, caption, alt, tag, square, fallbackImage
+    `*[_type == "galleryPhoto" && (defined(photo.cloudinary) || defined(photo.asset))] | order(coalesce(order, 0) asc, _createdAt desc) {
+      "photo": coalesce(photo.cloudinary, photo.asset->url), "own": defined(photo.cloudinary) || photo.asset->_createdAt >= "${REAL_PHOTOS_FROM}", caption, alt, tag, square, fallbackImage
     }`,
   );
   if (!rows) return galleryJson as GalleryEntry[];
   return rows.map((g) => ({
     src: g.fallbackImage || "/images/gallery/showroom.svg",
     // Older gallery photos were stand-ins; only photos the owner uploads from now on are shown.
-    photo: g.photo && (g.uploaded ?? "") >= REAL_PHOTOS_FROM ? sized(g.photo) : undefined,
+    photo: g.photo && g.own ? sized(g.photo) : undefined,
     square: g.square ?? false,
     alt: g.alt || g.caption,
     caption: g.caption,
@@ -199,14 +200,14 @@ export async function getReviews(): Promise<Review[]> {
 /** Photos for the home page top banner, uploaded at /admin/hero. Null or empty means: use the built-in photos. */
 export async function getHeroPhotos(): Promise<{ src: string; alt: string }[] | null> {
   const rows = await query<{ url: string | null; src: string | null; alt: string | null }[]>(
-    `*[_type == "heroPhoto" && (defined(photo.asset) || defined(src))] | order(coalesce(order, 0) asc, _createdAt asc) { "url": photo.asset->url, src, alt }`,
+    `*[_type == "heroPhoto" && (defined(photo.cloudinary) || defined(photo.asset) || defined(src))] | order(coalesce(order, 0) asc, _createdAt asc) { "url": coalesce(photo.cloudinary, photo.asset->url), src, alt }`,
   );
   return rows?.filter((r) => r.url || r.src).map((r) => ({ src: r.url ? sized(r.url) : "/placeholder.svg", alt: r.alt || "Brass, copper and kansa metalware from TARA METAL" })) ?? null;
 }
 
 /** Photos the owner put in fixed spots on the website at /admin/photos, by spot id. Empty spots show the placeholder. */
 export async function getSitePhotos(): Promise<Record<string, string>> {
-  const rows = await query<{ slot: string; url: string | null }[]>(`*[_type == "sitePhoto" && defined(photo.asset)] { slot, "url": photo.asset->url }`);
+  const rows = await query<{ slot: string; url: string | null }[]>(`*[_type == "sitePhoto" && (defined(photo.cloudinary) || defined(photo.asset))] { slot, "url": coalesce(photo.cloudinary, photo.asset->url) }`);
   return Object.fromEntries((rows ?? []).filter((r) => r.url).map((r) => [r.slot, sized(r.url!)]));
 }
 

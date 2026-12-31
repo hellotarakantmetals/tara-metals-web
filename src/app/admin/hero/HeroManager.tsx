@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { toast } from "@/lib/toast";
+import { resized } from "@/lib/photo-url";
 import { CameraIcon, CheckIcon, TrashIcon } from "../AdminIcons";
 import { api, uploadPhoto } from "../client";
 import { ui } from "../ui";
@@ -10,7 +11,6 @@ import { ui } from "../ui";
 type Row = { id: string; url: string; alt: string };
 
 const small = `${ui.btn2} !min-h-[40px] !px-3 !py-1.5 !text-sm`;
-const cdn = (url: string, w: number, h: number) => (url.startsWith("https://cdn.sanity.io") ? `${url}?w=${w}&h=${h}&fit=crop&auto=format` : url);
 
 /** Reads a photo's size in the browser, to warn before uploading one that will look blurry or badly cropped. */
 function photoSize(file: File): Promise<{ w: number; h: number } | null> {
@@ -35,7 +35,7 @@ function BannerPreview({ photos }: { photos: string[] }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={src + i}
-          src={cdn(src, 240, 300)}
+          src={resized(src, 240, 300)}
           alt=""
           className="aspect-[3/4] shrink-0 rounded-md object-cover shadow-md"
           style={{ height: `${[88, 62, 44][i]}%`, opacity: [1, 0.9, 0.75][i] }}
@@ -202,12 +202,12 @@ export default function HeroManager({ rows }: { rows: Row[] }) {
                     <div className="flex gap-2 p-2">
                       <figure className="flex-[3]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={cdn(row.url, 300, 400)} alt="" className="aspect-[3/4] w-full rounded-lg object-cover" />
+                        <img src={resized(row.url, 300, 400)} alt="" className="aspect-[3/4] w-full rounded-lg object-cover" />
                         <figcaption className="mt-1 text-center text-xs text-burgundy/70">On a phone</figcaption>
                       </figure>
                       <figure className="flex-[4] self-start">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={cdn(row.url, 400, 400)} alt="" className="aspect-square w-full rounded-lg object-cover" />
+                        <img src={resized(row.url, 400, 400)} alt="" className="aspect-square w-full rounded-lg object-cover" />
                         <figcaption className="mt-1 text-center text-xs text-burgundy/70">On a computer</figcaption>
                       </figure>
                     </div>

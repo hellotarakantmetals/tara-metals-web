@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "move-photos": "node --env-file=.env.local scripts/move-photos-to-cloudinary.mjs"
   },
   "dependencies": {
     "@sanity/icons": "~3.8.0",

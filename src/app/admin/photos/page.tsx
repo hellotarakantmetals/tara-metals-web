@@ -25,7 +25,7 @@ export default async function SitePhotosPage() {
       client.fetch<{ name: string; slug: string }[]>(
         `*[_type == "category" && ${published} && defined(name)] | order(coalesce(order, 0) asc, name asc) { name, "slug": slug.current }`,
       ),
-      client.fetch<{ slot: string; url: string | null }[]>(`*[_type == "sitePhoto" && ${published}] { slot, "url": photo.asset->url }`),
+      client.fetch<{ slot: string; url: string | null }[]>(`*[_type == "sitePhoto" && ${published}] { slot, "url": coalesce(photo.cloudinary, photo.asset->url) }`),
       client.fetch<{ key: string; value: string | null }[]>(`*[_type == "siteText" && ${published}] { key, value }`),
     ]);
     const groups: SlotGroup[] = [

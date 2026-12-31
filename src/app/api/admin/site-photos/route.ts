@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { deny, fail, sanityMessage } from "@/lib/admin/api";
+import { photoValue } from "@/lib/admin/photos";
 import { refreshWebsite, writeClient } from "@/lib/admin/sanity";
 
 const SLOT = /^[a-z0-9-]{1,80}$/;
-const ASSET_ID = /^image-[A-Za-z0-9]+-\d+x\d+-[a-z0-9]+$/;
 
 /** Put a photo in one spot on the website. */
 export async function PUT(req: NextRequest) {
@@ -11,13 +11,14 @@ export async function PUT(req: NextRequest) {
   if (denied) return denied;
   const body = (await req.json().catch(() => null)) as { slot?: unknown; assetId?: unknown } | null;
   if (typeof body?.slot !== "string" || !SLOT.test(body.slot)) return fail("Unknown photo spot.");
-  if (typeof body.assetId !== "string" || !ASSET_ID.test(body.assetId)) return fail("Please add the photo again.");
+  const photo = photoValue(body.assetId);
+  if (!photo) return fail("Please add the photo again.");
   try {
     await writeClient().createOrReplace({
       _id: `site-${body.slot}`,
       _type: "sitePhoto",
       slot: body.slot,
-      photo: { _type: "image", asset: { _type: "reference", _ref: body.assetId } },
+      photo,
     });
     refreshWebsite();
     return NextResponse.json({ ok: true });

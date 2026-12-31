@@ -1,5 +1,6 @@
 /** Browser-side helpers for the admin screens. */
 import { toast } from "@/lib/toast";
+import { asDownload, resized } from "@/lib/photo-url";
 
 export type PhotoRef = { assetId: string; url: string };
 
@@ -78,13 +79,12 @@ export async function uploadPhoto(file: File): Promise<PhotoRef> {
 
 /**
  * A link that saves the stored photo to the computer or phone, named after the product ("param-jyoti-1.jpg").
- * Sanity sends it as a download when "dl" is in the address; the HTML download attribute doesn't work across websites.
+ * The photo's own website has to send it as a download; the HTML download attribute doesn't work across websites.
  */
 export function downloadUrl(url: string, name: string, position: number) {
   const base = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "product";
-  const type = url.match(/\.([a-z0-9]+)$/i)?.[1] ?? "jpg";
-  return `${url}?dl=${base}-${position}.${type}`;
+  return asDownload(url, `${base}-${position}`);
 }
 
-/** A small preview URL for a stored photo (Sanity resizes on its servers). */
-export const thumb = (url: string, size = 300) => (url.endsWith(".svg") || url.startsWith("/") ? url : `${url}?w=${size}&h=${size}&fit=crop&auto=format`);
+/** A small square preview of a stored photo. */
+export const thumb = (url: string, size = 300) => resized(url, size, size);

@@ -1,6 +1,7 @@
 import "server-only";
 import crypto from "node:crypto";
 import { MAX_PIECES_PER_BOX } from "@/lib/box";
+import { photoValue } from "./photos";
 
 /** What the admin can add, change or remove, and how each field in the request is checked before it is saved. */
 type Spec = {
@@ -91,9 +92,6 @@ export const kinds: Record<KindName, Kind> = {
 
 export const isKind = (v: string): v is KindName => Object.hasOwn(kinds, v);
 
-const ASSET_ID = /^image-[A-Za-z0-9]+-\d+x\d+-[a-z0-9]+$/;
-const image = (assetId: string) => ({ _type: "image", asset: { _type: "reference", _ref: assetId } });
-
 type Result = { ok: true; fields: Record<string, unknown> } | { ok: false; error: string };
 
 /**
@@ -154,18 +152,18 @@ export function parseBody(kind: KindName, body: unknown, creating: boolean): Res
         fields.category = { _type: "reference", _ref: value };
         break;
       case "photo": {
-        const id = (value as { assetId?: unknown } | null)?.assetId;
-        if (typeof id !== "string" || !ASSET_ID.test(id)) return missing;
-        fields[spec.key] = image(id);
+        const photo = photoValue((value as { assetId?: unknown } | null)?.assetId);
+        if (!photo) return missing;
+        fields[spec.key] = photo;
         break;
       }
       case "photos": {
         if (!Array.isArray(value)) return { ok: false, error: "Photos are not valid." };
-        const ids = value.map((v) => (v as { assetId?: unknown })?.assetId);
-        if (ids.length > 20 || ids.some((id) => typeof id !== "string" || !ASSET_ID.test(id))) {
+        const photos = value.map((v) => photoValue((v as { assetId?: unknown })?.assetId));
+        if (photos.length > 20 || photos.includes(null)) {
           return { ok: false, error: "One of the photos is not valid. Please add it again." };
         }
-        fields[spec.key] = (ids as string[]).map((id) => ({ ...image(id), _key: crypto.randomBytes(5).toString("hex") }));
+        fields[spec.key] = photos.map((photo) => ({ ...photo, _key: crypto.randomBytes(5).toString("hex") }));
         break;
       }
     }

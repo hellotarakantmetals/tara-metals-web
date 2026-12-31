@@ -1,4 +1,5 @@
 import { getProducts, getShopCategories } from "@/lib/catalog";
+import { isUploadedPhoto } from "@/lib/photo-url";
 import { legalNav, site } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -6,7 +7,7 @@ export const revalidate = 3600;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 const abs = (src: string) => (src.startsWith("http") ? src : `${site.url}${src}`);
 /** Only our own photos go in the sitemap (local files and the ones uploaded in the admin), not stock photos from other sites. */
-const ownPhoto = (src?: string) => !!src && !src.endsWith(".svg") && (src.startsWith("/") || src.includes("cdn.sanity.io"));
+const ownPhoto = (src?: string) => !!src && !src.endsWith(".svg") && (src.startsWith("/") || isUploadedPhoto(src));
 
 type Entry = { path: string; priority: number; changefreq: string; images?: { src: string; title: string }[] };
 

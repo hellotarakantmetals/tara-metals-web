@@ -4,6 +4,8 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 /** Set by the import so existing content keeps its current order and URLs. Not shown to the shop owner. */
 const order = defineField({ name: "order", type: "number", hidden: true, initialValue: 0 });
 const slug = defineField({ name: "slug", type: "slug", hidden: true });
+/** Address of a photo kept in Cloudinary; the website uses it instead of the Sanity photo. Set by /admin. */
+const cloudinary = defineField({ name: "cloudinary", title: "Cloudinary address", type: "url", readOnly: true });
 const fallbackImage = defineField({ name: "fallbackImage", type: "string", hidden: true });
 
 const product = defineType({
@@ -22,7 +24,7 @@ const product = defineType({
       title: "Photos",
       description: "The first photo is the main one. Drag to change the order.",
       type: "array",
-      of: [defineArrayMember({ type: "image" })],
+      of: [defineArrayMember({ type: "image", fields: [cloudinary] })],
       options: { layout: "grid" },
     }),
     defineField({
@@ -86,7 +88,7 @@ const category = defineType({
   icon: TagIcon,
   fields: [
     defineField({ name: "name", title: "Category name", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "photo", title: "Photo", type: "image" }),
+    defineField({ name: "photo", title: "Photo", type: "image", fields: [cloudinary] }),
     defineField({ name: "metals", title: "Metals", description: "For example Brass · Copper · Kansa", type: "string" }),
     defineField({ name: "blurb", title: "Short description", type: "text", rows: 3 }),
     order,
@@ -102,7 +104,7 @@ const galleryPhoto = defineType({
   type: "document",
   icon: ImagesIcon,
   fields: [
-    defineField({ name: "photo", title: "Photo", type: "image", validation: (r) => r.required() }),
+    defineField({ name: "photo", title: "Photo", type: "image", fields: [cloudinary], validation: (r) => r.required() }),
     defineField({ name: "caption", title: "Caption", type: "string", validation: (r) => r.required() }),
     defineField({
       name: "tag",

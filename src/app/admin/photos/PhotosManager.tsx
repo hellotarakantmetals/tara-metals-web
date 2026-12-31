@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/lib/toast";
+import { resized } from "@/lib/photo-url";
 import type { SlotGroup } from "@/lib/site-photo-slots";
 import { PLACEHOLDER } from "@/lib/site-photo-slots";
 import { CameraIcon, TrashIcon } from "../AdminIcons";
@@ -99,7 +100,7 @@ export default function PhotosManager({ groups, urls, texts }: { groups: SlotGro
                 <div key={s.id} className="flex flex-col gap-2">
                   <div className={`relative overflow-hidden border border-burgundy/15 bg-bone ${shapeClass[s.shape]}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={url ? `${url}?w=600&auto=format` : PLACEHOLDER} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={url ? resized(url, 600) : PLACEHOLDER} alt="" className="absolute inset-0 h-full w-full object-cover" />
                   </div>
                   <p className="text-sm font-semibold">{s.label}</p>
                   <div className={`grid gap-1.5 ${url ? "grid-cols-2" : "grid-cols-1"}`}>

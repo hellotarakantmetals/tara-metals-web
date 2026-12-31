@@ -36,6 +36,3 @@ export function refreshWebsite() {
 }
 
 export type PhotoRef = { assetId: string; url: string };
-
-/** Sanity image document → the shape the admin screens use. */
-export const photoProjection = (field: string) => `"photo": ${field}.asset->{ "assetId": _id, url }`;

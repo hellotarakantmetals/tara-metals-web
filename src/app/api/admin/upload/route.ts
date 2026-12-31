@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { deny, fail, sanityMessage } from "@/lib/admin/api";
+import { CloudinaryError, uploadToCloudinary, usesCloudinary } from "@/lib/admin/cloudinary";
 import { writeClient } from "@/lib/admin/sanity";
 
 // Hosting platforms reject uploads over about 4.5 MB; the admin page shrinks photos before sending.
@@ -16,12 +17,16 @@ export async function POST(req: NextRequest) {
   if (file.size > MAX_BYTES) return fail("That photo is too big. Please choose a smaller one.");
 
   try {
+    if (usesCloudinary()) {
+      const url = await uploadToCloudinary(file);
+      return NextResponse.json({ assetId: url, url });
+    }
     const asset = await writeClient().assets.upload("image", Buffer.from(await file.arrayBuffer()), {
       filename: file.name || "photo.jpg",
       contentType: file.type,
     });
     return NextResponse.json({ assetId: asset._id, url: asset.url });
   } catch (error) {
-    return fail(sanityMessage(error), 502);
+    return fail(error instanceof CloudinaryError ? error.message : sanityMessage(error), 502);
   }
 }

@@ -2,7 +2,8 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { IMPORT_MARKER_ID } from "@/sanity/env";
 import { isAdmin } from "./auth";
-import { photoProjection, published, writeClient, type PhotoRef } from "./sanity";
+import { photoProjection } from "./photos";
+import { published, writeClient, type PhotoRef } from "./sanity";
 
 /** Pages call this first: anyone who isn't logged in is sent to the login screen. Always `await` it. */
 export async function requireAdmin() {
@@ -38,7 +39,7 @@ export async function listProducts(q: string, page: number) {
       "total": count(*[${filter}]),
       "items": *[${filter}] | order(coalesce(order, 0) asc, _createdAt desc) [$from...$to] {
         _id, name, "slug": slug.current, sku, visible, inStock, fallbackImage,
-        "photo": photos[0].asset->url,
+        "photo": coalesce(photos[0].cloudinary, photos[0].asset->url),
         "category": category->name
       }
     }`,
@@ -59,7 +60,7 @@ export const listAllProducts = () =>
     `*[_type == "product" && ${published}] | order(coalesce(order, 0) asc, _createdAt desc) {
       _id, _createdAt, _updatedAt, name, "slug": slug.current, sku, metal, sizes, unit, moq, piecesPerBox, color, finish, description, uses, visible, inStock, featured,
       "category": category->name,
-      "photos": photos[defined(asset)].asset->url
+      "photos": photos[defined(cloudinary) || defined(asset)]{ "url": coalesce(cloudinary, asset->url) }.url
     }`,
   );
 
@@ -89,7 +90,7 @@ export const getProduct = (id: string) =>
     `*[_id == $id && _type == "product"][0] {
       _id, name, "slug": slug.current, sku, metal, sizes, unit, moq, piecesPerBox, color, finish, description, uses, visible, inStock, featured,
       "categoryId": category._ref,
-      "photos": photos[defined(asset)] { _key, "assetId": asset._ref, "url": asset->url }
+      "photos": photos[defined(cloudinary) || defined(asset)] { _key, "assetId": coalesce(cloudinary, asset._ref), "url": coalesce(cloudinary, asset->url) }
     }`,
     { id },
   );
